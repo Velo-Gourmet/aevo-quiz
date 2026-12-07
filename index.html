@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AEVO Prüfungstrainer Hub – 4 Module · 460 Wissensfelder</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-grad: radial-gradient(circle at top right, #1e1b4b 0%, #0b1120 55%);
+      --card: #11192b;
+      --elev: #172236;
+      --hover: #1f2e48;
+      --inset: #090e1a;
+      --border: #263550;
+      --border-s: #3b4f75;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --pri: #6366f1;
+      --pri-h: #4f46e5;
+      --pri-s: rgba(99, 102, 241, 0.16);
+      --acc: #f59e0b;
+      --acc-s: rgba(245, 158, 11, 0.15);
+      --ok: #10b981;
+      --ok-bg: rgba(16, 185, 129, 0.14);
+      --ok-b: #059669;
+      --ok-t: #a7f3d0;
+      --err: #f43f5e;
+      --err-bg: rgba(244, 63, 94, 0.14);
+      --err-b: #e11d48;
+      --err-t: #fecdd3;
+      --rad: 16px;
+      --rad-s: 10px;
+      --sh: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-grad: radial-gradient(circle at top right, #e0e7ff 0%, #f1f5f9 55%);
+      --card: #ffffff;
+      --elev: #f8fafc;
+      --hover: #eef2ff;
+      --inset: #f1f5f9;
+      --border: #cbd5e1;
+      --border-s: #94a3b8;
+      --text: #0f172a;
+      --muted: #475569;
+      --pri: #4f46e5;
+      --pri-h: #4338ca;
+      --pri-s: rgba(79, 70, 229, 0.1);
+      --acc: #d97706;
+      --acc-s: rgba(217, 119, 6, 0.12);
+      --ok: #059669;
+      --ok-bg: rgba(5, 150, 105, 0.1);
+      --ok-b: #047857;
+      --ok-t: #064e3b;
+      --err: #e11d48;
+      --err-bg: rgba(225, 29, 72, 0.1);
+      --err-b: #be123c;
+      --err-t: #881337;
+      --sh: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-grad);
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--rad);
+      padding: 22px 24px;
+      box-shadow: var(--sh);
+      margin-bottom: 20px;
+    }
+
+    .head-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--pri);
+      background: var(--pri-s);
+      border: 1px solid var(--pri);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .head-title {
+      font-size: 1.65rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .head-sub {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--border-s);
+      background: var(--elev);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 16px;
+      border-radius: var(--rad-s);
+      cursor: pointer;
+      text-decoration: none;
+      min-height: 44px;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover { background: var(--hover); border-color: var(--pri); }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-pri {
+      background: var(--pri);
+      border-color: var(--pri);
+      color: #fff;
+    }
+    .btn-pri:hover { background: var(--pri-h); border-color: var(--pri-h); }
+
+    .btn-dqr {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      border-color: #d97706;
+      color: #0f172a;
+    }
+    .btn-dqr:hover { filter: brightness(1.06); border-color: #f59e0b; }
+
+    .btn-err {
+      background: var(--err-bg);
+      border-color: var(--err-b);
+      color: var(--err-t);
+    }
+    .btn-err:hover { filter: brightness(1.08); }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 7px 12px;
+      font-size: 0.81rem;
+    }
+
+    /* KPI Dashboard Bar */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--rad);
+      padding: 16px 18px;
+      box-shadow: var(--sh);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .kpi-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .kpi-val {
+      font-size: 1.55rem;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .kpi-val.ok { color: var(--ok); }
+    .kpi-val.warn { color: var(--acc); }
+    .kpi-val.err { color: var(--err); }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .prog-track {
+      width: 100%;
+      height: 8px;
+      background: var(--inset);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--pri), var(--ok));
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    /* Module Grid */
+    .mod-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .mod-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--rad);
+      padding: 20px;
+      box-shadow: var(--sh);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .mod-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--pri);
+    }
+
+    .mod-card.featured {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: linear-gradient(155deg, rgba(245, 158, 11, 0.08), var(--card) 55%);
+    }
+
+    .mod-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .mod-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: var(--pri);
+      background: var(--pri-s);
+      border: 1px solid var(--pri);
+    }
+
+    .mod-card.featured .mod-badge {
+      color: var(--acc);
+      background: var(--acc-s);
+      border-color: var(--acc);
+    }
+
+    .mod-meta {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .mod-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--elev);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .mod-status {
+      font-size: 0.8rem;
+      padding: 9px 12px;
+      border-radius: var(--rad-s);
+      background: var(--inset);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border-s);
+      margin-right: 6px;
+    }
+    .status-dot.active { background: var(--ok); }
+    .status-dot.warn { background: var(--acc); }
+
+    .mod-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .file-hint {
+      font-size: 0.75rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--muted);
+    }
+
+    /* Collapsible Details */
+    .details-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--rad);
+      padding: 14px 18px;
+      box-shadow: var(--sh);
+    }
+
+    summary {
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "▾"; color: var(--muted); font-size: 1rem; transition: transform 0.18s ease; }
+    details[open] summary::after { transform: rotate(180deg); }
+
+    .details-body {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .grade-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .grade-item {
+      background: var(--elev);
+      border: 1px solid var(--border);
+      border-radius: var(--rad-s);
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 0.83rem;
+    }
+
+    .grade-item strong { display: block; font-size: 0.9rem; margin-bottom: 2px; }
+    .grade-item.pass { border-left: 3px solid var(--ok); }
+    .grade-item.fail { border-left: 3px solid var(--err); }
+
+    .code-tree {
+      background: var(--inset);
+      border: 1px solid var(--border);
+      border-radius: var(--rad-s);
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      color: var(--text);
+      margin: 10px 0;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* Footer */
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border: 1px solid var(--border-s);
+      border-radius: var(--rad);
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .modal-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .field {
+      margin-bottom: 11px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--rad-s);
+      border: 1px solid var(--border-s);
+      background: var(--inset);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 680px) {
+      .mod-grid, .grade-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .header { padding: 18px; }
+      .head-title { font-size: 1.38rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- HEADER -->
+    <header class="header">
+      <div>
+        <span class="head-badge">IHK AEVO · DIHK-Rahmenplan · Multi-Format Chaos-Engine</span>
+        <h1 class="head-title">AEVO Prüfungstrainer Hub</h1>
+        <p class="head-sub">4 Module · 460 Wissensfelder · 6 dynamische Prüfungsformate</p>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn btn-sm" id="btnTheme" title="Hell/Dunkel umschalten">☀/☾ Design</button>
+        <button type="button" class="btn btn-sm" id="btnConfig">⚙ Dateinamen anpassen</button>
+      </div>
+    </header>
+
+    <!-- DASHBOARD KPI BAR -->
+    <section class="kpi-grid" aria-label="Gesamtübersicht">
+      <div class="kpi-card">
+        <div class="kpi-label">Gesamtumfang</div>
+        <div class="kpi-val">460</div>
+        <div class="kpi-sub">Wissensfelder + 75 Spezialaufgaben</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Aktive Module</div>
+        <div class="kpi-val" id="kpiActive">0 / 4</div>
+        <div class="kpi-sub">bereits gestartet</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Fehlerspeicher gesamt</div>
+        <div class="kpi-val ok" id="kpiErrors">0</div>
+        <div class="kpi-sub" id="kpiErrorsSub">Keine offenen Fehler</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Gesamt-Fortschritt</div>
+        <div class="kpi-val" id="kpiPct">0 %</div>
+        <div class="prog-track"><div class="prog-fill" id="kpiBar"></div></div>
+        <div class="kpi-sub" id="kpiSolvedSub">0 von 460 gemeistert</div>
+      </div>
+    </section>
+
+    <!-- 4 MODULE CARDS -->
+    <main class="mod-grid" id="modGrid" aria-label="Quiz-Module"></main>
+
+    <!-- COLLAPSIBLE HELP SECTIONS -->
+    <section class="details-stack">
+      <details>
+        <summary>IHK-Notenschlüssel (100-Punkte-Schema)</summary>
+        <div class="details-body">
+          <div class="grade-grid">
+            <div class="grade-item pass"><strong>Note 1 (sehr gut)</strong>100 – 92 %</div>
+            <div class="grade-item pass"><strong>Note 2 (gut)</strong>91 – 81 %</div>
+            <div class="grade-item pass"><strong>Note 3 (befriedigend)</strong>80 – 67 %</div>
+            <div class="grade-item pass"><strong>Note 4 (ausreichend)</strong>66 – 50 %</div>
+            <div class="grade-item fail"><strong>Note 5 (mangelhaft)</strong>49 – 30 %</div>
+            <div class="grade-item fail"><strong>Note 6 (ungenügend)</strong>unter 30 %</div>
+          </div>
+          <p><strong>Wichtig für die IHK-Prüfung:</strong> Ab <strong>50 % (Note 4)</strong> ist die Prüfung bestanden. In der AEVO-Prüfung müssen der schriftliche und der praktische Teil getrennt voneinander mit jeweils mindestens 50 Punkten bestanden werden.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Lern-Tipp &amp; GitHub-Dateistruktur</summary>
+        <div class="details-body">
+          <p>Damit alle vier Module auf GitHub Pages (oder lokal auf deinem Rechner) direkt über diesen Hub geöffnet werden können, müssen diese 5 Dateien im selben Ordner liegen:</p>
+          <div class="code-tree">aevo-quiz/
+├── index.html   (dieser Start-Hub)
+├── teil1.html   (HF 1 &amp; HF 2 – 135 Fragen)
+├── teil2.html   (HF 3A – 120 Fragen)
+├── teil3.html   (HF 3B – 120 Fragen)
+└── teil4.html   (HF 4 &amp; DQR 1–8 – 85 Fragen)</div>
+          <p><strong>Datenschutz &amp; Teilen:</strong> Dein Lernfortschritt und Fehlerspeicher werden ausschließlich privat im <code>localStorage</code> deines eigenen Browsers gespeichert. Wenn du den Link mit Kollegen teilst, hat jeder automatisch seinen eigenen Spielstand.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <span>100 % offlinefähig · Dein Lernstand wird lokal in deinem Browser gespeichert.</span>
+      <button type="button" class="btn btn-sm" id="btnOpenReset">Alle lokalen Spielstände zurücksetzen</button>
+    </footer>
+  </div>
+
+  <!-- MODAL: DATEINAMEN ANPASSEN -->
+  <div class="modal-backdrop" id="modalConfig" role="dialog" aria-modal="true" aria-labelledby="cfgTitle">
+    <div class="modal">
+      <h2 class="modal-title" id="cfgTitle">Dateinamen anpassen</h2>
+      <p class="modal-desc">Falls deine HTML-Dateien im Repository anders heißen (z. B. <code>aevo_pruefungstrainer_teil1.html</code>), kannst du die Ziele hier lokal anpassen.</p>
+      <div class="field">
+        <label for="inpF1">Teil 1 (HF 1 &amp; HF 2)</label>
+        <input type="text" id="inpF1" placeholder="teil1.html" />
+      </div>
+      <div class="field">
+        <label for="inpF2">Teil 2 (HF 3A)</label>
+        <input type="text" id="inpF2" placeholder="teil2.html" />
+      </div>
+      <div class="field">
+        <label for="inpF3">Teil 3 (HF 3B)</label>
+        <input type="text" id="inpF3" placeholder="teil3.html" />
+      </div>
+      <div class="field">
+        <label for="inpF4">Teil 4 (HF 4 &amp; DQR 1–8)</label>
+        <input type="text" id="inpF4" placeholder="teil4.html" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-sm" id="btnCfgDefaults">Standard wiederherstellen</button>
+        <button type="button" class="btn btn-sm" id="btnCfgCancel">Abbrechen</button>
+        <button type="button" class="btn btn-pri btn-sm" id="btnCfgSave">Speichern</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ZWEISTUFIGE BESTÄTIGUNG RESET (OHNE window.confirm) -->
+  <div class="modal-backdrop" id="modalReset" role="dialog" aria-modal="true" aria-labelledby="rstTitle">
+    <div class="modal">
+      <h2 class="modal-title" id="rstTitle">Alle lokalen Spielstände zurücksetzen?</h2>
+      <p class="modal-desc" id="rstDesc">
+        Dadurch werden dein Lernfortschritt, deine Bestnoten und alle Fehlerspeicher der 4 Module (<code>aevo_4er_teil1_v1</code> bis <code>aevo_4er_teil4_v1</code>) in diesem Browser unwiderruflich gelöscht.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-sm" id="btnRstCancel">Abbrechen</button>
+        <button type="button" class="btn btn-err btn-sm" id="btnRstStep2">Ja, wirklich löschen</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         1. ABSTURZSICHERER LOCALSTORAGE-WRAPPER
+         ===================================================================== */
+      const memStore = {};
+      const SafeStore = {
+        get(key) {
+          try {
+            const raw = window.localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : null;
+          } catch (e) {
+            return key in memStore ? memStore[key] : null;
+          }
+        },
+        set(key, val) {
+          memStore[key] = val;
+          try { window.localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+        },
+        remove(key) {
+          delete memStore[key];
+          try { window.localStorage.removeItem(key); } catch (e) {}
+        }
+      };
+
+      const CONFIG_KEY = "aevo_hub_config_v1";
+      const DEFAULT_FILES = ["teil1.html", "teil2.html", "teil3.html", "teil4.html"];
+
+      const MODULES = [
+        {
+          idx: 0,
+          key: "aevo_4er_teil1_v1",
+          title: "Teil 1 · Recht, Planung & Start",
+          badge: "HF 1 & HF 2 · IHK-Gewichtung 35 %",
+          scope: "135 Wissensfelder · 9 Themenblöcke",
+          total: 135,
+          tags: ["BBiG", "Eignung §§ 27–30", "Ausbildungsplan", "BetrVG & JAV", "AGG & DSGVO", "JArbSchG"],
+          cta: "Teil 1 starten →",
+          featured: false
+        },
+        {
+          idx: 1,
+          key: "aevo_4er_teil2_v1",
+          title: "Teil 2 · Didaktik, Methoden & Medien",
+          badge: "HF 3 – Teil A · IHK-Gewichtung 25 %",
+          scope: "120 Wissensfelder · 8 Themenblöcke",
+          total: 120,
+          tags: ["Lernziele & Mager", "Taxonomien", "Lerntheorien", "4-Stufen & Leittext", "Projektmethode", "Medien & § 60a UrhG"],
+          cta: "Teil 2 starten →",
+          featured: false
+        },
+        {
+          idx: 2,
+          key: "aevo_4er_teil3_v1",
+          title: "Teil 3 · Führung, Konflikte & Beurteilung",
+          badge: "HF 3 – Teil B · IHK-Gewichtung 25 %",
+          scope: "120 Wissensfelder · 8 Themenblöcke",
+          total: 120,
+          tags: ["Probezeit", "Kommunikation", "Glasl & Mobbing", "AsA flex", "Beurteilungsfehler", "Kündigung § 22 BBiG"],
+          cta: "Teil 3 starten →",
+          featured: false
+        },
+        {
+          idx: 3,
+          key: "aevo_4er_teil4_v1",
+          title: "Teil 4 · Abschluss & DQR 1–8 Spezial",
+          badge: "HF 4 & DQR · IHK-Gewichtung 15 %",
+          scope: "85 Wissensfelder · 5 Themenblöcke",
+          total: 85,
+          tags: ["Zulassung §§ 43–45", "Gestreckte AP", "Zeugnis & Codes § 16", "Fortbildung §§ 53a–d", "DQR 1–8 Spezial"],
+          cta: "Teil 4 starten →",
+          featured: true
+        }
+      ];
+
+      const $ = id => document.getElementById(id);
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      /* =====================================================================
+         2. DEFENSIVES AUSLESEN DER 4 MODUL-STORAGE-KEYS
+         ===================================================================== */
+      function countField(obj, keys) {
+        for (const k of keys) {
+          if (obj && obj[k] !== undefined && obj[k] !== null) {
+            const v = obj[k];
+            if (Array.isArray(v)) return v.length;
+            if (typeof v === "number" && !Number.isNaN(v)) return v;
+            if (typeof v === "object") return Object.keys(v).length;
+          }
+        }
+        return 0;
+      }
+
+      function readNumberField(obj, keys) {
+        for (const k of keys) {
+          if (obj && typeof obj[k] === "number" && !Number.isNaN(obj[k])) {
+            return Math.round(obj[k]);
+          }
+        }
+        return null;
+      }
+
+      function readModuleStats(storageKey, maxTotal) {
+        const data = SafeStore.get(storageKey);
+        if (!data || typeof data !== "object") {
+          return { started: false, errors: 0, solved: 0, best: null };
+        }
+        const errors = countField(data, ["errors", "wrong", "mistakes", "wrongIds"]);
+        const solvedRaw = countField(data, ["mastered", "solved", "done", "answered", "correctIds"]);
+        const solved = Math.min(maxTotal, Math.max(0, solvedRaw));
+        const best = readNumberField(data, ["bestPct", "best", "bestScore", "highScore"]);
+        const started = errors > 0 || solved > 0 || best !== null;
+        return { started, errors, solved, best };
+      }
+
+      /* =====================================================================
+         3. KONFIGURATION (DATEINAMEN & THEME)
+         ===================================================================== */
+      function loadConfig() {
+        const cfg = SafeStore.get(CONFIG_KEY);
+        const files = (cfg && Array.isArray(cfg.files) && cfg.files.length === 4)
+          ? cfg.files.map((f, i) => (typeof f === "string" && f.trim()) ? f.trim() : DEFAULT_FILES[i])
+          : DEFAULT_FILES.slice();
+        const theme = (cfg && cfg.theme === "light") ? "light" : "dark";
+        return { files, theme };
+      }
+
+      let hubCfg = loadConfig();
+      document.documentElement.setAttribute("data-theme", hubCfg.theme);
+
+      function saveConfig() {
+        SafeStore.set(CONFIG_KEY, hubCfg);
+      }
+
+      /* =====================================================================
+         4. RENDERING (KPI-LEISTE & 4 MODUL-KARTEN)
+         ===================================================================== */
+      function renderHub() {
+        let activeCount = 0;
+        let totalErrors = 0;
+        let totalSolved = 0;
+        const totalQuestions = 460;
+
+        const cardsHtml = MODULES.map(m => {
+          const st = readModuleStats(m.key, m.total);
+          if (st.started) activeCount++;
+          totalErrors += st.errors;
+          totalSolved += st.solved;
+
+          const file = hubCfg.files[m.idx];
+          let statusHtml = "";
+          if (!st.started) {
+            statusHtml = `<span><span class="status-dot"></span>Noch nicht gestartet</span><span>0 / ${m.total} ✓</span>`;
+          } else {
+            const dotCls = st.errors > 0 ? "warn" : "active";
+            const bestTxt = st.best !== null ? ` · Bestwert ${st.best} %` : "";
+            statusHtml = `<span><span class="status-dot ${dotCls}"></span>Gestartet · ${st.errors} Fehler im Speicher${bestTxt}</span><span>${st.solved} / ${m.total} ✓</span>`;
+          }
+
+          return `
+            <article class="mod-card ${m.featured ? "featured" : ""}">
+              <div>
+                <div class="mod-top">
+                  <span class="mod-badge">${esc(m.badge)}</span>
+                  <span class="mod-meta">${esc(m.scope)}</span>
+                </div>
+                <h2 class="mod-title">${esc(m.title)}</h2>
+                <div class="tag-row">
+                  ${m.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}
+                </div>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:12px;">
+                <div class="mod-status">${statusHtml}</div>
+                <div class="mod-foot">
+                  <span class="file-hint">${esc(file)}</span>
+                  <a class="btn ${m.featured ? "btn-dqr" : "btn-pri"}" href="${esc(file)}">${esc(m.cta)}</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        $("modGrid").innerHTML = cardsHtml;
+
+        // KPIs aktualisieren
+        $("kpiActive").textContent = `${activeCount} / 4`;
+        const errEl = $("kpiErrors");
+        errEl.textContent = String(totalErrors);
+        errEl.className = "kpi-val " + (totalErrors === 0 ? "ok" : totalErrors <= 15 ? "warn" : "err");
+        $("kpiErrorsSub").textContent = totalErrors === 0
+          ? "Keine offenen Fehler"
+          : `${totalErrors} Wissensfeld${totalErrors === 1 ? "" : "er"} zum Wiederholen`;
+
+        const pct = Math.round((totalSolved / totalQuestions) * 100);
+        $("kpiPct").textContent = `${pct} %`;
+        $("kpiBar").style.width = `${pct}%`;
+        $("kpiSolvedSub").textContent = `${totalSolved} von ${totalQuestions} gemeistert`;
+      }
+
+      /* =====================================================================
+         5. EVENTS & MODALS
+         ===================================================================== */
+      $("btnTheme").addEventListener("click", () => {
+        hubCfg.theme = hubCfg.theme === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", hubCfg.theme);
+        saveConfig();
+      });
+
+      // Config Modal
+      function openConfig() {
+        $("inpF1").value = hubCfg.files[0];
+        $("inpF2").value = hubCfg.files[1];
+        $("inpF3").value = hubCfg.files[2];
+        $("inpF4").value = hubCfg.files[3];
+        $("modalConfig").classList.add("open");
+      }
+      function closeConfig() { $("modalConfig").classList.remove("open"); }
+
+      $("btnConfig").addEventListener("click", openConfig);
+      $("btnCfgCancel").addEventListener("click", closeConfig);
+      $("btnCfgDefaults").addEventListener("click", () => {
+        $("inpF1").value = DEFAULT_FILES[0];
+        $("inpF2").value = DEFAULT_FILES[1];
+        $("inpF3").value = DEFAULT_FILES[2];
+        $("inpF4").value = DEFAULT_FILES[3];
+      });
+      $("btnCfgSave").addEventListener("click", () => {
+        hubCfg.files = [
+          $("inpF1").value.trim() || DEFAULT_FILES[0],
+          $("inpF2").value.trim() || DEFAULT_FILES[1],
+          $("inpF3").value.trim() || DEFAULT_FILES[2],
+          $("inpF4").value.trim() || DEFAULT_FILES[3]
+        ];
+        saveConfig();
+        closeConfig();
+        renderHub();
+      });
+
+      // Reset Modal (zweistufig ohne window.confirm)
+      let resetConfirmedOnce = false;
+      function openReset() {
+        resetConfirmedOnce = false;
+        $("btnRstStep2").textContent = "Ja, wirklich löschen";
+        $("modalReset").classList.add("open");
+      }
+      function closeReset() { $("modalReset").classList.remove("open"); }
+
+      $("btnOpenReset").addEventListener("click", openReset);
+      $("btnRstCancel").addEventListener("click", closeReset);
+      $("btnRstStep2").addEventListener("click", () => {
+        if (!resetConfirmedOnce) {
+          resetConfirmedOnce = true;
+          $("btnRstStep2").textContent = "Endgültig alle 4 Spielstände löschen";
+          return;
+        }
+        MODULES.forEach(m => SafeStore.remove(m.key));
+        closeReset();
+        renderHub();
+      });
+
+      // Schließen bei Klick auf Backdrop oder Escape
+      [$("modalConfig"), $("modalReset")].forEach(bd => {
+        bd.addEventListener("click", e => { if (e.target === bd) bd.classList.remove("open"); });
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") { closeConfig(); closeReset(); }
+      });
+
+      // Bei Rückkehr aus einem Modul (Browser-Zurück) Stats live aktualisieren
+      window.addEventListener("pageshow", renderHub);
+
+      renderHub();
+    })();
+  </script>
+</body>
+</html>
