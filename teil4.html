@@ -1,0 +1,2302 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IHK AEVO Prüfungstrainer – Teil 4 von 4 (HF 4 &amp; DQR 1–8) · Upgrade v2</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-grad: radial-gradient(circle at top right, #1e1b4b 0%, #0b1120 55%);
+      --card: #11192b;
+      --elev: #172236;
+      --hover: #1f2e48;
+      --inset: #090e1a;
+      --border: #263550;
+      --border-s: #3b4f75;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --pri: #6366f1;
+      --pri-h: #4f46e5;
+      --pri-s: rgba(99, 102, 241, 0.16);
+      --acc: #f59e0b;
+      --acc-s: rgba(245, 158, 11, 0.15);
+      --ok: #10b981;
+      --ok-bg: rgba(16, 185, 129, 0.15);
+      --ok-b: #059669;
+      --ok-t: #a7f3d0;
+      --err: #f43f5e;
+      --err-bg: rgba(244, 63, 94, 0.15);
+      --err-b: #e11d48;
+      --err-t: #fecdd3;
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.16);
+      --warn-t: #fde68a;
+      --rad: 14px;
+      --rad-s: 10px;
+      --sh: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+    html[data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-grad: radial-gradient(circle at top right, #e0e7ff 0%, #f1f5f9 55%);
+      --card: #ffffff;
+      --elev: #f8fafc;
+      --hover: #eef2ff;
+      --inset: #f1f5f9;
+      --border: #cbd5e1;
+      --border-s: #94a3b8;
+      --text: #0f172a;
+      --muted: #475569;
+      --pri: #4f46e5;
+      --pri-h: #4338ca;
+      --pri-s: rgba(79, 70, 229, 0.1);
+      --acc: #d97706;
+      --acc-s: rgba(217, 119, 6, 0.12);
+      --ok: #059669;
+      --ok-bg: rgba(5, 150, 105, 0.1);
+      --ok-b: #047857;
+      --ok-t: #064e3b;
+      --err: #e11d48;
+      --err-bg: rgba(225, 29, 72, 0.1);
+      --err-b: #be123c;
+      --err-t: #881337;
+      --warn: #d97706;
+      --warn-bg: rgba(217, 119, 6, 0.14);
+      --warn-t: #78350f;
+      --sh: 0 8px 22px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-grad);
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .shell { max-width: 1060px; margin: 0 auto; padding: 14px 14px 56px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 12px 16px; background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--rad); box-shadow: var(--sh); margin-bottom: 16px;
+    }
+    .top-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .badge {
+      background: linear-gradient(135deg, #6366f1, #10b981); color: #fff; font-weight: 900;
+      font-size: 0.76rem; padding: 7px 10px; border-radius: 9px; white-space: nowrap;
+    }
+    .b-title { font-size: 1.02rem; font-weight: 800; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .b-sub { font-size: 0.77rem; color: var(--muted); }
+    .tag-v2 {
+      background: var(--ok-bg); color: var(--ok-t); border: 1px solid var(--ok-b);
+      font-size: 0.66rem; font-weight: 800; text-transform: uppercase; padding: 2px 7px; border-radius: 999px;
+    }
+    .hub-btn {
+      text-decoration: none; font-size: 0.8rem; font-weight: 700; color: var(--muted);
+      background: var(--elev); border: 1px solid var(--border-s); padding: 6px 10px;
+      border-radius: 8px; transition: border-color 0.14s, color 0.14s;
+    }
+    .hub-btn:hover { border-color: var(--pri); color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      border: 1px solid var(--border-s); background: var(--elev); color: var(--text);
+      font-weight: 700; font-size: 0.86rem; padding: 9px 14px; border-radius: var(--rad-s);
+      cursor: pointer; min-height: 42px; text-decoration: none;
+      transition: background 0.14s, border-color 0.14s, transform 0.1s;
+    }
+    .btn:hover:not(:disabled) { background: var(--hover); border-color: var(--pri); }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-pri { background: var(--pri); border-color: var(--pri); color: #fff; }
+    .btn-pri:hover:not(:disabled) { background: var(--pri-h); border-color: var(--pri-h); }
+    .btn-acc { background: linear-gradient(135deg, #f59e0b, #d97706); border-color: #d97706; color: #0f172a; }
+    .btn-acc:hover:not(:disabled) { filter: brightness(1.06); }
+    .btn-err { background: var(--err-bg); border-color: var(--err-b); color: var(--err-t); }
+    .btn-sm { min-height: 35px; padding: 5px 10px; font-size: 0.79rem; }
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.16s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--rad);
+      padding: 18px; box-shadow: var(--sh); margin-bottom: 16px;
+    }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+    .stat { background: var(--elev); border: 1px solid var(--border); border-radius: var(--rad-s); padding: 11px 13px; }
+    .stat-l { font-size: 0.7rem; color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-v { font-size: 1.25rem; font-weight: 900; margin-top: 2px; }
+    .panel {
+      background: var(--elev); border: 1px solid var(--border-s); border-radius: var(--rad);
+      padding: 14px; margin-bottom: 14px;
+    }
+    .panel-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .panel-t { font-size: 0.77rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--pri); }
+    .pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .pill {
+      background: var(--inset); border: 1px solid var(--border-s); color: var(--muted);
+      font-size: 0.78rem; font-weight: 700; padding: 7px 11px; border-radius: 999px; cursor: pointer;
+    }
+    .pill:hover { border-color: var(--pri); color: var(--text); }
+    .pill.active { background: var(--pri); border-color: var(--pri); color: #fff; }
+    .pill.acc-active { background: var(--acc); border-color: var(--acc); color: #0f172a; }
+    .tgl { display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer; user-select: none; }
+    .tgl input { width: 17px; height: 17px; accent-color: var(--pri); }
+    .seg-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .seg-btn {
+      background: var(--inset); border: 1px solid var(--border-s); color: var(--muted);
+      font-size: 0.78rem; font-weight: 700; padding: 9px 8px; border-radius: 9px; cursor: pointer; text-align: center;
+    }
+    .seg-btn:hover { border-color: var(--acc); color: var(--text); }
+    .seg-btn.active { background: var(--acc); border-color: var(--acc); color: #0f172a; font-weight: 800; }
+    .modes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .mode {
+      background: var(--elev); border: 1px solid var(--border); border-radius: var(--rad);
+      padding: 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .mode.full { grid-column: 1 / -1; }
+    .mode.feat-dqr { background: linear-gradient(135deg, var(--acc-s), var(--elev)); border-color: var(--acc); }
+    .mode.feat-pri { background: linear-gradient(135deg, var(--pri-s), var(--elev)); border-color: var(--pri); }
+    .m-kick { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--acc); margin-bottom: 2px; }
+    .m-tit { font-size: 0.99rem; font-weight: 800; margin-bottom: 3px; }
+    .m-desc { font-size: 0.81rem; color: var(--muted); }
+    .m-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .b-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 9px; margin-top: 12px; }
+    .b-item {
+      display: flex; align-items: flex-start; gap: 9px; background: var(--elev);
+      border: 1px solid var(--border); border-radius: var(--rad-s); padding: 11px; cursor: pointer;
+    }
+    .b-item:hover { border-color: var(--pri); background: var(--hover); }
+    .b-item.dqr-b { border-color: var(--acc); }
+    .b-item input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--pri); flex-shrink: 0; }
+    .b-meta { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); font-weight: 700; }
+    .b-name { font-size: 0.84rem; font-weight: 700; line-height: 1.35; margin-top: 2px; }
+    .mbar { height: 5px; background: var(--inset); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .mfill { height: 100%; background: var(--ok); border-radius: 999px; }
+    .b-act { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+
+    /* Quiz View */
+    .q-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .chips { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .chip { font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--elev); border: 1px solid var(--border); color: var(--muted); }
+    .chip.ok { color: var(--ok-t); background: var(--ok-bg); border-color: var(--ok-b); }
+    .chip.err { color: var(--err-t); background: var(--err-bg); border-color: var(--err-b); }
+    .ptrack { width: 100%; height: 7px; background: var(--inset); border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
+    .pfill { height: 100%; background: linear-gradient(90deg, #6366f1, #10b981); width: 0%; transition: width 0.22s ease; }
+
+    /* Stress Timer */
+    .tmr-box { display: none; background: var(--card); border: 1px solid var(--border-s); border-radius: var(--rad-s); padding: 11px 15px; margin-bottom: 12px; }
+    .tmr-box.vis { display: block; }
+    .tmr-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 7px; }
+    .tmr-clk { font-size: 1.3rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .tmr-clk.ok { color: var(--ok); }
+    .tmr-clk.warn { color: var(--warn); }
+    .tmr-clk.crit { color: var(--err); animation: pulse 0.75s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .tmr-info { font-size: 0.77rem; color: var(--muted); font-weight: 600; }
+    .tmr-track { width: 100%; height: 9px; background: var(--inset); border-radius: 999px; overflow: hidden; }
+    .tmr-fill { height: 100%; width: 100%; border-radius: 999px; transition: width 0.25s linear, background-color 0.25s ease; }
+    .to-banner {
+      display: none; background: var(--err-bg); border: 2px solid var(--err-b); color: var(--err-t);
+      border-radius: var(--rad-s); padding: 10px 14px; font-weight: 800; font-size: 0.92rem; margin-bottom: 12px; text-align: center;
+    }
+    .to-banner.vis { display: block; }
+
+    .q-badges { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; }
+    .bhf { font-size: 0.72rem; font-weight: 800; color: var(--pri); background: var(--pri-s); border: 1px solid var(--pri); padding: 3px 9px; border-radius: 999px; }
+    .btrap { font-size: 0.72rem; font-weight: 800; color: var(--acc); background: var(--acc-s); border: 1px solid var(--acc); padding: 3px 9px; border-radius: 999px; }
+    .bstl { font-size: 0.72rem; font-weight: 700; color: var(--muted); background: var(--inset); border: 1px dashed var(--border-s); padding: 3px 9px; border-radius: 999px; }
+    .q-txt { font-size: 1.07rem; font-weight: 800; line-height: 1.44; margin-bottom: 14px; }
+
+    /* Hint Bar (Multi & Minefield) */
+    .hint-bar {
+      display: none; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 10px 13px; border-radius: var(--rad-s); background: var(--pri-s); border: 1px solid var(--pri);
+      margin-bottom: 13px; font-weight: 800; font-size: 0.88rem;
+    }
+    .hint-bar.vis { display: flex; }
+    .hint-bar.mine { background: var(--acc-s); border-color: var(--acc); }
+    .cnt-pill { padding: 3px 10px; border-radius: 999px; background: var(--card); border: 1px solid var(--border-s); font-size: 0.8rem; }
+
+    /* Theses Box (Format 5 Raster) */
+    .tbox { display: none; background: var(--inset); border: 1px solid var(--border-s); border-radius: var(--rad-s); padding: 11px; margin-bottom: 14px; flex-direction: column; gap: 8px; }
+    .tbox.vis { display: flex; }
+    .trow { display: flex; align-items: flex-start; gap: 10px; padding: 9px 11px; border-radius: 8px; background: var(--elev); border: 1px solid var(--border); font-size: 0.88rem; }
+    .trow.tok { border-color: var(--ok-b); background: var(--ok-bg); }
+    .trow.terr { border-color: var(--err-b); background: var(--err-bg); }
+    .tnum { flex-shrink: 0; min-width: 34px; text-align: center; font-weight: 800; font-size: 0.77rem; padding: 2px 6px; border-radius: 6px; background: var(--inset); border: 1px solid var(--border-s); }
+
+    /* Options */
+    .olist { display: flex; flex-direction: column; gap: 9px; }
+    .obtn {
+      width: 100%; text-align: left; display: flex; align-items: flex-start; gap: 11px;
+      background: var(--elev); border: 2px solid var(--border); border-radius: var(--rad-s);
+      padding: 12px 14px; color: var(--text); font-size: 0.91rem; line-height: 1.46; cursor: pointer;
+    }
+    .obtn:hover:not(:disabled) { background: var(--hover); border-color: var(--pri); }
+    .obtn:disabled { cursor: default; }
+    .obtn.sel { border-color: var(--pri); background: var(--pri-s); }
+    .okey {
+      flex-shrink: 0; width: 26px; height: 26px; border-radius: 7px; background: var(--inset);
+      border: 1px solid var(--border-s); display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.8rem; margin-top: 1px;
+    }
+    .obtn.sel .okey { background: var(--pri); border-color: var(--pri); color: #fff; }
+    .obtn.ok { border-color: var(--ok-b); background: var(--ok-bg); }
+    .obtn.ok .okey { background: var(--ok-b); border-color: var(--ok-b); color: #fff; }
+    .obtn.err { border-color: var(--err-b); background: var(--err-bg); }
+    .obtn.err .okey { background: var(--err-b); border-color: var(--err-b); color: #fff; }
+    .obtn.miss { border-color: var(--warn); background: var(--warn-bg); border-style: dashed; }
+    .obtn.miss .okey { background: var(--warn); border-color: var(--warn); color: #0f172a; }
+    .obtn.dim { opacity: 0.6; }
+    .ms-why { display: block; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); }
+    .law-tag { display: inline-block; font-size: 0.71rem; font-weight: 800; padding: 1px 6px; border-radius: 5px; background: var(--pri-s); color: var(--pri); border: 1px solid var(--pri); margin-right: 6px; }
+
+    /* Text-Minenfeld */
+    .doc-sheet {
+      background: var(--inset); border: 1px solid var(--border-s); border-radius: var(--rad-s);
+      padding: 18px 20px; font-size: 0.96rem; line-height: 1.85;
+    }
+    .doc-head {
+      font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--muted); padding-bottom: 9px; margin-bottom: 12px; border-bottom: 1px dashed var(--border-s);
+    }
+    .slot {
+      display: inline; padding: 2px 6px; border-radius: 6px; border-bottom: 2px dashed var(--pri);
+      background: rgba(99, 102, 241, 0.1); cursor: pointer; font-weight: 600;
+    }
+    .slot:hover { background: rgba(99, 102, 241, 0.24); }
+    .slot.marked { background: rgba(244, 63, 94, 0.22); border-bottom: 2px solid var(--err); color: var(--err-t); }
+    .slot.locked { cursor: default; }
+    .slot.ev-defused { background: var(--ok-bg); border-bottom: 2px solid var(--ok-b); color: var(--ok-t); }
+    .slot.ev-missed { background: var(--warn-bg); border-bottom: 2px solid var(--warn); color: var(--warn-t); animation: pulse 1.2s infinite; }
+    .slot.ev-false { background: var(--err-bg); border-bottom: 2px solid var(--err-b); color: var(--err-t); text-decoration: line-through; }
+    .slot.ev-ok { background: transparent; border-bottom: 1px dotted var(--border-s); font-weight: 400; }
+
+    /* Feedback */
+    .hok { background: var(--ok-bg); color: var(--ok-t); padding: 1px 5px; border-radius: 5px; font-weight: 700; border-bottom: 2px solid var(--ok); }
+    .herr { background: var(--err-bg); color: var(--err-t); padding: 1px 5px; border-radius: 5px; font-weight: 700; border-bottom: 2px solid var(--err); text-decoration: line-through; }
+    .fb { display: none; margin-top: 16px; padding: 15px; border-radius: var(--rad-s); background: var(--inset); border: 1px solid var(--border-s); }
+    .fb.vis { display: block; animation: fadeIn 0.16s ease; }
+    .fb-h { font-weight: 800; font-size: 0.94rem; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .fb-h.ok { color: var(--ok); }
+    .fb-h.err { color: var(--err); }
+    .dgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .dcol { padding: 10px 12px; border-radius: 9px; font-size: 0.83rem; line-height: 1.44; }
+    .dcol.trap { background: var(--err-bg); border: 1px solid var(--err-b); }
+    .dcol.right { background: var(--ok-bg); border: 1px solid var(--ok-b); }
+    .dtit { font-size: 0.71rem; font-weight: 800; text-transform: uppercase; margin-bottom: 5px; }
+    .dcol.trap .dtit { color: var(--err-t); }
+    .dcol.right .dtit { color: var(--ok-t); }
+    .ditem { margin-bottom: 5px; }
+    .dlbl { font-size: 0.71rem; color: var(--muted); display: block; font-weight: 700; }
+    .tip { display: flex; align-items: flex-start; gap: 9px; flex-wrap: wrap; padding-top: 9px; border-top: 1px solid var(--border); font-size: 0.85rem; }
+    .mine-res { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .m-card { padding: 10px 12px; border-radius: 9px; background: var(--elev); border: 1px solid var(--border); font-size: 0.83rem; }
+    .m-card.c-ok { border-left: 4px solid var(--ok-b); }
+    .m-card.c-miss { border-left: 4px solid var(--warn); }
+    .m-card.c-false { border-left: 4px solid var(--err-b); }
+
+    .q-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+    .kbd { font-size: 0.76rem; color: var(--muted); }
+
+    /* Result View */
+    .r-hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 15px; align-items: center; margin-bottom: 16px; }
+    .s-big { font-size: 2.4rem; font-weight: 900; line-height: 1.1; }
+    .gpill { display: inline-block; margin-top: 7px; padding: 6px 12px; border-radius: 999px; font-weight: 800; font-size: 0.87rem; }
+    .gpill.pass { background: var(--ok-bg); color: var(--ok-t); border: 1px solid var(--ok-b); }
+    .gpill.fail { background: var(--err-bg); color: var(--err-t); border: 1px solid var(--err-b); }
+    .r-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .clist { display: flex; flex-direction: column; gap: 8px; }
+    .crow { display: grid; grid-template-columns: 1fr 90px 44px; gap: 8px; align-items: center; font-size: 0.81rem; }
+    .ctrack { height: 9px; background: var(--inset); border-radius: 999px; overflow: hidden; }
+    .cfill { height: 100%; border-radius: 999px; }
+    .cbox { display: none; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: var(--err-bg); border: 1px solid var(--err-b); font-size: 0.8rem; }
+    .cbox.vis { display: flex; }
+
+    @media (max-width: 780px) {
+      .stats, .seg-bar, .modes, .dgrid, .r-hero, .r-grid { grid-template-columns: 1fr; }
+      .crow { grid-template-columns: 1fr 70px 42px; }
+      .kbd { display: none; }
+      .doc-sheet { padding: 13px; font-size: 0.91rem; line-height: 1.72; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="top-left">
+        <a href="index.html" class="hub-btn" title="Zurück zum Start-Hub">← Hub</a>
+        <div class="brand" id="btnLogo" title="Startmenü">
+          <div class="badge">AEVO · 4 / 4</div>
+          <div>
+            <div class="b-title">
+              IHK AEVO Prüfungstrainer – Teil 4 von 4 (HF 4 &amp; DQR 1–8)
+              <span class="tag-v2">Upgrade v2 · 8 Formate</span>
+            </div>
+            <div class="b-sub">85 Wissensfelder · 16 Reihenfolgen · 10 Text-Minenfelder · Rechtsstand 2025/2026</div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-sm" id="btnTheme" type="button">☀/☾ Design</button>
+        <button class="btn btn-sm" id="btnHome" type="button" style="display:none;">Startmenü</button>
+      </div>
+    </header>
+
+    <!-- START VIEW -->
+    <section id="vStart" class="view active">
+      <div class="card">
+        <div class="stats">
+          <div class="stat"><div class="stat-l">Gelernt (Teil 4)</div><div class="stat-v" id="stDone">0 / 85</div></div>
+          <div class="stat"><div class="stat-l">Fehlerspeicher</div><div class="stat-v" id="stErr">0</div></div>
+          <div class="stat"><div class="stat-l">Bestnote</div><div class="stat-v" id="stBest">–</div></div>
+          <div class="stat"><div class="stat-l">Zeit-Abläufe</div><div class="stat-v" id="stTo">0</div></div>
+        </div>
+
+        <!-- FRAGESTIL + TARNMODUS -->
+        <div class="panel">
+          <div class="panel-h">
+            <span class="panel-t">1. Fragestil-Auswahl (8-Formate-Chaos-Engine)</span>
+            <label class="tgl">
+              <input type="checkbox" id="chkStealth" checked />
+              <span>Tarnmodus (Fallentyp bis nach Antwort verbergen)</span>
+            </label>
+          </div>
+          <div class="pills" id="fmtPills"></div>
+        </div>
+
+        <!-- ZEIT-STRESS-MODUS -->
+        <div class="panel">
+          <div class="panel-h">
+            <span class="panel-t">2. Textmengenabhängiger Zeit-Stress-Modus (0 Sek. = 0 Punkte)</span>
+            <span class="chip" id="stressInfoChip">Aus (Kein Countdown)</span>
+          </div>
+          <div class="seg-bar" id="stressSeg">
+            <button type="button" class="seg-btn active" data-st="off">Aus (Kein Zeitdruck)</button>
+            <button type="button" class="seg-btn" data-st="real">Realistisch (~0,45 s/Wort)</button>
+            <button type="button" class="seg-btn" data-st="straff">Straff (~0,30 s/Wort)</button>
+            <button type="button" class="seg-btn" data-st="hard">Hardcore (~0,18 s/Wort)</button>
+          </div>
+        </div>
+
+        <!-- 8 SCHNELLSTART-KARTEN -->
+        <div class="modes">
+          <div class="mode feat-dqr full">
+            <div>
+              <div class="m-kick">★ Spezial-Fokus · Block 5</div>
+              <div class="m-tit">DQR 1–8 Spezial-Training (25 Fragen)</div>
+              <div class="m-desc">Alle acht Niveaustufen, vier Kompetenzsäulen, BBiG-Fortbildungsstufen (§§ 53a–53d), Gastgewerbe-Abschlüsse, AFBG, Stipendien &amp; AEVO-Einordnung.</div>
+            </div>
+            <div class="m-foot">
+              <span class="chip" id="chipDqr">0 / 25 ✓</span>
+              <button class="btn btn-acc" id="btnDqr" type="button">DQR-Spezial starten →</button>
+            </div>
+          </div>
+
+          <div class="mode feat-pri">
+            <div>
+              <div class="m-kick">Gesamttraining</div>
+              <div class="m-tit">Komplett-Training Teil 4 (Alle 85 Fragen)</div>
+              <div class="m-desc">Alle fünf Themenblöcke zu Prüfung, Zulassung, Beendigung, Zeugnisrecht &amp; DQR 1–8 im gewählten Format.</div>
+            </div>
+            <div class="m-foot">
+              <span class="chip">85 Wissensfelder</span>
+              <button class="btn btn-pri" id="btnAll" type="button">Starten →</button>
+            </div>
+          </div>
+
+          <div class="mode">
+            <div>
+              <div class="m-kick">Handlungsfeld 4 · Blöcke 1–4</div>
+              <div class="m-tit">HF 4 ohne DQR (60 Fragen – Blöcke 1–4)</div>
+              <div class="m-desc">Gezieltes Training zu Prüfungen, Zulassung (§§ 43–46), Beendigung/Übernahme (§§ 21, 24) &amp; Zeugnis (§ 16 BBiG).</div>
+            </div>
+            <div class="m-foot">
+              <span class="chip" id="chipHf4">0 / 60 ✓</span>
+              <button class="btn btn-pri" id="btnHf4" type="button">HF 4 starten</button>
+            </div>
+          </div>
+
+          <div class="mode">
+            <div>
+              <div class="m-kick">Prüfungs-Check</div>
+              <div class="m-tit">25er-IHK-Simulation (Gemischter Durchlauf)</div>
+              <div class="m-desc">25 zufällige Aufgaben quer durch HF 4 &amp; DQR 1–8 inkl. Mehrfachauswahl &amp; Text-Minenfeldern.</div>
+            </div>
+            <div class="m-foot">
+              <label class="tgl" style="font-size:0.79rem;">
+                <input type="checkbox" id="chkSimMine" checked /><span>inkl. Minenfelder</span>
+              </label>
+              <button class="btn btn-acc" id="btnSim" type="button">Simulation starten</button>
+            </div>
+          </div>
+
+          <div class="mode feat-dqr">
+            <div>
+              <div class="m-kick">💣 Dynamische Fehler &amp; Fristen</div>
+              <div class="m-tit">Text-Minenfeld-Spezial (10 Dokumente)</div>
+              <div class="m-desc">5 HF-4-Dokumente &amp; 5 DQR-Dokumente – bei jedem Durchgang wechseln Fristen und Rechtsfehler!</div>
+            </div>
+            <div class="m-foot">
+              <div class="pills" id="mineCntPills">
+                <button type="button" class="pill" data-mn="2">2</button>
+                <button type="button" class="pill acc-active" data-mn="3">3</button>
+                <button type="button" class="pill" data-mn="4">4</button>
+                <button type="button" class="pill" data-mn="5">5</button>
+                <button type="button" class="pill" data-mn="10">Alle 10</button>
+              </div>
+              <button class="btn btn-acc" id="btnMineSpec" type="button">Minenfeld (3 Texte) →</button>
+            </div>
+          </div>
+
+          <div class="mode">
+            <div>
+              <div class="m-kick">☑ X aus 5 / X aus 6</div>
+              <div class="m-tit">Mehrfachauswahl-Drill (20 Aufgaben)</div>
+              <div class="m-desc">20 dynamische Mehrfachauswahl-Aufgaben mit klarem Anzahl-Hinweis &amp; Einzelbegründung pro Aussage.</div>
+            </div>
+            <div class="m-foot">
+              <span class="chip">20 Aufgaben</span>
+              <button class="btn btn-pri" id="btnMsDrill" type="button">Drill starten</button>
+            </div>
+          </div>
+
+          <div class="mode">
+            <div>
+              <div class="m-kick">Stufen &amp; Zuordnungen</div>
+              <div class="m-tit">Reihenfolge- &amp; Zuordnungs-Drill (16 Aufgaben)</div>
+              <div class="m-desc">DQR 1–8, §§ 53b–53d (400/1.200/1.600 Std.), Gastgewerbe-Leiter, Zeugnisnoten 1–5, Fristen &amp; Zulassungswege.</div>
+            </div>
+            <div class="m-foot">
+              <span class="chip">16 Spezialaufgaben</span>
+              <button class="btn btn-pri" id="btnSeqDrill" type="button">Drill starten</button>
+            </div>
+          </div>
+
+          <div class="mode full">
+            <div>
+              <div class="m-kick">Gezieltes Nachlernen</div>
+              <div class="m-tit">Fehlerspeicher-Training (<span id="errLbl">0</span> Aufgaben)</div>
+              <div class="m-desc">Falsch beantwortete oder abgelaufene Aufgaben erscheinen beim Wiederholen im Chaos-Modus in einem neuen Format.</div>
+            </div>
+            <div class="m-foot">
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-pri" id="btnErr" type="button" disabled>Fehler üben</button>
+                <button class="btn btn-err btn-sm" id="btnAskReset" type="button" disabled>Fehlerspeicher leeren</button>
+              </div>
+              <div class="cbox" id="cboxReset">
+                <span>Fehlerspeicher wirklich leeren?</span>
+                <button class="btn btn-err btn-sm" id="btnDoReset" type="button">Ja, leeren</button>
+                <button class="btn btn-sm" id="btnNoReset" type="button">Abbrechen</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- THEMENBLÖCKE 1–5 -->
+      <div class="card">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <h2 style="font-size:1.03rem; font-weight:800;">Individuelle Themenblock-Auswahl (Blöcke 1–5)</h2>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-sm" id="btnSelAll" type="button">Alle</button>
+            <button class="btn btn-sm" id="btnSelNone" type="button">Keine</button>
+          </div>
+        </div>
+        <div class="b-grid" id="blockGrid"></div>
+        <div class="b-act">
+          <span class="chip" id="selInfo">5 Blöcke ausgewählt (85 Fragen)</span>
+          <button class="btn btn-pri" id="btnStartSel" type="button">Ausgewählte Blöcke starten →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="vQuiz" class="view">
+      <div class="q-bar">
+        <div style="font-weight:800; font-size:0.94rem;" id="qProg">Aufgabe 1 von 25</div>
+        <div class="chips">
+          <span class="chip ok" id="okChip">✓ 0</span>
+          <span class="chip err" id="errChip">✕ 0</span>
+        </div>
+      </div>
+      <div class="ptrack"><div class="pfill" id="pFill"></div></div>
+
+      <!-- STRESS TIMER -->
+      <div class="tmr-box" id="tmrBox">
+        <div class="tmr-top">
+          <div class="tmr-clk ok" id="tmrClk">00:45</div>
+          <div class="tmr-info" id="tmrInfo">⏱️ 45 Sek. für 70 Wörter</div>
+        </div>
+        <div class="tmr-track"><div class="tmr-fill" id="tmrFill"></div></div>
+      </div>
+      <div class="to-banner" id="toBanner">⏱️ Zeit abgelaufen – 0 Punkte! Die vollständige Lösung und Erklärung sind unten eingeblendet.</div>
+
+      <div class="card">
+        <div class="q-badges">
+          <span class="bhf" id="qBlk">HF 4 · Block 1</span>
+          <span class="btrap" id="qTrap" style="display:none;">Format</span>
+          <span class="bstl" id="qStl" style="display:none;">Tarnmodus aktiv – erkenne die Falle selbst!</span>
+        </div>
+        <div class="q-txt" id="qTxt"></div>
+        <div class="hint-bar" id="hintBar">
+          <span id="hintTxt"></span>
+          <span class="cnt-pill" id="hintCnt"></span>
+        </div>
+        <div class="tbox" id="tBox"></div>
+        <div id="bodyHost"></div>
+
+        <!-- FEEDBACK -->
+        <div class="fb" id="fbBox">
+          <div class="fb-h" id="fbHead"></div>
+          <div id="fbContent"></div>
+        </div>
+
+        <div class="q-foot">
+          <span class="kbd">Tastatur: 1–6 wählen · Enter = Prüfen / Weiter</span>
+          <div style="display:flex; gap:9px; margin-left:auto;">
+            <button class="btn btn-sm" id="btnAbort" type="button">Auswerten</button>
+            <button class="btn btn-acc" id="btnCheck" type="button" style="display:none;">Prüfen</button>
+            <button class="btn btn-pri" id="btnNext" type="button" disabled>Nächste Aufgabe →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULT VIEW -->
+    <section id="vRes" class="view">
+      <div class="card">
+        <div class="r-hero">
+          <div>
+            <div class="m-kick">IHK-Auswertung (Notenschlüssel 1–6)</div>
+            <div class="s-big" id="rPct">0 %</div>
+            <div id="rSub" style="color:var(--muted); margin-top:4px;">0 von 0 Aufgaben richtig</div>
+            <div class="gpill" id="rGrade">Note</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:9px;">
+            <button class="btn btn-acc" id="btnRetryErr" type="button" style="display:none;">Fehler im neuen Zufallsformat wiederholen</button>
+            <button class="btn btn-pri" id="btnRetryMix" type="button">Neuer Durchgang (frisch gemischt)</button>
+            <button class="btn" id="btnResHome" type="button">Zurück zum Startmenü</button>
+          </div>
+        </div>
+        <div class="r-grid">
+          <div>
+            <h3 style="font-size:0.97rem; font-weight:800; margin-bottom:10px;">Ergebnis nach Themenblöcken (1–5)</h3>
+            <div class="clist" id="rBlkChart"></div>
+          </div>
+          <div>
+            <h3 style="font-size:0.97rem; font-weight:800; margin-bottom:10px;">Fallen-Radar (alle 8 Prüfungsformate)</h3>
+            <div class="clist" id="rFmtChart"></div>
+            <div id="rTimeBox" style="margin-top:11px; padding:10px 12px; border-radius:9px; background:var(--elev); border:1px solid var(--border); font-size:0.82rem; color:var(--muted);"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         1. ABSTURZSICHERER STORAGE-WRAPPER (SCHLÜSSEL: aevo_4er_teil4_v1)
+            Speichert { learned, wrong, mastered, errors, bestPct, stats, theme }
+            für 100 % Kompatibilität mit index.html (Hub).
+         ===================================================================== */
+      const STORE_KEY = "aevo_4er_teil4_v1";
+      let mem = { learned: [], wrong: [], mastered: [], errors: [], bestPct: null, stats: { timeouts: 0, runs: 0 }, theme: "dark" };
+
+      function loadSt() {
+        try {
+          const raw = window.localStorage.getItem(STORE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(mem));
+          const p = JSON.parse(raw);
+          const learned = Array.isArray(p.learned) ? p.learned : (Array.isArray(p.mastered) ? p.mastered : []);
+          const wrong = Array.isArray(p.wrong) ? p.wrong : (Array.isArray(p.errors) ? p.errors : []);
+          return {
+            learned, mastered: learned, wrong, errors: wrong,
+            bestPct: typeof p.bestPct === "number" ? p.bestPct : null,
+            stats: Object.assign({ timeouts: 0, runs: 0 }, p.stats || {}),
+            theme: p.theme === "light" ? "light" : "dark"
+          };
+        } catch (e) {
+          return JSON.parse(JSON.stringify(mem));
+        }
+      }
+
+      let st = loadSt();
+      let learnedSet = new Set(st.learned);
+      let wrongSet = new Set(st.wrong);
+
+      function persist() {
+        const lArr = Array.from(learnedSet), wArr = Array.from(wrongSet);
+        st.learned = lArr; st.mastered = lArr;
+        st.wrong = wArr; st.errors = wArr;
+        mem = JSON.parse(JSON.stringify(st));
+        try { window.localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch (e) {}
+      }
+
+      if (st.theme === "light") document.documentElement.setAttribute("data-theme", "light");
+
+      /* =====================================================================
+         2. BLÖCKE, FORMATE & STRESS-PARAMETER
+         ===================================================================== */
+      const BLOCKS = [
+        { id: 1, name: "Prüfungsvorbereitung, Prüfungsarten & Prüfungsausschuss", short: "B1 · Prüfungen", count: 15 },
+        { id: 2, name: "Zulassung zur Abschlussprüfung & Sonderformen (§§ 43–46, 65)", short: "B2 · Zulassung", count: 15 },
+        { id: 3, name: "Beendigung, Verlängerung, Wiederholung & Übernahme", short: "B3 · Beendigung", count: 15 },
+        { id: 4, name: "Zeugnisrecht (§ 16 BBiG) & Geheimcodes", short: "B4 · Zeugnisrecht", count: 15 },
+        { id: 5, name: "DQR 1–8 Spezialblock & BBiG-Fortbildungsstufen", short: "B5 · DQR 1–8", count: 25, dqr: true }
+      ];
+
+      const FORMATS = [
+        { id: "chaos",  label: "🎲 Zufalls-Chaos (Alle 8)",  short: "Zufalls-Chaos" },
+        { id: "matrix", label: "1. 2×2-Zwillingsmatrix",     short: "2×2-Zwillingsmatrix" },
+        { id: "neg",    label: "2. Negativ-Frage (NICHT)",   short: "Negativ-Frage (NICHT)" },
+        { id: "quant",  label: "3. All-Quantoren-Falle",     short: "All-Quantoren-Falle" },
+        { id: "weil",   label: "4. Weil-Falle",              short: "Weil-Falle" },
+        { id: "raster", label: "5. Antwort-Raster (I–IV)",   short: "Antwort-Raster (I–IV)" },
+        { id: "seq",    label: "6. Reihenfolge & Zuordnung", short: "Reihenfolge & Zuordnung" },
+        { id: "multi",  label: "7. Mehrfachauswahl (X/5–6)", short: "Mehrfachauswahl X/5–6" },
+        { id: "mine",   label: "8. Text-Minenfeld",          short: "Text-Minenfeld" }
+      ];
+
+      const STRESS = {
+        off:    { label: "Aus (Kein Countdown)",    base: 0,  perW: 0,    bonus: 0 },
+        real:   { label: "Realistisch (~0,45 s/W)", base: 16, perW: 0.45, bonus: 14 },
+        straff: { label: "Straff (~0,30 s/W)",      base: 11, perW: 0.30, bonus: 9 },
+        hard:   { label: "Hardcore (~0,18 s/W)",    base: 7,  perW: 0.18, bonus: 6 }
+      };
+
+      /* =====================================================================
+         3. EXAKT 85 STRENG LEKTORIERTE WISSENSFELDER (HF 4 & DQR 1–8)
+            Symmetrische Templates ({A}, {B}) + grammatikalisch perfekte Nebensätze!
+            [0:id, 1:b, 2:law, 3:stem, 4:tpl, 5:aR, 6:aW, 7:bR, 8:bW,
+             9:qStmt, 10:qR, 11:qW, 12:rR, 13:rW, 14:tip]
+         ===================================================================== */
+      const RAW_KB = [
+        // ==================== BLOCK 1 (1–15): Prüfungsvorbereitung, Prüfungsarten & Prüfungsausschuss ====================
+        [1,1,"§ 48 BBiG","Zweck und Wirkung der klassischen Zwischenprüfung:",
+          "Die klassische Zwischenprüfung dient {A}, wobei ihr Ergebnis {B}.",
+          "der Ermittlung des aktuellen Ausbildungsstandes","der endgültigen Festlegung der Abschlussnote","nicht in das Gesamtergebnis der Abschlussprüfung einfließt","zu 40 Prozent in die Abschlussnote einfließt",
+          "Die Teilnahme an der vorgeschriebenen Zwischenprüfung ist {Q} Voraussetzung für die Zulassung zur Abschlussprüfung.",
+          "zwingend nach § 43 Abs. 1 Nr. 2 BBiG, unabhängig von der erreichten Punktzahl","nur dann ausreichend, wenn mindestens die Note 4 erreicht wurde",
+          "§ 48 BBiG die klassische Zwischenprüfung als reine Lernstandskontrolle ohne Bestehensgrenze ausgestaltet","ein schlechtes Zwischenprüfungsergebnis das Ausbildungsverhältnis sofort beendet",
+          "Klassische Zwischenprüfung (§ 48 BBiG): Teilnahme ist Pflicht für die Zulassung, aber kein Durchfallen und keine Gewichtung."],
+        [2,1,"§ 37 BBiG","Rechtlicher Grundsatz zur Abschlussprüfung:",
+          "In anerkannten Ausbildungsberufen werden {A} durchgeführt, über deren Bestehen {B} ausstellt.",
+          "bundeseinheitlich geregelte Abschlussprüfungen","rein interne Betriebsabschlüsse ohne Kammerbeteiligung","die zuständige Stelle ein Prüfungszeugnis","der Ausbildungsbetrieb eine formlose Teilnahmebestätigung",
+          "Die Abschlussprüfung nach § 37 Abs. 1 BBiG prüft {Q} die berufliche Handlungsfähigkeit.",
+          "umfassend in den durch die Ausbildungsordnung festgelegten Prüfungsbereichen","ausschließlich das theoretische Wissen aus der Berufsschule",
+          "§ 38 BBiG die Feststellung der beruflichen Handlungsfähigkeit als zentrales Prüfungsziel vorschreibt","praktische Fertigkeiten nicht Gegenstand von Kammerprüfungen sind",
+          "§ 37 & § 38 BBiG: Die Abschlussprüfung prüft die berufliche Handlungsfähigkeit und schließt mit dem Kammerzeugnis ab."],
+        [3,1,"§ 44 BBiG","Besonderheit der gestreckten Abschlussprüfung:",
+          "Bei der gestreckten Abschlussprüfung ersetzt Teil 1 {A} und fließt {B} ein.",
+          "die klassische Zwischenprüfung","die mündliche Ergänzungsprüfung","direkt gewichtet in das Gesamtergebnis der Abschlussprüfung","überhaupt nicht in das Gesamtergebnis der Abschlussprüfung",
+          "Teil 1 der gestreckten Abschlussprüfung kann bei schwachem Ergebnis {Q} wiederholt werden.",
+          "nicht isoliert vor Teil 2, sondern erst nach dem Nichtbestehen der gesamten Abschlussprüfung","vor Teil 2 beliebig oft eigenständig",
+          "§ 44 BBiG Teil 1 und Teil 2 rechtlich als zeitlich getrennte Bestandteile einer einzigen Abschlussprüfung definiert","Teil 1 eine völlig eigenständige Abschlussprüfung darstellt",
+          "Gestreckte Abschlussprüfung (§ 44 BBiG): Teil 1 zählt zur Endnote, kann aber nicht isoliert vor Teil 2 wiederholt werden."],
+        [4,1,"§ 15 Abs. 1 Nr. 5 BBiG","Bezahlte Freistellung am Vortag der schriftlichen Abschlussprüfung:",
+          "Der Ausbildende muss {A} an dem Arbeitstag freistellen, der {B} unmittelbar vorangeht.",
+          "alle jugendlichen und volljährigen Auszubildenden","ausschließlich jugendliche Auszubildende unter 18 Jahren","der schriftlichen Abschlussprüfung","der praktischen Zwischenprüfung",
+          "Die Freistellung am Arbeitstag unmittelbar vor der schriftlichen Abschlussprüfung wird {Q} auf den Erholungsurlaub angerechnet.",
+          "nicht, sondern erfolgt unter voller Fortzahlung der Ausbildungsvergütung","grundsätzlich als ein voller Urlaubstag",
+          "§ 15 Abs. 1 Nr. 5 BBiG in Verbindung mit § 19 Abs. 1 Nr. 1 BBiG Jugendliche und Volljährige hierbei gleichstellt","volljährige Auszubildende diesen freien Tag privat finanzieren müssen",
+          "§ 15 Abs. 1 Nr. 5 BBiG: Bezahlte Freistellung am Arbeitstag direkt vor der schriftlichen Abschlussprüfung für alle Auszubildenden!"],
+        [5,1,"§ 15 BBiG / § 10 JArbSchG","Freistellung für die Teilnahme an Prüfungen:",
+          "Für die Teilnahme an Prüfungen sowie {A} ist der Auszubildende {B} freizustellen.",
+          "an Ausbildungsmaßnahmen außerhalb der Ausbildungsstätte","an privater Nachhilfe am Wochenende","unter Fortzahlung der Ausbildungsvergütung","unter Verrechnung mit vorhandenen Überstunden",
+          "Die Prüfungszeit einschließlich Pausen und notwendiger Wegezeiten wird {Q} auf die Ausbildungszeit angerechnet.",
+          "vollständig nach § 15 Abs. 2 BBiG bzw. § 10 JArbSchG","niemals, sondern muss nachgearbeitet werden",
+          "§ 15 BBiG und § 10 JArbSchG dem Auszubildenden die ungehinderte Prüfungsteilnahme ohne Verdienstausfall garantieren","Prüfungstage arbeitsrechtlich als unbezahlter Sonderurlaub gelten",
+          "§ 15 BBiG & § 10 JArbSchG: Prüfungszeit inklusive Pausen und Wegezeiten wird bezahlt freigestellt."],
+        [6,1,"HF 4.1","Systematische Prüfungsvorbereitung im Betrieb:",
+          "Eine wirksame betriebliche Prüfungsvorbereitung beginnt mit {A} und umfasst anschließend {B}.",
+          "einem Soll-Ist-Abgleich anhand des betrieblichen Ausbildungsplans","dem eigenmächtigen Streichen schwieriger Prüfungsinhalte","das gezielte Schließen von Lernlücken sowie realistische Prüfungssimulationen","die vollständige Befreiung vom gesamten Berufsschulunterricht",
+          "Die systematische Prüfungsvorbereitung sollte im Betrieb {Q} einsetzen.",
+          "mehrere Monate vor dem Prüfungstermin, damit Zeit zum Schließen von Lücken bleibt","erst am gesetzlich freien Tag unmittelbar vor der schriftlichen Prüfung",
+          "frühzeitige Planung sowohl fachliche Sicherheit als auch einen spürbaren Abbau von Prüfungsangst bewirkt","die Prüfungsvorbereitung ausschließlich Aufgabe der Berufsschule ist",
+          "Prüfungsvorbereitung: Rechtzeitiger Soll-Ist-Abgleich + Lücken schließen + realistische Simulationen."],
+        [7,1,"Lernpsychologie","Umgang mit Prüfungsangst vor der Abschlussprüfung:",
+          "Starke Prüfungsangst kann durch Stresshormone {A}; wirksam entgegenwirken lassen sich ihr vor allem {B}.",
+          "den Abruf vorhandenen Wissens blockieren (Affekthemmung)","das Langzeitgedächtnis dauerhaft und vollständig löschen","realistische Probeläufe, frühe Zeitplanung und Atemtechniken","ständige Warnungen vor den Folgen eines Durchfallens",
+          "Bei einem akuten Blackout in der Prüfung ist das erlernte Fachwissen {Q}.",
+          "nur vorübergehend im Zugriff blockiert und durch Beruhigung wieder abrufbar","unwiderruflich aus dem Gedächtnis verschwunden",
+          "Stresshormone kurzfristig den Wissensabruf hemmen, die Gedächtnisspuren selbst aber bestehen bleiben","Blackouts ausschließlich bei unvorbereiteten Prüflingen auftreten",
+          "Prüfungsangst: Probeläufe machen das Unbekannte vertraut und verhindern Affekthemmungen."],
+        [8,1,"§ 40 Abs. 2 BBiG","Zusammensetzung und Parität des Prüfungsausschusses:",
+          "Der Prüfungsausschuss besteht aus mindestens {A} Mitgliedern: Beauftragten der Arbeitgeber und der Arbeitnehmer in gleicher Zahl sowie {B}.",
+          "drei","fünf","mindestens einer Lehrkraft einer berufsbildenden Schule","mindestens einem Vertreter der Agentur für Arbeit",
+          "Arbeitgeber- und Arbeitnehmervertreter müssen im Prüfungsausschuss nach § 40 Abs. 2 BBiG {Q} vertreten sein.",
+          "in gleicher Zahl (paritätisch) und zusammen mindestens zwei Drittel der Gesamtmitglieder bilden","stets im Verhältnis drei zu eins zugunsten der Arbeitgeber",
+          "§ 40 Abs. 2 BBiG eine unabhängige, ausgewogene und praxisnahe Bewertung durch beide Sozialpartner absichert","nur hauptamtliche IHK-Mitarbeiter Prüfungsleistungen bewerten dürfen",
+          "§ 40 Abs. 2 BBiG: Mindestens 3 Mitglieder (AG + AN in gleicher Zahl, zusammen mind. 2/3, plus mind. 1 Lehrkraft)."],
+        [9,1,"§ 40 Abs. 6 BBiG","Ehrenamtlichkeit und Entschädigung im Prüfungsausschuss:",
+          "Die Tätigkeit im Prüfungsausschuss ist {A}; für bare Auslagen und Zeitversäumnis wird {B} gewährt.",
+          "ehrenamtlich","eine hauptamtliche Beschäftigung bei der IHK","eine angemessene Entschädigung","ein tarifliches Monatsgehalt",
+          "Die Mitglieder des Prüfungsausschusses werden von der zuständigen Stelle für längstens {Q} berufen.",
+          "fünf Jahre (§ 40 Abs. 3 BBiG)","zwei Jahre",
+          "§ 40 BBiG die wirtschaftliche Selbstverwaltung auf ehrenamtlicher Basis mit fairer Aufwandsentschädigung regelt","Prüfer gesetzlich auf jegliche Auslagenerstattung verzichten müssen",
+          "§ 40 Abs. 3 & 6 BBiG: Berufung für längstens 5 Jahre, ehrenamtlich mit angemessener Entschädigung."],
+        [10,1,"§ 41 BBiG","Beschlussfähigkeit und Abstimmung im Prüfungsausschuss:",
+          "Der Prüfungsausschuss ist beschlussfähig, wenn {A} der Mitglieder mitwirken; bei Stimmengleichheit gibt {B} den Ausschlag.",
+          "zwei Drittel, mindestens aber drei","die Hälfte, mindestens aber zwei","die Stimme des Vorsitzenden","das Losverfahren",
+          "Beschlüsse des Prüfungsausschusses werden nach § 41 Abs. 2 BBiG grundsätzlich mit {Q} gefasst.",
+          "der Mehrheit der abgegebenen Stimmen (bei Stimmengleichheit entscheidet die Stimme des Vorsitzenden)","ausnahmslos zwingender Einstimmigkeit aller Mitglieder",
+          "§ 41 Abs. 2 BBiG die Handlungs- und Entscheidungsfähigkeit des Ausschusses auch bei unterschiedlichen Einschätzungen sichert","bei Uneinigkeit jede Prüfung automatisch als nicht bestanden gilt",
+          "§ 41 BBiG: Beschlussfähig ab 2/3 (mind. 3 Mitglieder); einfache Mehrheit; bei Stimmengleichheit zählt der Vorsitz."],
+        [11,1,"§§ 20, 21 VwVfG","Befangenheit im Prüfungsausschuss:",
+          "Ein Mitglied des Prüfungsausschusses darf an einer Prüfung {A}, wenn es etwa {B} des Prüflings ist.",
+          "nicht mitwirken (Ausschluss wegen Befangenheit)","trotzdem mit doppeltem Stimmrecht abstimmen","ein naher Angehöriger oder der unmittelbare eigene Ausbilder","ein zufälliger Mitarbeiter einer fremden Firma",
+          "Die Mitwirkung eines befangenen Prüfers (z. B. des eigenen Vaters) macht die Prüfungsentscheidung {Q}.",
+          "rechtswidrig und im Rechtsbehelfsverfahren anfechtbar","völlig unproblematisch, solange fair benotet wurde",
+          "der Grundsatz der Chancengleichheit (Art. 3 GG) bereits den Anschein von Parteilichkeit verbietet","Ausbilder immer ihre eigenen Auszubildenden prüfen sollen",
+          "Befangenheit (§§ 20, 21 VwVfG): Angehörige und eigene Ausbilder sind von der Mitwirkung ausgeschlossen!"],
+        [12,1,"§ 42 Abs. 2 BBiG","Einsatz von Prüferdelegationen:",
+          "Die zuständige Stelle kann zur Abnahme einzelner Prüfungsleistungen {A} berufen, die aus mindestens {B} Mitgliedern bestehen.",
+          "Prüferdelegationen","einzelne betriebliche Ausbilder","zwei","sechs",
+          "Prüferdelegationen nach § 42 Abs. 2 BBiG werden eingesetzt, um {Q}.",
+          "einzelne Prüfungsleistungen abzunehmen und abschließend zu bewerten, was das Ehrenamt entlastet","den gesamten Prüfungsausschuss dauerhaft abzuschaffen",
+          "§ 42 Abs. 2 BBiG bei hohen Prüflingszahlen flexible, dennoch unabhängige Bewertungen ermöglicht","Prüferdelegationen seit 2020 gesetzlich abgeschafft wurden",
+          "§ 42 Abs. 2 BBiG: Prüferdelegationen (mindestens 2 Prüfer) entlasten den Prüfungsausschuss bei Einzelbewertungen."],
+        [13,1,"Prüfungsordnung","Rechtsfolgen bei Täuschungshandlungen in der Prüfung:",
+          "Wird ein Prüfling bei einer Täuschung ertappt, entscheidet {A}; in schweren Fällen wird die gesamte Prüfung mit {B} bewertet.",
+          "der Prüfungsausschuss nach Anhörung des Prüflings","die Prüfungsaufsicht sofort endgültig allein","ungenügend (null Punkte / nicht bestanden)","einem pauschalen Abzug von zehn Prozent",
+          "Die Prüfungsaufsicht vor Ort darf bei einem Täuschungsverdacht {Q} den endgültigen Ausschluss von allen künftigen Versuchen verfügen.",
+          "nicht, sondern sie protokolliert den Vorfall, sichert Beweise und legt ihn dem Prüfungsausschuss vor","sofort und unanfechtbar vor Ort",
+          "nur der Prüfungsausschuss als zuständiges Gremium den Verwaltungsakt der Prüfungsbewertung beschließt","bei Täuschungen kein Protokoll angefertigt werden darf",
+          "Täuschung: Aufsicht protokolliert und sichert Beweise → Prüfungsausschuss entscheidet (bis 0 Punkte)."],
+        [14,1,"Prüfungsordnung","Rücktritt wegen Krankheit vor oder während der Prüfung:",
+          "Tritt ein Prüfling aus wichtigem Grund mit {A} zurück, gilt die Prüfung als {B}.",
+          "unverzüglicher Anzeige und ärztlichem Attest","mündlicher Abmeldung am übernächsten Tag","nicht abgelegt (kein Prüfungsversuch verbraucht)","mit null Punkten nicht bestanden",
+          "Tritt ein Prüfling nach Beginn der Prüfung ohne wichtigen Grund zurück, gilt die Prüfung {Q}.",
+          "als nicht bestanden, sodass ein Prüfungsversuch verbraucht ist","als nicht abgelegt ohne rechtliche Folgen",
+          "ein unentschuldigter Abbruch nach Kenntnis der Aufgaben die Chancengleichheit verletzen würde","Prüflinge den Prüfungsraum jederzeit grundlos verlassen dürfen",
+          "Rücktritt mit wichtigem Grund + Attest = nicht abgelegt; ohne wichtigen Grund = nicht bestanden!"],
+        [15,1,"Ausbildungsordnung","Voraussetzungen der mündlichen Ergänzungsprüfung:",
+          "Eine mündliche Ergänzungsprüfung kommt in Betracht, wenn in einem schriftlichen Bereich {A} erzielt wurde und sie {B} gibt.",
+          "eine mangelhafte Leistung (Note 5)","eine ungenügende Leistung (Note 6)","für das Bestehen der gesamten Abschlussprüfung den Ausschlag","die Chance auf Verbesserung von Note 2 auf Note 1",
+          "Eine mündliche Ergänzungsprüfung dauert in der Regel etwa {Q} und wird im Verhältnis 2:1 (schriftlich zu mündlich) gewichtet.",
+          "15 Minuten auf Antrag des Prüflings","60 Minuten auf Anordnung des Betriebs",
+          "sie gezielt knappe Bestehensfälle retten soll, nicht aber allgemeine Notenverbesserungen ermöglicht","jeder Prüfling damit jede beliebige Note frei verbessern darf",
+          "Mündliche Ergänzungsprüfung: Auf Antrag bei Note 5, wenn sie fürs Bestehen entscheidend ist (ca. 15 Min., Gewichtung 2:1)."],
+
+        // ==================== BLOCK 2 (16–30): Zulassung zur Abschlussprüfung & Sonderformen ====================
+        [16,2,"§ 43 Abs. 1 Nr. 1 BBiG","Erste Voraussetzung der regulären Prüfungszulassung (Ausbildungszeit):",
+          "Regulär zugelassen wird, wer {A} zurückgelegt hat oder wessen Ausbildungsdauer nicht später als {B} nach dem Prüfungstermin endet.",
+          "die vorgeschriebene Ausbildungsdauer","eine allgemeine Schulzeit von zehn Jahren","zwei Monate","sechs Monate",
+          "Endet der Ausbildungsvertrag am 31. August und findet die Abschlussprüfung im Juli statt, ist § 43 Abs. 1 Nr. 1 BBiG {Q}.",
+          "erfüllt, weil das Vertragsende nicht später als zwei Monate nach dem Prüfungstermin liegt","nicht erfüllt, weil der Vertrag erst im August ausläuft",
+          "§ 43 Abs. 1 Nr. 1 BBiG eine Zwei-Monats-Toleranz für die zentralen Prüfungstermine der Kammern einräumt","Prüfungen stets exakt am letzten Vertragstag stattfinden müssen",
+          "§ 43 Abs. 1 Nr. 1 BBiG: Ausbildungszeit zurückgelegt (oder Vertragsende spätestens 2 Monate nach Prüfungstermin)."],
+        [17,2,"§ 43 Abs. 1 Nr. 2 BBiG","Zweite und dritte Voraussetzung (Zwischenprüfung & Ausbildungsnachweis):",
+          "Erforderlich sind die Teilnahme an {A} sowie das ordnungsgemäße Führen {B}.",
+          "vorgeschriebenen Zwischenprüfungen bzw. Teil 1 der gestreckten Prüfung","mindestens drei freiwilligen Betriebsprojekten","der vorgeschriebenen schriftlichen oder elektronischen Ausbildungsnachweise","privater Lernkarteien für die Berufsschule",
+          "Seit der BBiG-Novelle ist das ordnungsgemäße Führen des Ausbildungsnachweises {Q} Zulassungsvoraussetzung zur Abschlussprüfung.",
+          "zwingend nach § 43 Abs. 1 Nr. 2 BBiG, unabhängig davon, ob er schriftlich oder elektronisch geführt wird","nur noch freiwillig für minderjährige Auszubildende",
+          "der Ausbildungsnachweis den sachlichen und zeitlichen Ablauf der betrieblichen Ausbildung nachweist","das Berichtsheft gesetzlich abgeschafft wurde",
+          "§ 43 Abs. 1 Nr. 2 BBiG: Teilnahme an ZP/AP1 + ordnungsgemäß geführter schriftlicher oder elektronischer Ausbildungsnachweis."],
+        [18,2,"§ 43 Abs. 1 Nr. 3 BBiG","Vierte Voraussetzung der regulären Zulassung (Verzeichniseintragung):",
+          "Das Berufsausbildungsverhältnis muss {A} sein – es sei denn, der Auszubildende hat das Fehlen {B}.",
+          "im Verzeichnis der Berufsausbildungsverhältnisse eingetragen","beim zuständigen Finanzamt angemeldet","nicht zu vertreten (etwa bei einem Versäumnis des Betriebs)","nur mündlich beim Ausbilder entschuldigt",
+          "Hat der Ausbildungsbetrieb pflichtwidrig vergessen, den Vertrag bei der IHK einzutragen, wird der Auszubildende {Q} zugelassen.",
+          "dennoch, sofern die übrigen Voraussetzungen erfüllt sind","ausnahmslos nicht, weil die Eintragung fehlt",
+          "§ 43 Abs. 1 Nr. 3 BBiG den Auszubildenden vor organisatorischen Versäumnissen des Ausbildenden schützt","der Auszubildende selbst zur Eintragung nach § 36 BBiG verpflichtet ist",
+          "§ 43 Abs. 1 Nr. 3 BBiG: Eintragung im Verzeichnis (Ausnahme: Auszubildender hat das Fehlen nicht zu vertreten)."],
+        [19,2,"§ 45 Abs. 1 BBiG","Vorzeitige Zulassung zur Abschlussprüfung:",
+          "Vor Ablauf der Ausbildungszeit kann ein Auszubildender zugelassen werden, wenn {A} dies rechtfertigen – nach Anhörung {B}.",
+          "seine überdurchschnittlichen Leistungen (in der Regel besser als 2,49)","ein akuter Personalengpass im Ausbildungsbetrieb","des Ausbildenden und der Berufsschule","allein des Betriebsrats",
+          "Den Antrag auf vorzeitige Zulassung nach § 45 Abs. 1 BBiG stellt {Q}.",
+          "der Auszubildende selbst, ohne dass zwingend ein gemeinsamer Antrag mit dem Betrieb nötig ist","ausschließlich der Ausbildende gegen den Willen des Auszubildenden",
+          "§ 45 Abs. 1 BBiG ein eigenständiges Antragsrecht des leistungsstarken Auszubildenden nach Anhörung beider Lernorte vorsieht","der Betrieb ein absolutes Vetorecht gegen § 45 Abs. 1 BBiG besitzt",
+          "§ 45 Abs. 1 BBiG: Antrag durch Auszubildenden + Leistungen besser als 2,49 + Anhörung von Betrieb und Berufsschule."],
+        [20,2,"§ 45 Abs. 1 vs. § 8 Abs. 1 BBiG","Abgrenzung von vorzeitiger Zulassung und Verkürzung:",
+          "Die Verkürzung nach § 8 Abs. 1 ändert {A} auf gemeinsamen Antrag, während die vorzeitige Zulassung nach § 45 Abs. 1 {B} ermöglicht.",
+          "die vertragliche Ausbildungsdauer dauerhaft","lediglich den örtlichen Prüfungsort","einen früheren Prüfungstermin ohne vorherige Vertragsänderung","die Befreiung von der praktischen Prüfung",
+          "Fällt ein nach § 45 Abs. 1 BBiG vorzeitig zugelassener Auszubildender durch die Prüfung, läuft sein Vertrag {Q} weiter.",
+          "regulär bis zum ursprünglich vereinbarten Vertragsende","nicht weiter, sondern endet sofort am Prüfungstag",
+          "§ 45 Abs. 1 die vertragliche Laufzeit unberührt lässt und erst das Bestehen nach § 21 Abs. 2 vorzeitig beendet","beide Paragraphen rechtlich exakt dieselbe Wirkung entfalten",
+          "§ 8 Abs. 1 = Vertragsverkürzung (gemeinsamer Antrag); § 45 Abs. 1 = früherer Prüfungstermin (Antrag des Auszubildenden)."],
+        [21,2,"§ 45 Abs. 2 BBiG","Externe Zulassung zur Abschlussprüfung (Externenprüfung):",
+          "Zur Externenprüfung ohne Berufsausbildung wird zugelassen, wer mindestens {A} der regulären Ausbildungszeit im Beruf tätig war (bei 3-jährigem Beruf: {B}).",
+          "das Eineinhalbfache (1,5-Fache)","das Doppelte (2,0-Fache)","mindestens 4,5 Jahre","mindestens 6 Jahre",
+          "Bei der Externenprüfung nach § 45 Abs. 2 BBiG können auch einschlägige Ausbildungszeiten in einem anderen Beruf {Q} werden.",
+          "als Tätigkeitszeiten angerechnet","niemals berücksichtigt",
+          "§ 45 Abs. 2 BBiG beruflich erfahrenen Praktikern den Zugang zu einem vollwertigen Kammerabschluss eröffnet","Externe nur eine vereinfachte Hilfsprüfung ablegen dürfen",
+          "Externenprüfung (§ 45 Abs. 2 BBiG): Mindestens 1,5-fache Regelausbildungszeit (bei 3 Jahren = 4,5 Jahre Praxis)."],
+        [22,2,"§ 45 Abs. 2 S. 3 BBiG","Ausnahme von der 1,5-fachen Mindestzeit bei der Externenprüfung:",
+          "Vom Nachweis der 1,5-fachen Mindestzeit kann abgesehen werden, wenn {A} glaubhaft gemacht wird, dass {B}.",
+          "durch Zeugnisse oder auf andere Weise","durch eine bloße unbewiesene Behauptung","die erforderliche berufliche Handlungsfähigkeit erworben wurde","der Bewerber mindestens 40 Jahre alt ist",
+          "Wer die Externenprüfung nach § 45 Abs. 2 BBiG besteht, erhält {Q}.",
+          "exakt denselben vollwertigen Kammerabschluss wie duale Auszubildende","lediglich eine einfache Teilnahmebescheinigung ohne Berufsbezeichnung",
+          "die Externenprüfung exakt dieselben Prüfungsanforderungen prüft wie die reguläre Abschlussprüfung","auf dem Zeugnis zwingend „ohne Ausbildung“ vermerkt wird",
+          "§ 45 Abs. 2 S. 3 BBiG: Ausnahme von der 1,5-fachen Zeit bei Nachweis der Handlungsfähigkeit; Abschluss ist vollwertig."],
+        [23,2,"§ 45 Abs. 3 BBiG","Zulassung bei gleichwertigen schulischen Bildungsgängen:",
+          "Nach § 45 Abs. 3 BBiG wird zugelassen, wer in einer {A} ausgebildet wurde, die {B} entspricht.",
+          "berufsbildenden Schule oder sonstigen Berufsbildungseinrichtung","allgemeinbildenden Grundschule","einer dualen Berufsausbildung in einem anerkannten Ausbildungsberuf","einem zweiwöchigen Schülerpraktikum",
+          "§ 45 Abs. 3 BBiG ermöglicht die Zulassung zur Kammerprüfung {Q} auch für Absolventen gleichwertiger vollzeitschulischer Bildungsgänge.",
+          "gesetzlich bei anerkannten gleichwertigen Bildungsgängen","niemals, weil ausschließlich duale Betriebe zugelassen sind",
+          "das BBiG die Durchlässigkeit zwischen schulischer und dualer Berufsbildung absichert","berufsbildende Schulen keine prüfungsrelevanten Inhalte vermitteln",
+          "§ 45 Abs. 3 BBiG: Zulassung für Absolventen gleichwertiger vollzeitschulischer oder sonstiger Bildungsgänge."],
+        [24,2,"§ 37 Abs. 1 / PO","Befreiung und Anrechnung bestandener Prüfungsteile:",
+          "Bei einer Wiederholung der Abschlussprüfung wird der Prüfling auf Antrag von einzelnen Prüfungsleistungen befreit, wenn {A} und die Wiederholung {B} erfolgt.",
+          "diese in einer vorangegangenen Prüfung mindestens ausreichend bestanden wurden","diese nur knapp mit mangelhaft bewertet wurden","innerhalb von zwei Jahren ab Feststellung des Nichtbestehens","innerhalb von zehn Jahren nach Ausbildungsbeginn",
+          "Die Anrechnung bereits bestandener Prüfungsteile bei einer Wiederholungsprüfung erfolgt {Q}.",
+          "auf Antrag des Prüflings, um unnötige Doppelprüfungen zu vermeiden","niemals, sodass stets die gesamte Prüfung neu geschrieben werden muss",
+          "die Prüfungsordnungen der Kammern dem Prüfling eine zweijährige Anrechnungsfrist für bestandene Teile gewähren","bestandene Leistungen bei Nichtbestehen sofort verfallen",
+          "Wiederholungsprüfung: Bestandene Teile können auf Antrag innerhalb von 2 Jahren angerechnet (befreit) werden."],
+        [25,2,"§ 37 Abs. 4 BBiG","Gebührenfreiheit der Abschlussprüfung für Auszubildende:",
+          "Die Abschlussprüfung ist für Auszubildende {A}; die Prüfungsgebühren sowie die erforderlichen Prüfungsmittel trägt {B}.",
+          "gebührenfrei (§ 37 Abs. 4 BBiG)","zur Hälfte kostenpflichtig","der Ausbildende (Betrieb)","die Agentur für Arbeit",
+          "Darf ein Ausbildungsbetrieb die IHK-Prüfungsgebühr anteilig von der letzten Ausbildungsvergütung abziehen?",
+          "Nein – § 37 Abs. 4 BBiG schreibt die vollständige Gebührenfreiheit für Auszubildende zwingend vor","Ja – sofern der Auszubildende die Prüfung beim ersten Versuch nicht besteht",
+          "§ 37 Abs. 4 und § 14 Abs. 1 Nr. 3 BBiG den Auszubildenden von Gebühren und Prüfungswerkzeugkosten freihalten","Prüfungsgebühren arbeitsrechtlich vom Auszubildenden geschuldet werden",
+          "§ 37 Abs. 4 BBiG: Abschlussprüfung ist für Auszubildende gebührenfrei; Betrieb trägt Gebühren und Werkstoffe (§ 14 BBiG)."],
+        [26,2,"§ 65 BBiG","Nachteilsausgleich für Menschen mit Behinderung:",
+          "Menschen mit Behinderung erhalten auf Antrag {A} (z. B. Zeitverlängerung), wobei {B}.",
+          "angemessene äußere Prüfungserleichterungen","inhaltlich vereinfachte fachliche Prüfungsfragen","die fachlichen Anforderungen unverändert bleiben und kein Vermerk im Zeugnis erfolgt","der Nachteilsausgleich zwingend auf Seite 1 des Zeugnisses vermerkt wird",
+          "Ein Nachteilsausgleich nach § 65 BBiG darf auf dem Prüfungszeugnis {Q} vermerkt werden.",
+          "niemals (strenges Vermerkverbot zum Schutz vor Diskriminierung)","stets als verpflichtender Hinweis",
+          "§ 65 BBiG Chancengleichheit ohne Absenkung des Abschlussniveaus und ohne Stigmatisierung im Zeugnis sicherstellt","ein fehlender Vermerk das Prüfungszeugnis ungültig macht",
+          "§ 65 BBiG: Faire äußere Bedingungen (z. B. mehr Zeit), identische Fachanforderung, KEIN Vermerk im Zeugnis!"],
+        [27,2,"§ 46 Abs. 1 BBiG","Entscheidung über die Zulassung und Nichtzulassung:",
+          "Über die Zulassung entscheidet zunächst {A}; hält sie die Voraussetzungen für nicht gegeben, entscheidet zwingend {B}.",
+          "die zuständige Stelle (IHK-/HWK-Verwaltung)","der Ausbildungsbetrieb","der Prüfungsausschuss (§ 46 Abs. 1 S. 2 BBiG)","die Schulleitung der Berufsschule",
+          "Darf die IHK-Verwaltung einem Auszubildenden die Zulassung zur Abschlussprüfung eigenmächtig allein verweigern?",
+          "Nein – bei Zweifeln oder einer Ablehnung entscheidet zwingend der ehrenamtliche Prüfungsausschuss (§ 46 Abs. 1 S. 2 BBiG)","Ja – die Sachbearbeitung lehnt endgültig ohne Ausschuss ab",
+          "§ 46 Abs. 1 S. 2 BBiG den Prüfling vor voreiligen Verwaltungsablehnungen durch das unabhängige Fachgremium schützt","der Prüfungsausschuss erst nach der Zulassung zuständig wird",
+          "Klassische IHK-Falle (§ 46 Abs. 1 BBiG): Zusage = IHK-Verwaltung · Ablehnung = NUR Prüfungsausschuss!"],
+        [28,2,"§ 43 BBiG / Praxis","Hohe krankheitsbedingte Fehlzeiten und Prüfungszulassung:",
+          "Bei erheblichen Fehlzeiten (Richtwert oft mehr als {A} der Ausbildungszeit) prüft der Prüfungsausschuss im Einzelfall, ob {B}.",
+          "zehn Prozent","zwei Prozent","die wesentlichen Ausbildungsinhalte dennoch vermittelt wurden","der Auszubildende sofort fristlos gekündigt werden muss",
+          "Das Überschreiten von zehn Prozent Fehlzeiten führt {Q} automatisch zur Nichtzulassung.",
+          "nicht, da stets eine individuelle Einzelfallprüfung durch den Prüfungsausschuss erfolgt","ausnahmslos und ohne jede Prüfung",
+          "auch bei höheren Fehlzeiten das Ausbildungsziel bei guten betrieblichen und schulischen Leistungen erreichbar sein kann","Krankheit grundsätzlich jede Prüfungszulassung ausschließt",
+          "Fehlzeiten > 10 % sind nur ein Prüfanlass – kein Automatismus (Einzelfallprüfung durch den Prüfungsausschuss!)."],
+        [29,2,"§ 46 BBiG / VwGO","Rechtsweg bei Ablehnung der Prüfungszulassung:",
+          "Da die Ablehnung der Prüfungszulassung ein {A} ist, kann der Prüfling dagegen {B} einlegen.",
+          "hoheitlicher Verwaltungsakt","privatrechtlicher Arbeitsvertrag","Widerspruch bzw. Klage vor dem Verwaltungsgericht","Klage vor dem Arbeitsgericht",
+          "Für Rechtsstreitigkeiten über Prüfungszulassungen und Prüfungsnoten der IHK ist {Q} zuständig.",
+          "das Verwaltungsgericht (öffentliches Recht), nicht das Arbeitsgericht","ausschließlich der betriebliche Betriebsrat",
+          "die Kammern im Prüfungswesen hoheitliche Aufgaben des öffentlichen Rechts wahrnehmen","das Arbeitsgericht über hoheitliche Prüfungsbescheide entscheidet",
+          "Prüfungszulassung & Prüfungsnoten = Verwaltungsakt → Rechtsweg ist das Verwaltungsgericht!"],
+        [30,2,"§ 43 Abs. 2 / § 49 BBiG","Zulassung von Umschülern und Zusatzqualifikationen:",
+          "Umschüler werden nach {A} zur regulären Abschlussprüfung zugelassen; freiwillige Zusatzqualifikationen nach § 49 BBiG werden {B}.",
+          "§ 43 Abs. 2 BBiG","§ 20 BBiG","gesondert geprüft und zusätzlich bescheinigt","ohne eigene Prüfung automatisch im Zeugnis vermerkt",
+          "Besteht ein Auszubildender eine freiwillige Zusatzqualifikation nach § 49 BBiG nicht, gilt seine reguläre Abschlussprüfung {Q} ebenfalls als nicht bestanden.",
+          "nicht, weil die Zusatzqualifikation völlig getrennt gewertet wird","automatisch ebenfalls als nicht bestanden",
+          "§ 49 BBiG freiwillige Zusatzangebote fördert, ohne das Bestehen der regulären Abschlussprüfung zu gefährden","Zusatzqualifikationen zwingend zum Bestehen der Hauptprüfung gehören",
+          "§ 43 Abs. 2 BBiG: Reguläre AP für Umschüler; § 49 BBiG: Zusatzqualifikationen werden getrennt geprüft."],
+
+        // ==================== BLOCK 3 (31–45): Beendigung, Verlängerung, Wiederholung & Übernahme ====================
+        [31,3,"§ 21 Abs. 1 BBiG","Reguläre Beendigung des Berufsausbildungsverhältnisses:",
+          "Das Berufsausbildungsverhältnis endet grundsätzlich {A}, ohne dass es {B} bedarf.",
+          "mit dem Ablauf der vertraglich vereinbarten Ausbildungszeit","erst nach Ausspruch einer ordentlichen Kündigung","einer Kündigung","eines gerichtlichen Beschlusses",
+          "Tritt ein Auszubildender ohne Verlängerungsverlangen nicht zur Prüfung an, endet das Ausbildungsverhältnis {Q}.",
+          "regulär mit dem Ablauf der vereinbarten Ausbildungszeit (§ 21 Abs. 1 BBiG)","niemals, sondern verlängert sich unbefristet",
+          "das Berufsausbildungsverhältnis gesetzlich ein befristetes Rechtsverhältnis darstellt","Ausbildungsverträge immer erst durch Kündigung beendet werden",
+          "§ 21 Abs. 1 BBiG: Befristetes Verhältnis – endet automatisch mit Zeitablauf (keine Kündigung erforderlich)."],
+        [32,3,"§ 21 Abs. 2 BBiG","Vorzeitige Beendigung bei bestandener Abschlussprüfung:",
+          "Besteht der Auszubildende vor Ablauf der Ausbildungszeit, endet das Verhältnis mit {A} – nicht erst {B}.",
+          "Bekanntgabe des Ergebnisses durch den Prüfungsausschuss","Erhalt des gedruckten IHK-Zeugnisses per Post","zum ursprünglich vereinbarten kalendarischen Vertragsende","am Ende des laufenden Kalendermonats",
+          "Wird dem Auszubildenden am 18. Juni das Bestehen durch den Prüfungsausschuss bekannt gegeben, endet das Ausbildungsverhältnis {Q}.",
+          "noch an genau diesem 18. Juni (§ 21 Abs. 2 BBiG)","erst am 30. Juni zum Monatsende",
+          "§ 21 Abs. 2 BBiG die Beendigung exakt an die offizielle Bekanntgabe des Bestehens knüpft","der Betrieb den ehemaligen Auszubildenden bis Monatsende als Azubi weiterführen muss",
+          "§ 21 Abs. 2 BBiG: Beendigung = Tag der Bekanntgabe des Bestehens durch den Prüfungsausschuss!"],
+        [33,3,"§ 21 Abs. 3 BBiG","Verlängerung bei nicht bestandener Abschlussprüfung:",
+          "Besteht der Auszubildende nicht, verlängert sich das Verhältnis {A} bis zur nächstmöglichen Wiederholungsprüfung, höchstens jedoch {B}.",
+          "auf Verlangen des Auszubildenden","nur bei schriftlicher Zustimmung des Betriebs","um ein Jahr","um sechs Monate",
+          "Kann der Ausbildungsbetrieb das Verlängerungsverlangen eines durchgefallenen Auszubildenden nach § 21 Abs. 3 BBiG ablehnen?",
+          "Nein – das Gesetz gewährt dem Auszubildenden ein einseitiges Gestaltungsrecht","Ja – sofern der Auszubildende schlechte Berufsschulnoten hatte",
+          "§ 21 Abs. 3 BBiG dem Auszubildenden die faire Chance sichert, den Abschluss im Ausbildungsbetrieb nachzuholen","eine Verlängerung nach Nichtbestehen immer im Ermessen des Betriebs liegt",
+          "§ 21 Abs. 3 BBiG: Einseitiges Recht des Auszubildenden auf Verlängerung bis zur nächsten Wiederholung (max. 1 Jahr)!"],
+        [34,3,"§ 21 Abs. 3 BBiG / BAG","Wiederholte Verlängerung innerhalb der Einjahresgrenze:",
+          "Besteht der Auszubildende auch die erste Wiederholungsprüfung nicht, kann er erneut eine Verlängerung verlangen, solange {A}; das Verlangen erfolgt {B}.",
+          "die Höchstgrenze von insgesamt einem Jahr nicht überschritten wird","der Betrieb freiwillig einen neuen Vertrag aufsetzt","unverzüglich nach Kenntnis des Nichtbestehens (am besten schriftlich)","erst drei Monate nach dem regulären Vertragsende",
+          "Die Verlängerung nach § 21 Abs. 3 BBiG tritt bei Nichtbestehen {Q} ein.",
+          "nicht automatisch, sondern erst durch das ausdrückliche Verlangen des Auszubildenden","automatisch kraft Gesetzes ohne jede Erklärung",
+          "das Gesetz dem Auszubildenden die freie Entscheidung überlässt, ob er das Ausbildungsverhältnis verlängern möchte","der Vertrag ohne Erklärung automatisch um ein Jahr weiterläuft",
+          "§ 21 Abs. 3 BBiG: Keine Automatik – der Auszubildende muss die Verlängerung verlangen (max. 1 Jahr insgesamt)."],
+        [35,3,"§ 37 Abs. 1 S. 2 BBiG","Zweimalige Wiederholungsmöglichkeit der Abschlussprüfung:",
+          "Eine nicht bestandene Abschlussprüfung kann nach § 37 Abs. 1 Satz 2 BBiG {A} wiederholt werden, sodass insgesamt {B} bestehen.",
+          "zweimal","einmal","drei Prüfungsversuche","zwei Prüfungsversuche",
+          "Nach dem endgültigen Nichtbestehen des dritten Prüfungsversuchs darf dieselbe Abschlussprüfung {Q} wiederholt werden.",
+          "nicht mehr (der Anspruch nach § 37 Abs. 1 Satz 2 BBiG ist ausgeschöpft)","beliebig oft alle sechs Monate",
+          "§ 37 Abs. 1 Satz 2 BBiG die Anzahl der Wiederholungen bundeseinheitlich auf exakt zwei begrenzt","das BBiG unbegrenzte Prüfungsversuche zulässt",
+          "§ 37 Abs. 1 Satz 2 BBiG: Zweimal wiederholbar = insgesamt 3 Prüfungsversuche!"],
+        [36,3,"§ 24 BBiG","Stillschweigende Weiterbeschäftigung nach bestandener Prüfung:",
+          "Wird der Auszubildende nach der Ausbildung mit Wissen des Betriebs weiterbeschäftigt, ohne dass etwas anderes vereinbart wurde, entsteht kraft Gesetzes {A} – ein {B}.",
+          "sofort ein Arbeitsverhältnis auf unbestimmte Zeit","erst nach vier Wochen ein neues Ausbildungsverhältnis","unbefristetes Arbeitsverhältnis","auf sechs Monate befristetes Arbeitsverhältnis",
+          "Für die Entstehung eines unbefristeten Arbeitsverhältnisses nach § 24 BBiG genügt {Q}.",
+          "die Weiterarbeit mit Wissen des Ausbildenden bzw. eines zum Vertragsschluss berechtigten Vertreters","bereits das bloße Abholen privater Gegenstände aus dem Spind",
+          "§ 24 BBiG klare Rechtsverhältnisse zugunsten des ehemaligen Auszubildenden schafft","§ 24 BBiG nur bei Vorliegen eines unterschriebenen Arbeitsvertrags greift",
+          "§ 24 BBiG: Stillschweigende Weiterarbeit mit Wissen des Betriebs = SOFORT unbefristetes Arbeitsverhältnis!"],
+        [37,3,"§ 24 BBiG / § 14 TzBfG","Rechtssichere Vermeidung einer ungewollten Übernahme nach § 24 BBiG:",
+          "Soll im Anschluss nur ein befristetes Arbeitsverhältnis entstehen, muss der befristete Vertrag zwingend {A} abgeschlossen werden, da sonst {B}.",
+          "vor Aufnahme der Arbeit schriftlich (§ 14 Abs. 4 TzBfG)","innerhalb von zwei Wochen nach Arbeitsbeginn mündlich","ein unbefristetes Arbeitsverhältnis entsteht","der Vertrag rückwirkend komplett nichtig wird",
+          "Ein mündlich vereinbarter befristeter Anschlussvertrag nach bestandener Abschlussprüfung ist {Q}.",
+          "hinsichtlich der Befristung unwirksam, sodass ein unbefristetes Arbeitsverhältnis gilt (§ 16 TzBfG)","voll wirksam, solange beide Parteien einverstanden sind",
+          "§ 14 Abs. 4 TzBfG für jede Befristung zwingend die vorherige Schriftform vorschreibt","mündliche Befristungen im Anschluss an eine Ausbildung erlaubt sind",
+          "Befristeter Anschlussvertrag zwingend VOR dem ersten Arbeitstag schriftlich unterschreiben!"],
+        [38,3,"§ 12 Abs. 1 BBiG","Bindungsverbot vor den letzten sechs Monaten der Ausbildung:",
+          "Eine Vereinbarung, die den Auszubildenden nach der Ausbildung an den Betrieb bindet, ist nichtig – es sei denn, er entscheidet sich erst innerhalb {A} für ein {B}.",
+          "der letzten sechs Monate des Ausbildungsverhältnisses","der letzten zwölf Monate des Ausbildungsverhältnisses","anschließendes Arbeitsverhältnis","weiteres unbezahltes Praktikum",
+          "Eine bereits im ersten Lehrjahr unterschriebene Verpflichtung, nach der Prüfung drei Jahre im Betrieb zu bleiben, ist {Q}.",
+          "nichtig nach § 12 Abs. 1 Satz 1 BBiG","voll wirksam als Planungssicherheit für den Betrieb",
+          "§ 12 Abs. 1 BBiG die spätere Berufswahlfreiheit schützt, bis der Auszubildende kurz vor Ende frei entscheiden kann","Bindungsklauseln im BBiG bis zu fünf Jahre lang zulässig sind",
+          "§ 12 Abs. 1 BBiG: Verbindliche Übernahmevereinbarung frühestens innerhalb der letzten 6 Monate!"],
+        [39,3,"§ 78a Abs. 1 BetrVG","Mitteilungspflicht des Arbeitgebers gegenüber JAV-Mitgliedern:",
+          "Will der Arbeitgeber ein Mitglied der JAV nach der Ausbildung nicht übernehmen, muss er dies spätestens {A} vor Beendigung {B} mitteilen.",
+          "drei Monate","zwei Wochen","schriftlich","mündlich im Teamgespräch",
+          "Versäumt der Arbeitgeber die schriftliche Drei-Monats-Mitteilung nach § 78a Abs. 1 BetrVG, verliert das JAV-Mitglied seinen Übernahmeschutz {Q}.",
+          "nicht, sondern kann dennoch fristgerecht die unbefristete Übernahme verlangen","sofort und endgültig",
+          "§ 78a BetrVG den Schutz junger Interessenvertreter nicht durch Fristversäumnisse des Arbeitgebers aushöhlt","der Arbeitgeber bei Versäumnis von der Übernahme befreit wird",
+          "§ 78a Abs. 1 BetrVG: Spätestens 3 Monate vor Ende schriftlich mitteilen, falls keine Übernahme geplant ist."],
+        [40,3,"§ 78a Abs. 2 & 4 BetrVG","Übernahmeverlangen von JAV-Mitgliedern und Rechtsfolge:",
+          "Verlangt das JAV-Mitglied innerhalb {A} schriftlich die Weiterbeschäftigung, entsteht nach der Ausbildung kraft Gesetzes {B}.",
+          "der letzten drei Monate vor Beendigung der Ausbildung","des letzten Jahres vor Beendigung der Ausbildung","ein unbefristetes Arbeitsverhältnis","ein auf ein Jahr befristetes Arbeitsverhältnis",
+          "Will der Arbeitgeber das unbefristete Arbeitsverhältnis mit dem JAV-Mitglied wegen Unzumutbarkeit auflösen lassen, muss er spätestens {Q} beim Arbeitsgericht klagen.",
+          "innerhalb von zwei Wochen nach Beendigung der Ausbildung (§ 78a Abs. 4 BetrVG)","innerhalb von sechs Monaten nach Beendigung der Ausbildung",
+          "§ 78a Abs. 4 BetrVG hohe Hürden (Unzumutbarkeit) und eine strenge Zwei-Wochen-Frist festlegt","der Arbeitgeber das Verlangen einfach einseitig ablehnen darf",
+          "§ 78a BetrVG: Schriftliches Verlangen in den letzten 3 Monaten → unbefristetes Arbeitsverhältnis (AG-Klage binnen 2 Wo.)."],
+        [41,3,"§ 38 Abs. 1 SGB III","Arbeitsuchendmeldung bei der Agentur für Arbeit:",
+          "Die Pflicht zur frühzeitigen Arbeitsuchendmeldung (spätestens {A} vor Ende) gilt bei befristeten Arbeitsverhältnissen, sieht aber in § 38 Abs. 1 Satz 2 SGB III für {B} eine Ausnahme vor.",
+          "drei Monate","sechs Monate","betriebliche Ausbildungsverhältnisse","unbefristete Arbeitsverhältnisse",
+          "Um nach einer Nichtübernahme nahtlos Arbeitslosengeld I zu erhalten, muss sich der ehemalige Auszubildende spätestens {Q} arbeitslos melden.",
+          "am ersten Tag der Arbeitslosigkeit (frühzeitige Meldung für die Vermittlung bleibt dennoch sinnvoll)","erst vier Wochen nach Beendigung der Ausbildung",
+          "§ 38 Abs. 1 Satz 2 SGB III betriebliche Ausbildungsverhältnisse von der Sperrzeit bei der Drei-Monats-Meldepflicht ausnimmt","ehemalige Auszubildende niemals Anspruch auf Arbeitslosengeld I haben",
+          "§ 38 Abs. 1 SGB III: 3-Monats-Frist gilt allgemein, aber Satz 2 nimmt betriebliche Ausbildungen von der Sperrzeit aus!"],
+        [42,3,"SGB III","Anspruch auf Arbeitslosengeld I nach dualer Ausbildung:",
+          "Da Auszubildende in der Arbeitslosenversicherung {A} sind, besteht nach einer mindestens zweijährigen Ausbildung bei Nichtübernahme {B}.",
+          "versicherungspflichtig beschäftigt","beitragsfrei ausgenommen","grundsätzlich Anspruch auf Arbeitslosengeld I (Anwartschaftszeit erfüllt)","ausschließlich Anspruch auf Bürgergeld",
+          "Die zwölfmonatige Anwartschaftszeit für Arbeitslosengeld I ist nach einer abgeschlossenen dualen Ausbildung {Q} erfüllt.",
+          "regelmäßig (zwölf Monate Versicherungspflicht innerhalb der letzten 30 Monate)","niemals, da Ausbildungszeiten nicht mitzählen",
+          "Ausbildungszeiten voll als versicherungspflichtige Beschäftigungszeiten in der Arbeitslosenversicherung zählen","Auszubildende keine Beiträge zur Arbeitslosenversicherung leisten",
+          "Auszubildende sind voll sozialversicherungspflichtig → Anwartschaftszeit erfüllt → Anspruch auf Arbeitslosengeld I."],
+        [43,3,"§ 7 Abs. 4 BUrlG","Resturlaub und Urlaubsabgeltung bei Beendigung:",
+          "Kann Resturlaub wegen Beendigung nicht mehr genommen werden, ist er {A}; bei Ausscheiden in der zweiten Jahreshälfte (ab 1. Juli) besteht Anspruch auf {B}.",
+          "finanziell abzugelten (§ 7 Abs. 4 BUrlG)","ersatzlos zu streichen","den vollen gesetzlichen Jahresurlaub (Wartezeit erfüllt)","nur anteiligen Zwölftel-Urlaub",
+          "Endet das Ausbildungsverhältnis am 15. Juli nach erfüllter sechsmonatiger Wartezeit, steht dem Auszubildenden {Q} zu.",
+          "der volle gesetzliche Mindesturlaub für das Kalenderjahr","lediglich sieben Zwölftel des Jahresurlaubs",
+          "§ 4 und § 5 BUrlG nach Ablauf der Wartezeit beim Ausscheiden in der zweiten Jahreshälfte den vollen gesetzlichen Urlaub gewähren","Urlaub bei Beendigung immer strikt gezwölftelt wird",
+          "§ 7 Abs. 4 BUrlG: Nicht genommener Resturlaub muss ausgezahlt werden (Ausscheiden ab 01.07. = voller gesetzlicher Urlaub!)."],
+        [44,3,"Tarifrecht / BBiG","Übernahmepflicht nach der Ausbildung:",
+          "Ohne Tarifvertrag, Betriebsvereinbarung, Übernahmevertrag oder JAV-Amt besteht nach dem BBiG {A}; dennoch sollte die Entscheidung {B} mitgeteilt werden.",
+          "keine gesetzliche Übernahmepflicht","eine zwingende einjährige Übernahmepflicht","möglichst frühzeitig (z. B. drei bis sechs Monate vorher)","erst am Nachmittag nach der mündlichen Prüfung",
+          "Eine rechtliche Übernahmepflicht nach der Ausbildung kann sich {Q} ergeben.",
+          "aus Tarifvertrag, Betriebsvereinbarung, § 78a BetrVG (JAV) oder § 24 BBiG (Weiterarbeit)","allein aus der guten Prüfungsnote der IHK",
+          "das BBiG das Ausbildungsverhältnis als befristetes Vertragsverhältnis ohne automatischen Anschlussvertrag regelt","jeder Ausbildungsbetrieb gesetzlich 100 Prozent seiner Auszubildenden übernehmen muss",
+          "Kein genereller Übernahmezwang im BBiG – außer Tarifvertrag/BV, JAV (§ 78a BetrVG) oder § 24 BBiG!"],
+        [45,3,"Arbeitsrecht","Abschlusspapiere bei Beendigung der Ausbildung:",
+          "Bei Beendigung händigt der Betrieb dem Auszubildenden u. a. {A} sowie {B} aus.",
+          "das Ausbildungszeugnis (§ 16 BBiG) und die Urlaubsbescheinigung (§ 6 BUrlG)","die originalen Prüfungsaufgaben der IHK","die elektronische Lohnsteuerbescheinigung und SV-Abmeldebescheinigung","die interne Personalakte im Original",
+          "Die Urlaubsbescheinigung nach § 6 Abs. 2 BUrlG dient dazu, {Q}.",
+          "beim neuen Arbeitgeber Doppelansprüche auf Urlaub im selben Kalenderjahr zu vermeiden","die Berufsschulnoten für das Arbeitsamt zu belegen",
+          "der neue Arbeitgeber nachvollziehen muss, wie viel Urlaub im laufenden Jahr bereits gewährt oder abgegolten wurde","der Auszubildende ohne sie keinen Arbeitsvertrag unterschreiben darf",
+          "Abschlusspapiere: Ausbildungszeugnis (§ 16 BBiG), Urlaubsbescheinigung (§ 6 BUrlG), Lohnsteuer- und SV-Meldung."],
+
+        // ==================== BLOCK 4 (46–60): Zeugnisrecht & Geheimcodes ====================
+        [46,4,"§ 16 Abs. 1 BBiG","Grundsatz zum Anspruch auf das Ausbildungszeugnis:",
+          "Bei Beendigung des Berufsausbildungsverhältnisses hat {A} dem Auszubildenden {B} ein schriftliches Zeugnis auszustellen.",
+          "der Ausbildende (Betrieb)","die zuständige IHK","bei jeder Beendigung – auch ohne besondere Aufforderung für das einfache Zeugnis","ausschließlich nach bestandener Abschlussprüfung",
+          "Besteht ein Anspruch auf ein Ausbildungszeugnis nach § 16 BBiG auch bei vorzeitigem Abbruch in der Probezeit?",
+          "Ja – § 16 Abs. 1 BBiG knüpft die Zeugnispflicht an jede Beendigung, unabhängig vom Grund","Nein – in der Probezeit darf kein Zeugnis ausgestellt werden",
+          "§ 16 Abs. 1 BBiG den Zeugnisanspruch bei jeder Beendigungsart (Bestehen, Kündigung, Aufhebung) garantiert","Zeugnisse nur nach mindestens einem Ausbildungsjahr fällig werden",
+          "§ 16 Abs. 1 BBiG: Zeugnispflicht des Betriebs bei JEDER Beendigung (auch bei Abbruch oder Nichtbestehen)!"],
+        [47,4,"§ 16 Abs. 1 S. 2 BBiG","Elektronisches Ausbildungszeugnis seit 2025:",
+          "Seit dem 1. Januar 2025 kann das Ausbildungszeugnis mit {A} auch in {B} (§ 126a BGB) erteilt werden.",
+          "Einwilligung des Auszubildenden","einseitiger Anordnung des Ausbildungsbetriebs","elektronischer Form (qualifizierte elektronische Signatur)","einfacher formloser Kurznachricht",
+          "Stimmt der Auszubildende der elektronischen Erteilung nicht zu, muss das Zeugnis nach § 16 Abs. 1 BBiG {Q} ausgestellt werden.",
+          "weiterhin zwingend schriftlich auf Papier mit eigenhändiger Unterschrift","dennoch als einfaches PDF per E-Mail",
+          "das Bürokratieentlastungsgesetz IV (seit 2025) die elektronische Form ausdrücklich an die Einwilligung des Auszubildenden bindet","Papierzeugnisse seit 2025 vollständig abgeschafft wurden",
+          "NEU 2025 (§ 16 Abs. 1 S. 2 BBiG): Elektronische Form (§ 126a BGB) nur mit EINWILLIGUNG – sonst Papier!"],
+        [48,4,"§ 16 Abs. 2 BBiG","Einfaches versus qualifiziertes Ausbildungszeugnis:",
+          "Das einfache Zeugnis dokumentiert {A}; erst {B} werden Angaben über Verhalten und Leistung aufgenommen.",
+          "Art, Dauer und Ziel der Ausbildung sowie erworbene Fertigkeiten, Kenntnisse und Fähigkeiten","eine umfassende Bewertung von Sozialverhalten und Arbeitsleistung","auf Verlangen des Auszubildenden (qualifiziertes Zeugnis)","automatisch auch gegen den Willen des Auszubildenden",
+          "Verlangt der Auszubildende ein qualifiziertes Zeugnis nach § 16 Abs. 2 Satz 2 BBiG, muss der Betrieb {Q} bewerten.",
+          "zwingend sowohl die Leistung als auch das Verhalten","nur das Verhalten, nicht aber die fachliche Leistung",
+          "der Auszubildende das gesetzliche Wahlrecht zwischen einfachem und qualifiziertem Zeugnis besitzt","ein qualifiziertes Zeugnis eine rein freiwillige Kulanz des Betriebs ist",
+          "§ 16 Abs. 2 BBiG: Einfaches Zeugnis = Pflicht; qualifiziertes Zeugnis (Leistung & Verhalten) = auf Verlangen!"],
+        [49,4,"§ 16 Abs. 2 S. 1 BBiG","Gesetzliche Pflichtangaben in jedem Ausbildungszeugnis:",
+          "Jedes Ausbildungszeugnis muss zwingend Angaben über {A} sowie über die erworbenen {B} enthalten.",
+          "Art, Dauer und Ziel der Berufsausbildung","Krankheitstage und Abmahnungen","beruflichen Fertigkeiten, Kenntnisse und Fähigkeiten","privaten Freizeitinteressen",
+          "Hat der Ausbildende die Ausbildung nicht selbst durchgeführt, soll nach § 16 Abs. 1 Satz 3 BBiG auch {Q} das Zeugnis unterschreiben.",
+          "der bestellte Ausbilder","der Vorsitzende des IHK-Prüfungsausschusses",
+          "der bestellte Ausbilder den Auszubildenden im Alltag unmittelbar begleitet und am besten beurteilen kann","der Ausbildende rechtlich überhaupt nicht unterschreiben darf",
+          "§ 16 BBiG: Pflichtangaben sind Art, Dauer, Ziel + erworbene Fertigkeiten, Kenntnisse und Fähigkeiten."],
+        [50,4,"Zeugnisgrundsätze","Spannungsfeld zwischen Zeugniswahrheit und Wohlwollen:",
+          "Ein Zeugnis muss {A} und zugleich {B} formuliert sein.",
+          "wahrheitsgemäß (vollständig und sachlich zutreffend)","übertrieben lobend ohne Bezug zur Realität","wohlwollend (das berufliche Fortkommen nicht unnötig erschwerend)","möglichst kritisch und abschreckend",
+          "Stehen Zeugniswahrheit und Wohlwollensgebot im Widerspruch, hat nach der Rechtsprechung {Q} Vorrang.",
+          "das Gebot der Zeugniswahrheit (keine offensichtlichen Unwahrheiten zulasten künftiger Arbeitgeber)","immer das Wohlwollensgebot ohne Rücksicht auf Fakten",
+          "künftige Arbeitgeber sich auf die sachliche Richtigkeit eines Zeugnisses verlassen können müssen","Wohlwollen bedeutet, auch ungenügende Leistungen als „sehr gut“ zu bescheinigen",
+          "Zeugnisgrundsätze: Wahrheit, Wohlwollen, Klarheit, Vollständigkeit – im Konflikt siegt die Wahrheit!"],
+        [51,4,"§ 109 Abs. 2 GewO analog","Verbot geheimer Zeichen und verschlüsselter Merkmale:",
+          "Das Zeugnis muss klar und verständlich sein und darf {A} enthalten, die {B}.",
+          "keine Merkmale oder verschlüsselten Formulierungen","keine Hinweise auf den Ausbildungsberuf","eine andere als die aus dem Wortlaut ersichtliche Aussage treffen","die genaue Ausbildungsdauer benennen",
+          "Ironische Anführungszeichen, auffällige Unterstreichungen oder geheime Punkte unter der Unterschrift sind {Q}.",
+          "streng unzulässig (Verbot geheimer Zeichen nach § 109 Abs. 2 GewO analog)","als modernes Gestaltungsmittel zulässig",
+          "versteckte Geheimzeichen das Klarheits- und Transparenzgebot massiv verletzen","§ 109 GewO nur für Beamte gilt",
+          "§ 109 Abs. 2 GewO analog: Absolutes Verbot von Geheimzeichen und doppeldeutigen Codes!"],
+        [52,4,"Zeugnissprache","Zufriedenheitsformeln für Note 1 und Note 2:",
+          "Die Note 1 (sehr gut) lautet {A}, während die Note 2 (gut) {B} lautet.",
+          "„stets zu unserer vollsten Zufriedenheit“","„zu unserer vollsten Zufriedenheit“","„stets zu unserer vollen Zufriedenheit“","„zu unserer vollen Zufriedenheit“",
+          "Fehlt in der Formel „zu unserer vollen Zufriedenheit“ das Zeitwort „stets“, entspricht dies nur noch {Q}.",
+          "der Note 3 (befriedigend)","der Note 1 (sehr gut)",
+          "in der Zeugnissprache erst die Kombination aus Zeitwort („stets“) und Steigerungsform („vollsten“ bzw. „vollen“) die Note bestimmt","„zu unserer vollen Zufriedenheit“ eine glatte Note 1 ausdrückt",
+          "Note 1 = stets vollste · Note 2 = stets volle · Note 3 = volle (ohne stets)!"],
+        [53,4,"Zeugnissprache","Zufriedenheitsformeln für Note 4 und Note 5:",
+          "Die Note 4 (ausreichend) lautet {A}, während {B} auf die Note 5 (mangelhaft) hinweist.",
+          "„zu unserer Zufriedenheit“","„stets zu unserer vollen Zufriedenheit“","„im Wesentlichen“ oder „im Großen und Ganzen zu unserer Zufriedenheit“","„zu unserer vollen Zufriedenheit“",
+          "Die Formulierung „Er bemühte sich stets, die ihm übertragenen Aufgaben zu erfüllen“ signalisiert im Zeugnis {Q}.",
+          "die Note 5 (mangelhaft – Bemühen ohne greifbaren Erfolg)","die Note 2 (gut – vorbildlicher Einsatz)",
+          "das Verb „bemühte sich“ in der Zeugnissprache mangelnden Arbeitserfolg verschlüsselt","„bemühte sich“ als besonders hohes Lob für Fleiß gilt",
+          "Note 4 = zu unserer Zufriedenheit · Note 5 = im Wesentlichen / im Großen und Ganzen / bemühte sich!"],
+        [54,4,"Zeugnisrecht","Beredtes Schweigen im Ausbildungszeugnis:",
+          "Beredtes Schweigen liegt vor, wenn {A} ausgelassen werden – beispielsweise {B} bei einem Hotelfachmann.",
+          "für den Beruf wesentliche, eigentlich selbstverständliche Eigenschaften","private Hobbys und Urlaubsziele","Freundlichkeit und Verhalten gegenüber Gästen","die genaue Körpergröße",
+          "Werden bei einer Kassenkraft im qualifizierten Zeugnis Ehrlichkeit und Zuverlässigkeit nicht erwähnt, ist dies {Q}.",
+          "ein klassisches Warnsignal für verdeckte Kritik (beredtes Schweigen)","völlig unauffällig und rechtlich ohne Bedeutung",
+          "erfahrene Personaler fehlende Kernkompetenzen sofort als verdeckte Negativbewertung lesen","Auslassungen im Zeugnis niemals beanstandet werden können",
+          "Beredtes Schweigen = Weglassen berufstypischer Kernmerkmale (verdeckte, unzulässige Abwertung)."],
+        [55,4,"Zeugnissprache","Reihenfolge in der Verhaltensbewertung:",
+          "Die korrekte Reihenfolge im Verhalten lautet stets {A}; stehen {B} an erster Stelle, deutet dies auf Autoritätskonflikte hin.",
+          "Vorgesetzte, Kollegen und Kunden (bzw. Gäste)","Kunden, Kollegen und Vorgesetzte","Kollegen vor Vorgesetzten","Vorgesetzte vor Kollegen",
+          "Der Satz „Sein Verhalten gegenüber Kollegen und Vorgesetzten war einwandfrei“ enthält {Q}.",
+          "eine versteckte Abwertung durch Vertauschen der Hierarchiereihenfolge","die bestmögliche Bewertung ohne jeden Makel",
+          "das Nachstellen der Vorgesetzten in der Zeugnissprache gezielt Konflikte mit der Führungsebene andeutet","die Reihenfolge der genannten Personengruppen völlig belanglos ist",
+          "Verhaltensreihenfolge: Immer 1. Vorgesetzte → 2. Kollegen → 3. Kunden/Gäste!"],
+        [56,4,"BAG 9 AZR 227/11","Rechtsanspruch auf Abschluss-, Dankes- und Bedauernsformel:",
+          "Nach ständiger Rechtsprechung des BAG besteht {A}, weil diese Formeln {B}.",
+          "kein gesetzlicher Rechtsanspruch auf eine Dankes-, Bedauerns- und Wunschformel","ein einklagbarer gesetzlicher Anspruch auf Dank und Bedauern","persönliche Empfindungen des Ausbildenden ausdrücken","im Wortlaut des § 16 BBiG zwingend vorgeschrieben sind",
+          "Das Weglassen der Dankes- und Wunschformel in einem guten Ausbildungszeugnis ist rechtlich {Q}.",
+          "zulässig laut BAG (auch wenn es in der Praxis oft als leise Abwertung gelesen wird)","automatisch formnichtig und rechtswidrig",
+          "das BAG betont, dass niemand gesetzlich zu Gefühls- oder Dankbarkeitsbekundungen verpflichtet werden kann","jedes Zeugnis ohne Dankesformel vor Gericht unwirksam ist",
+          "BAG-Rechtsprechung: KEIN gesetzlicher Anspruch auf Dankes-, Bedauerns- und Wunschformel!"],
+        [57,4,"BAG-Rechtsprechung","Beweislastverteilung bei Streit um die Zeugnisnote:",
+          "Ausgangspunkt ist die Note „befriedigend“ (Note 3): Will der Auszubildende eine {A} Note, trägt er die Beweislast; erteilt der Betrieb eine {B} Note, muss der Betrieb diese beweisen.",
+          "bessere (Note 1 oder 2)","schlechtere (Note 4 oder 5)","schlechtere (Note 4 oder 5)","bessere (Note 1 oder 2)",
+          "Möchte ein Auszubildender vor Gericht statt „befriedigend“ eine Beurteilung mit „sehr gut“ durchsetzen, liegt die Beweislast {Q}.",
+          "beim Auszubildenden (er muss überdurchschnittliche Leistungen darlegen)","grundsätzlich beim Ausbildungsbetrieb",
+          "das Bundesarbeitsgericht die Durchschnittsnote „befriedigend“ als Wendepunkt der Beweislast definiert","jeder Auszubildende automatisch Anspruch auf die Note 1 hat",
+          "BAG-Beweislast: Besser als Note 3 → Auszubildender beweist; schlechter als Note 3 → Betrieb beweist!"],
+        [58,4,"Zeugnisrecht","Unzulässige Angaben im Ausbildungszeugnis:",
+          "Im Ausbildungszeugnis unzulässig sind u. a. {A}, Schwangerschaft sowie {B} ohne ausdrücklichen Wunsch des Auszubildenden.",
+          "Krankheitstage, Abmahnungen und einmalige Vorfälle","erworbene fachliche Fertigkeiten und Kenntnisse","eine Betriebsratstätigkeit oder JAV-Mitgliedschaft","die genaue Ausbildungsdauer",
+          "Die Erwähnung einer JAV-Mitgliedschaft im Ausbildungszeugnis ist {Q}.",
+          "nur auf ausdrücklichen Wunsch des Auszubildenden zulässig (Benachteiligungsverbot § 78 BetrVG)","stets als Pflichtangabe aufzunehmen",
+          "das Benachteiligungsverbot Mandatsträger vor Nachteilen bei künftigen Arbeitgebern schützt","JAV-Tätigkeit als ausbildungsfremde Fehlzeit ausgewiesen wird",
+          "Tabu im Zeugnis: Krankheiten, Abmahnungen, Schwangerschaft, JAV-/BR-Amt (außer auf Wunsch), Geheimcodes."],
+        [59,4,"Arbeitsrecht","Anspruch auf ein Zwischenzeugnis und Bindungswirkung:",
+          "Ein Anspruch auf ein Zwischenzeugnis besteht bei {A} (z. B. Ausbilderwechsel oder Bewerbung wegen Nichtübernahme); es entfaltet für das Abschlusszeugnis {B}.",
+          "einem triftigen (berechtigten) Grund","jedem beliebigen Wunsch ohne Anlass","eine starke Bindungswirkung (Abweichung nur bei Leistungsänderung)","keinerlei rechtliche Bindungswirkung",
+          "Weicht das Abschlusszeugnis ohne nachweislichen Leistungsabfall deutlich negativ vom Zwischenzeugnis ab, ist dies {Q}.",
+          "grundsätzlich unzulässig, da der Betrieb an seine dokumentierte Bewertung gebunden ist","jederzeit ohne Begründung erlaubt",
+          "der Auszubildende sich auf die Verlässlichkeit früherer Bewertungen berufen darf","Zwischenzeugnisse rechtlich völlig unverbindliche Entwürfe sind",
+          "Zwischenzeugnis: Anspruch bei triftigem Grund → starke Bindungswirkung für das Abschlusszeugnis!"],
+        [60,4,"§§ 16, 37 BBiG / Schulrecht","Abgrenzung der drei Abschlusszeugnisse in der dualen Ausbildung:",
+          "Am Ausbildungsende erhält der Absolvent 1. das {A} (§ 16 BBiG), 2. das {B} (§ 37 Abs. 2 BBiG) und 3. das Abschlusszeugnis der Berufsschule.",
+          "betriebliche Ausbildungszeugnis vom Ausbildenden","betriebliche Prüfungszeugnis von der Agentur für Arbeit","Prüfungszeugnis von der zuständigen Stelle (IHK/HWK)","Arbeitszeugnis von der Berufsschule",
+          "Ersetzt das bestandene IHK-Prüfungszeugnis (§ 37 Abs. 2 BBiG) das betriebliche Ausbildungszeugnis (§ 16 BBiG)?",
+          "Nein – alle drei Zeugnisse sind völlig eigenständig und nebeneinander auszustellen","Ja – bei bestandener Prüfung entfällt die Pflicht nach § 16 BBiG",
+          "das IHK-Zeugnis die Prüfungsleistungen bescheinigt, während § 16 BBiG die mehrjährige betriebliche Praxis dokumentiert","die IHK alle drei Zeugnisse in einem Dokument ausstellt",
+          "Zeugnis-Dreiklang: 1. Betrieb (§ 16 BBiG) + 2. IHK-Prüfungszeugnis (§ 37 Abs. 2 BBiG) + 3. Berufsschulzeugnis!"],
+
+        // ==================== BLOCK 5 (61–85): DQR 1–8 SPEZIALBLOCK ====================
+        [61,5,"DQR / EQR","Verhältnis von Deutschem und Europäischem Qualifikationsrahmen:",
+          "Der DQR ist die {A} des achtstufigen Europäischen Qualifikationsrahmens (EQR) und verfolgt das Ziel, {B}.",
+          "nationale 1:1-Umsetzung","sechsstufige Verkürzung","Qualifikationen aus allen Bildungsbereichen europaweit transparent und vergleichbar zu machen","alle nationalen Tarifverträge durch EU-Recht zu ersetzen",
+          "Alle acht Niveaustufen des DQR entsprechen {Q} den acht Niveaustufen des EQR.",
+          "eins zu eins (z. B. DQR-Niveau 6 entspricht exakt EQR-Niveau 6)","nicht, weil der DQR nur für Hochschulen gilt",
+          "die 1:1-Zuordnung die europaweite Durchlässigkeit und Arbeitsmarktmobilität deutscher Abschlüsse fördert","der EQR ausschließlich für akademische Studiengänge entwickelt wurde",
+          "DQR (eingeführt 2013) = 1:1-Umsetzung des achtstufigen EQR über alle Bildungsbereiche."],
+        [62,5,"DQR-Matrix","Die vier Kompetenzsäulen der DQR-Matrix:",
+          "Die DQR-Matrix gliedert Handlungskompetenz in {A} sowie {B}.",
+          "Fachkompetenz (Wissen und Fertigkeiten)","Fachkompetenz (Theorie und Prüfungsnoten)","Personale Kompetenz (Sozialkompetenz und Selbstständigkeit)","Methodenkompetenz (Planung und Kontrolle)",
+          "Methodenkompetenz bildet in der DQR-Matrix {Q} eine eigene fünfte Säule.",
+          "nicht, sondern sie ist als Querschnittskompetenz in allen vier Säulen verankert","zwingend als wichtigste fünfte Hauptsäule",
+          "die DQR-Matrix bewusst mit zwei Kategorien (Fach- und Personale Kompetenz) und insgesamt vier Säulen arbeitet","Sozialkompetenz im DQR zur Fachkompetenz gezählt wird",
+          "DQR-Matrix: Fachkompetenz (Wissen, Fertigkeiten) + Personale Kompetenz (Sozialkompetenz, Selbstständigkeit)."],
+        [63,5,"DQR-Leitbild","Handlungskompetenz und Outcome-Orientierung im DQR:",
+          "Maßgeblich für die DQR-Einstufung ist {A} (Outcome), nicht {B}.",
+          "die erworbene Handlungskompetenz (das Lernergebnis)","die reine Anzahl absolvierter Schul- oder Lehrjahre","der Lernort, der Lernweg oder die bloße Ausbildungsdauer","das tatsächlich nachgewiesene Können",
+          "Aufgrund der Lernergebnisorientierung (Outcome) können {Q} demselben DQR-Niveau zugeordnet sein.",
+          "berufliche, allgemeinbildende und hochschulische Abschlüsse gleichwertig","ausschließlich Abschlüsse derselben Schul- oder Hochschulart",
+          "der DQR unabhängig vom Bildungsweg bewertet, was Absolventen am Ende tatsächlich können","akademische Lernjahre im DQR automatisch doppelt gezählt werden",
+          "Outcome-Orientierung: Entscheidend ist die erworbene Handlungskompetenz – nicht Lernort oder Dauer!"],
+        [64,5,"DQR-Rechtswirkung","Rechtliche Verbindlichkeit des DQR:",
+          "Der DQR ist ein {A} und begründet {B}.",
+          "rechtlich unverbindliches Transparenz- und Vergleichsinstrument","unmittelbar verbindliches Bundesgesetz im BBiG","keine unmittelbaren arbeits-, tarif- oder hochschulzugangsrechtlichen Ansprüche","einen einklagbaren Anspruch auf akademische Tarifgruppen",
+          "Allein aus der Zuordnung eines Meisterabschlusses zu DQR-Niveau 6 entsteht {Q} ein tariflicher Gleichstellungsanspruch zum Bachelor.",
+          "nicht, weil bestehende Tarifverträge und Hochschulgesetze allein maßgeblich bleiben","automatisch und einklagbar in jedem Betrieb",
+          "der DQR ausdrücklich keine neuen Rechtsansprüche oder Zugangsrechte schafft, sondern Transparenz herstellt","der DQR das Tarifvertragsgesetz unmittelbar abändert",
+          "Rechtswirkung DQR: Reines Transparenzinstrument – KEINE unmittelbare arbeits-, tarif- oder hochschulrechtliche Bindung!"],
+        [65,5,"DQR-Leitprinzip","Gleichwertigkeit versus Gleichartigkeit:",
+          "Hochschul-Bachelor und Meister/Fachwirt auf DQR-Niveau 6 sind im Kompetenzniveau {A}, jedoch inhaltlich {B}.",
+          "gleichwertig","völlig identisch","nicht gleichartig (unterschiedliche Kompetenzprofile)","vollständig austauschbar",
+          "Das DQR-Leitprinzip „Gleichwertig, aber nicht gleichartig“ bedeutet {Q}.",
+          "dass berufliche und akademische Abschlüsse denselben Wert auf gleicher Stufe besitzen, aber eigene Schwerpunkte haben","dass ein Meister automatisch einen akademischen Bachelor-Grad führen darf",
+          "Praxis- und Wissenschaftsprofile gleich anspruchsvoll sind, aber unterschiedliche Aufgabenfelder bedienen","berufliche Bildung im DQR grundsätzlich unterhalb der Hochschule eingestuft ist",
+          "Goldene AEVO-Formel: Gleichwertig, aber nicht gleichartig!"],
+        [66,5,"DQR Niveau 1","Abschlüsse und Kompetenzprofil auf DQR-Niveau 1:",
+          "Auf DQR-Niveau 1 liegen {A}; Tätigkeiten werden dort {B} in einem überschaubaren Lern- oder Arbeitsbereich ausgeführt.",
+          "Maßnahmen der Berufsausbildungsvorbereitung (z. B. BvB, BVJ)","zweijährige duale Berufsausbildungen","unter Anleitung","völlig eigenverantwortlich",
+          "Berufsvorbereitende Bildungsmaßnahmen (BvB) der Agentur für Arbeit sind im DQR dem {Q} zugeordnet.",
+          "Niveau 1 (unterste Niveaustufe)","Niveau 3",
+          "DQR 1 auf die Herstellung der Ausbildungsreife und grundlegende Tätigkeiten unter Anleitung zielt","BvB bereits eine abgeschlossene Berufsausbildung darstellen",
+          "DQR 1 = Berufsausbildungsvorbereitung (BvB / BVJ) – Tätigkeiten unter Anleitung."],
+        [67,5,"DQR Niveau 2","Abschlüsse und Kompetenzprofil auf DQR-Niveau 2:",
+          "Auf DQR-Niveau 2 liegen {A} (sowie ESA/EQ); Aufgaben werden {B} erledigt.",
+          "Berufsfachschulen für berufliche Grundbildung","dreijährige duale Berufsausbildungen","weitgehend unter Anleitung","strategieorientiert eigenverantwortlich",
+          "Die sprachliche Abstufung von DQR 1 zu DQR 2 zeigt sich im DQR-Handbuch präzise im Zusatz {Q}.",
+          "„weitgehend unter Anleitung“ (DQR 2) gegenüber „unter Anleitung“ (DQR 1)","„völlig selbstständig“ (DQR 2)",
+          "das DQR-Handbuch den steigenden Autonomiegrad schrittweise von Stufe 1 über 2 bis 3 abbildet","bereits auf DQR 2 eigenständige Prozesssteuerung erwartet wird",
+          "DQR 2 = Berufsfachschule (berufliche Grundbildung), ESA, EQ – weitgehend unter Anleitung."],
+        [68,5,"DQR Niveau 3","Abschlüsse und Kompetenzprofil auf DQR-Niveau 3:",
+          "Auf DQR-Niveau 3 liegt die {A} (z. B. Fachkraft für Gastronomie); Anforderungen werden {B} im überschaubaren, teils offenen Feld erfüllt.",
+          "zweijährige duale Berufsausbildung (sowie der Mittlere Schulabschluss)","dreijährige duale Berufsausbildung","selbstständig","ausschließlich unter ständiger Anleitung",
+          "Zweijährige anerkannte duale Ausbildungsberufe (z. B. Fachkraft für Gastronomie) sind im DQR dem {Q} zugeordnet.",
+          "Niveau 3","Niveau 4",
+          "der DQR zwischen zweijährigen (DQR 3) und drei- bzw. dreieinhalbjährigen dualen Ausbildungen (DQR 4) unterscheidet","alle dualen Ausbildungen pauschal auf Niveau 4 liegen",
+          "DQR 3 = 2-jährige duale Berufsausbildung (z. B. Fachkraft für Gastronomie) + Mittlerer Schulabschluss."],
+        [69,5,"DQR Niveau 4","Abschlüsse und Kompetenzprofil auf DQR-Niveau 4:",
+          "Auf DQR-Niveau 4 liegen {A} (z. B. Koch, Hotelfachmann) sowie {B}.",
+          "drei- und dreieinhalbjährige duale Berufsausbildungen","zweijährige duale Berufsausbildungen","die allgemeine Hochschulreife (Abitur) und die Fachhochschulreife","der Geprüfte Berufsspezialist (§ 53b BBiG)",
+          "Das Abitur (allgemeine Hochschulreife) liegt im DQR gemeinsam mit drei- und dreieinhalbjährigen dualen Ausbildungen auf {Q}.",
+          "Niveau 4","Niveau 5",
+          "die gemeinsame Einstufung auf DQR 4 die Gleichwertigkeit von Abitur und anspruchsvoller dualer Ausbildung unterstreicht","das Abitur bereits der ersten beruflichen Fortbildungsstufe entspricht",
+          "DQR 4 = 3- und 3,5-jährige duale Berufsausbildung (Koch, Hotelfachmann) + Abitur / Fachhochschulreife!"],
+        [70,5,"DQR Niveau 5 / § 53b BBiG","Abschlüsse auf DQR-Niveau 5 (Erste Fortbildungsstufe):",
+          "Auf DQR-Niveau 5 liegt die erste Fortbildungsstufe ({A}), wie beispielsweise {B}.",
+          "Geprüfter Berufsspezialist (§ 53b BBiG)","Bachelor Professional (§ 53c BBiG)","IT-Spezialist oder Servicetechniker","Küchenmeister oder Fachwirt im Gastgewerbe",
+          "DQR-Niveau 5 kennzeichnet die selbstständige Bearbeitung von Aufgaben in einem {Q} Tätigkeitsfeld.",
+          "komplexen, spezialisierten (noch ohne umfassende Prozess- und Führungssteuerung ab DQR 6)","strategieorientierten Forschungs-",
+          "DQR 5 die fachliche Spezialisierung im Anschluss an eine abgeschlossene Berufsausbildung abbildet","Meister und Fachwirte noch auf DQR-Niveau 5 eingestuft sind",
+          "DQR 5 = Geprüfter Berufsspezialist (§ 53b BBiG), IT-Spezialist, Servicetechniker (komplex & spezialisiert)."],
+        [71,5,"DQR Niveau 6 / § 53c BBiG","Abschlüsse auf DQR-Niveau 6 (Zweite Fortbildungsstufe & Bachelor):",
+          "Auf DQR-Niveau 6 liegen {A} sowie Meister, Fachwirt, Fachkaufmann, Operativer Professional und {B}.",
+          "der akademische Bachelor und der Bachelor Professional (§ 53c BBiG)","der akademische Master und der Master Professional (§ 53d BBiG)","der Staatlich geprüfte Betriebswirt (Fachschule)","der Geprüfte Betriebswirt (IHK/HwO)",
+          "Auf DQR-Niveau 6 steht im Kompetenzprofil die {Q} in einem umfassenden, sich häufig verändernden Tätigkeitsfeld.",
+          "eigenverantwortliche Steuerung von Prozessen und Fach- bzw. Führungsaufgaben","reine Ausführung vorgegebener Routinetätigkeiten unter Anleitung",
+          "DQR 6 die zweite berufliche Fortbildungsstufe gleichwertig neben dem Hochschul-Bachelor positioniert","der Geprüfte Betriebswirt (IHK) bereits auf DQR-Niveau 6 endet",
+          "DQR 6 = Bachelor, Meister, Fachwirt, Fachkaufmann, Operativer Prof., Bachelor Prof. (§ 53c), Staatl. gepr. Betriebswirt."],
+        [72,5,"DQR Niveau 7 / § 53d BBiG","Abschlüsse auf DQR-Niveau 7 (Dritte Fortbildungsstufe & Master):",
+          "Auf DQR-Niveau 7 liegen {A} sowie Geprüfter Betriebswirt (IHK), Technischer Betriebswirt und {B}.",
+          "der akademische Master","der akademische Bachelor","der Master Professional (§ 53d BBiG)","der Staatlich geprüfte Betriebswirt (Fachschule)",
+          "DQR-Niveau 7 erfordert die Bearbeitung neuer komplexer Problemstellungen in einem {Q} Tätigkeitsfeld.",
+          "strategieorientierten","überschaubaren, teils offenen",
+          "DQR 7 strategische Unternehmens- und Führungsaufgaben auf Master-Niveau beschreibt","die Promotion ebenfalls auf DQR-Niveau 7 liegt",
+          "DQR 7 = Master, Geprüfter Betriebswirt IHK, Technischer Betriebswirt, Master Professional (§ 53d BBiG)."],
+        [73,5,"DQR Niveau 8","Höchste Stufe des DQR (Niveau 8):",
+          "Auf DQR-Niveau 8 liegt {A}, gekennzeichnet durch {B} in neuartigen und unklaren Problemlagen.",
+          "die Promotion (Doktorat) sowie äquivalente künstlerische Abschlüsse","der Master Professional nach § 53d BBiG","die Gewinnung von Forschungserkenntnissen und die Entwicklung innovativer Verfahren","die operative Leitung einer Fachabteilung",
+          "Berufliche Aufstiegsfortbildungen nach dem BBiG reichen im DQR bis maximal {Q}.",
+          "Niveau 7, während Niveau 8 derzeit der Promotion und Forschung vorbehalten ist","Niveau 8",
+          "das BBiG exakt drei Fortbildungsstufen (DQR 5, 6 und 7) vorsieht und DQR 8 wissenschaftliche Forschung verlangt","der Master Professional automatisch zur Promotion auf DQR 8 berechtigt",
+          "DQR 8 = Promotion / Doktorat (Forschungserkenntnisse & Innovation); BBiG-Fortbildungen enden auf DQR 7."],
+        [74,5,"§§ 53a–53d BBiG","Systematik der gesetzlichen Fortbildungsstufen im BBiG:",
+          "Die höherqualifizierende Berufsbildung gliedert sich in {A} (§ 53b), Bachelor Professional (§ 53c) und {B} (§ 53d).",
+          "Geprüfter Berufsspezialist (DQR 5)","Geprüfter Fachpraktiker (DQR 2)","Master Professional (DQR 7)","Doktor Professional (DQR 8)",
+          "Die Abschlussbezeichnungen „Bachelor Professional“ und „Master Professional“ sind {Q} akademische Hochschulgrade.",
+          "nicht, sondern eigenständige, geschützte berufliche Fortbildungsabschlüsse nach BBiG/HwO","identische akademische Grade wie Universitätsabschlüsse",
+          "sie internationale Verständlichkeit und Gleichwertigkeit beruflicher Abschlüsse sichtbar machen, ohne Hochschulgrade zu sein","sie automatisch zur Promotion ohne Studium berechtigen",
+          "§§ 53b–53d BBiG: Berufsspezialist (DQR 5) → Bachelor Professional (DQR 6) → Master Professional (DQR 7)."],
+        [75,5,"§§ 53b–53d BBiG","Gesetzlicher Mindestlernumfang der drei BBiG-Fortbildungsstufen:",
+          "Das BBiG verlangt für Stufe 1 (§ 53b) mindestens {A}, für Stufe 2 (§ 53c) mindestens 1.200 Stunden und für Stufe 3 (§ 53d) mindestens {B}.",
+          "400 Stunden","200 Stunden","1.600 Stunden","2.400 Stunden",
+          "Für die zweite Fortbildungsstufe (Bachelor Professional nach § 53c BBiG) beträgt der gesetzliche Mindestlernumfang {Q}.",
+          "1.200 Stunden","600 Stunden",
+          "die feste Stundentreppe (400 / 1.200 / 1.600 Stunden) das hohe qualitative Niveau aller drei Stufen gesetzlich absichert","für alle drei Stufen einheitlich 400 Stunden genügen",
+          "BBiG-Mindestlernumfang: 400 Std. (§ 53b) → 1.200 Std. (§ 53c) → 1.600 Std. (§ 53d)!"],
+        [76,5,"DQR 6 vs. DQR 7","Die klassische Betriebswirt-Falle im DQR:",
+          "Der „Staatlich geprüfte Betriebswirt“ (Fachschule) liegt auf {A}, während der „Geprüfte Betriebswirt (IHK/HwO)“ auf {B} liegt.",
+          "DQR-Niveau 6","DQR-Niveau 7","DQR-Niveau 7 (Master Professional)","DQR-Niveau 6 (Bachelor Professional)",
+          "Der Zusatz „Staatlich“ im Titel „Staatlich geprüfter Betriebswirt“ kennzeichnet {Q} das höhere DQR-Niveau.",
+          "nicht, sondern den landesrechtlichen Fachschulabschluss auf DQR 6 (Kammer-Betriebswirt nach BBiG = DQR 7)","stets das höchste berufliche Niveau DQR 7",
+          "Fachschulen auf DQR 6 zugeordnet sind, während der Geprüfte Betriebswirt (IHK/HwO) die dritte Fortbildungsstufe bildet","beide Abschlüsse identisch auf DQR 6 liegen",
+          "Merksatz: Staatlich geprüfter Betriebswirt (Fachschule) = DQR 6 · Geprüfter Betriebswirt (IHK/HwO) = DQR 7!"],
+        [77,5,"DQR Gastgewerbe","Duale Gastgewerbe-Ausbildungen im DQR (Niveau 3 und 4):",
+          "Die zweijährige „Fachkraft für Gastronomie“ liegt auf {A}, während die dreijährigen Berufe „Koch“ und „Hotelfachmann“ auf {B} liegen.",
+          "DQR-Niveau 3","DQR-Niveau 2","DQR-Niveau 4","DQR-Niveau 5",
+          "Schließt eine Fachkraft für Gastronomie (2 Jahre, DQR 3) im dritten Jahr die Ausbildung zum Hotelfachmann an, steigt sie auf {Q}.",
+          "DQR-Niveau 4","DQR-Niveau 5",
+          "dreijährige duale Berufsausbildungen im Gastgewerbe dem DQR-Niveau 4 zugeordnet sind","alle gastronomischen Ausbildungsberufe einheitlich auf DQR 3 bleiben",
+          "Gastgewerbe dual: Fachkraft für Gastronomie (2 J.) = DQR 3 · Koch / Hotelfachmann (3 J.) = DQR 4."],
+        [78,5,"DQR Hospitality","Aufstiegsfortbildungen im Gastgewerbe und in der Hotellerie:",
+          "Küchenmeister, Hotelmeister, Fachwirt im Gastgewerbe, Geprüfter Sommelier und Staatlich geprüfter Hotelbetriebswirt liegen auf {A}; der Geprüfte Betriebswirt (IHK) erreicht {B}.",
+          "DQR-Niveau 6","DQR-Niveau 5","DQR-Niveau 7","DQR-Niveau 8",
+          "Ein „Staatlich geprüfter Betriebswirt für Hotellerie und Gastronomie“ (Hotelfachschule) ist im DQR auf {Q} eingeordnet.",
+          "Niveau 6 (gleichwertig neben dem Hochschul-Bachelor)","Niveau 7 (gleichwertig neben dem Master)",
+          "zweijährige Hotelfachschulabschlüsse bundesweit dem DQR-Niveau 6 zugeordnet sind","alle Betriebswirt-Abschlüsse pauschal auf DQR 7 liegen",
+          "Hospitality: Meister, Fachwirt, Gepr. Sommelier, Hotelbetriebswirt (Fachschule) = DQR 6 · Gepr. Betriebswirt IHK = DQR 7."],
+        [79,5,"AEVO / § 30 BBiG","Einordnung der AEVO-Prüfung im DQR:",
+          "Die AEVO-Prüfung (AdA-Schein) besitzt {A}, weil sie eine {B} nach § 30 BBiG darstellt.",
+          "keine eigenständige DQR-Niveaustufe","fest das DQR-Niveau 5","berufs- und arbeitspädagogische Eignungsprüfung","vollständige Aufstiegsfortbildung mit 1.200 Stunden",
+          "Die AEVO bildet jedoch eine zentrale Grundlage für die berufspädagogischen Fortbildungen auf {Q}.",
+          "DQR 6 (Aus- und Weiterbildungspädagoge) und DQR 7 (Berufspädagoge)","DQR 8 (Promotion)",
+          "nur umfassende berufliche oder akademische Abschlüsse eine eigene DQR-Stufe erhalten, nicht einzelne Eignungsprüfungen","jeder AdA-Schein automatisch einem Bachelor gleichgestellt ist",
+          "AEVO = KEINE eigene DQR-Stufe! Sie ist der pädagogische Eignungsnachweis nach § 30 BBiG / AEVO."],
+        [80,5,"DQR Berufspädagogik","Berufspädagogische Aufstiegsfortbildungen im DQR:",
+          "Der „Geprüfte Aus- und Weiterbildungspädagoge“ liegt auf {A}, während der „Geprüfte Berufspädagoge“ auf {B} liegt.",
+          "DQR-Niveau 6 (Bachelor Professional)","DQR-Niveau 7 (Master Professional)","DQR-Niveau 7 (Master Professional)","DQR-Niveau 6 (Bachelor Professional)",
+          "Als einfache Eselsbrücke in der Berufspädagogik gilt, dass der {Q} Titel das höhere DQR-Niveau 7 bezeichnet.",
+          "kürzere („Geprüfter Berufspädagoge“ = DQR 7)","längere („Geprüfter Aus- und Weiterbildungspädagoge“)",
+          "der Berufspädagoge zur dritten Fortbildungsstufe (§ 53d BBiG) und der Aus- und Weiterbildungspädagoge zur zweiten Stufe (§ 53c) zählt","beide Abschlüsse identisch auf DQR 6 eingeordnet sind",
+          "Eselsbrücke: Kürzerer Titel = höheres Niveau (Berufspädagoge = DQR 7 > Aus- und Weiterbildungspädagoge = DQR 6)!"],
+        [81,5,"AFBG","Förderung durch das Aufstiegs-BAföG (AFBG):",
+          "Das Aufstiegs-BAföG (AFBG) fördert {A} (DQR 5 bis 7) {B} durch nicht rückzahlbare Zuschüsse und zinsgünstige Darlehen.",
+          "alle drei gesetzlichen Aufstiegsfortbildungsstufen (z. B. Meister, Fachwirt, Betriebswirt)","ausschließlich akademische Masterstudiengänge","altersunabhängig in Vollzeit und Teilzeit","nur für Personen unter 25 Jahren",
+          "Bei erfolgreichem Bestehen der Fortbildungsprüfung wird ein erheblicher Teil des KfW-Darlehens im Aufstiegs-BAföG {Q}.",
+          "als Erfolgsbonus erlassen (zusätzlich zum hohen Grundzuschuss)","mit einem zusätzlichen Strafzins belegt",
+          "das AFBG den beruflichen Aufstieg finanziell attraktiv macht und Durchlässigkeit fördert","das Aufstiegs-BAföG nur für Erstausbildungen im dualen System gilt",
+          "Aufstiegs-BAföG (AFBG): Altersunabhängige Förderung für DQR 5–7 (Zuschuss + Darlehenserlass bei Bestehen)."],
+        [82,5,"BMBF / SBB","Begabtenförderung: Weiterbildungsstipendium und Aufstiegsstipendium:",
+          "Das Weiterbildungsstipendium fördert besonders begabte junge Fachkräfte (Prüfung besser als {A}, unter 25 Jahre) bei {B}.",
+          "1,9 bzw. mindestens 87 Punkte","3,0 bzw. mindestens 67 Punkte","fachlichen Weiterbildungen und Aufstiegsfortbildungen","einem reinen Auslandsurlaub",
+          "Während das Weiterbildungsstipendium berufliche Weiterbildungen unterstützt, fördert das Aufstiegsstipendium {Q}.",
+          "ein erstes akademisches Hochschulstudium für Berufserfahrene (auch ohne Abitur)","ausschließlich die duale Erstausbildung",
+          "die Begabtenförderung des BMBF beide Karrierewege (berufliche Fortbildung und Studium) gezielt stärkt","Stipendien ausschließlich Abiturienten vorbehalten sind",
+          "Begabtenförderung: Weiterbildungsstipendium (< 1,9 / ≥ 87 Pkt., < 25 J.) & Aufstiegsstipendium (Studium)."],
+        [83,5,"DQR-Zuordnung","IHK-Zertifikatslehrgänge im DQR:",
+          "Ein reiner IHK-Zertifikatslehrgang (z. B. 60 Stunden ohne Kammerprüfung) verleiht {A}, weil nur {B} zugeordnet werden.",
+          "keine offizielle DQR-Niveaustufe","automatisch das DQR-Niveau 5","öffentlich-rechtlich geregelte Abschlüsse (z. B. nach BBiG/HwO)","alle Seminare mit einem IHK-Logo",
+          "Ein 80-stündiger IHK-Zertifikatslehrgang ist {Q} einem Geprüften Berufsspezialisten (§ 53b BBiG, DQR 5) gleichgestellt.",
+          "nicht, weil weder 400 Lernstunden noch eine öffentlich-rechtliche Fortbildungsprüfung vorliegen","vollständig, weil beide von der IHK angeboten werden",
+          "nur staatlich bzw. öffentlich-rechtlich geordnete Qualifikationen das DQR-Zuordnungsverfahren durchlaufen","jeder Lehrgang ab 50 Stunden automatisch DQR 5 erhält",
+          "IHK-Zertifikatslehrgang ≠ öffentlich-rechtliche Fortbildungsprüfung → KEINE DQR-Stufe!"],
+        [84,5,"KMK 2002 / 2009","Hochschulzugang und Anrechnung beruflicher Kompetenzen:",
+          "Auf Basis von KMK-Beschlüssen und Landeshochschulgesetzen erhalten Meister/Fachwirte {A}; gleichwertige berufliche Kompetenzen sind bis zu {B} auf ein Studium anrechenbar.",
+          "die allgemeine Hochschulzugangsberechtigung","ausschließlich Zugang zu Fachschulen","50 Prozent","100 Prozent",
+          "Der Hochschulzugang für Meister, Fachwirte und Betriebswirte beruht rechtlich auf {Q}, nicht auf dem DQR selbst.",
+          "den jeweiligen Landeshochschulgesetzen (auf Grundlage des KMK-Beschlusses von 2009)","einer unmittelbaren Gesetzeswirkung der DQR-Matrix",
+          "der DQR keine eigenen Berechtigungen begründet, sondern die Hochschulgesetze den Zugang regeln","Meister erst das Abitur an einem Gymnasium nachholen müssen",
+          "Landeshochschulgesetze (KMK): Meister/Fachwirt = allgemeiner Hochschulzugang; Anrechnung bis max. 50 %."],
+        [85,5,"§ 37 Abs. 2 BBiG / DQR","Ausweisung des DQR-Niveaus und lebenslanges Lernen:",
+          "Auf IHK-Prüfungszeugnissen wird das DQR-/EQR-Niveau ausgewiesen, um {A}; nach der Ausbildung unterscheidet man Anpassungsfortbildung und {B}.",
+          "internationale Vergleichbarkeit und Mobilität zu stärken","die Abschlussnote nach dem IHK-Schlüssel zu ersetzen","Aufstiegsfortbildung (§§ 53b–53d BBiG)","Berufsausbildungsvorbereitung",
+          "Wer seinen Abschluss nach dem BBiG bereits vor 2014 erworben hat, fällt {Q} unter die jeweilige DQR-Zuordnung seines Abschlusses.",
+          "ebenfalls, weil die Zuordnung für die Qualifikation als solche gilt","nicht, sodass ältere Abschlüsse kein DQR-Niveau besitzen",
+          "der DQR Qualifikationstypen einstuft und damit auch vor 2014 erworbene gleichartige Abschlüsse umfasst","ältere Meisterbriefe im DQR abgewertet wurden",
+          "DQR-Vermerk = internationale Transparenz; HF 4.4: Anpassungs- vs. Aufstiegsfortbildung!"]
+      ];
+
+      const KB = RAW_KB.map(r => ({
+        id: r[0], b: r[1], law: r[2], stem: r[3], tpl: r[4],
+        aR: r[5], aW: r[6], bR: r[7], bW: r[8],
+        qStmt: r[9], qR: r[10], qW: r[11],
+        rR: r[12], rW: r[13], tip: r[14]
+      }));
+
+      /* =====================================================================
+         4. 16 LEKTORIERTE REIHENFOLGE- & ZUORDNUNGSAUFGABEN (SEQ)
+         ===================================================================== */
+      const SEQ = [
+        [201,1,"§ 40 Abs. 2 BBiG","Welche Zuordnung der Zusammensetzung und Beschlussfassung des Prüfungsausschusses ist vollständig korrekt?",[
+          "Mind. 3 Mitglieder (AG + AN in gleicher Zahl, zusammen mind. 2/3, plus mind. 1 Lehrkraft) | Ehrenamtlich | Beschlussfähig ab 2/3 (mind. 3)",
+          "Mind. 5 Mitglieder (nur Arbeitgeber und IHK-Mitarbeiter) | Hauptamtlich | Beschlussfähig ab 50 Prozent",
+          "Mind. 3 Mitglieder (2 Arbeitgeber, 1 Arbeitnehmer, optional 1 Lehrkraft) | Ehrenamtlich | Einstimmigkeit zwingend",
+          "Mind. 3 Mitglieder (eigener Ausbilder, 1 Betriebsrat, 1 Lehrkraft) | Ehrenamtlich | Stimmengleichheit = Losentscheid"
+        ],"§ 40 & § 41 BBiG: Mind. 3 Mitglieder (AG/AN paritätisch + mind. 1 Lehrkraft), ehrenamtlich, beschlussfähig ab 2/3."],
+        [202,1,"§§ 37–48 BBiG","Bringe den Ablauf einer Abschlussprüfung von der Anmeldung bis zur Zeugnisausstellung in die exakte Reihenfolge:",[
+          "1. Fristgerechte Anmeldung → 2. Zulassungsprüfung (§ 46) → 3. Freistellung Vortag schriftl. AP (§ 15) → 4. Prüfung & Bekanntgabe (§ 21 Abs. 2) → 5. Prüfungszeugnis (§ 37 Abs. 2)",
+          "1. Freistellung Vortag → 2. Anmeldung bei der IHK → 3. Zulassungsprüfung → 4. Prüfungszeugnis → 5. Bekanntgabe",
+          "1. Anmeldung → 2. Prüfung → 3. Zulassungsprüfung durch IHK → 4. Bekanntgabe → 5. Freistellung Vortag",
+          "1. Zulassungsprüfung → 2. Anmeldung → 3. Prüfungszeugnis → 4. Bekanntgabe durch den Betrieb → 5. Freistellung"
+        ],"Anmeldung → Zulassung → Freistellung Vortag → Prüfung & Ergebnisbekanntgabe → Prüfungszeugnis."],
+        [203,1,"§§ 44, 48 BBiG","Welche Gegenüberstellung von klassischer Zwischenprüfung (§ 48) und gestreckter Abschlussprüfung Teil 1 (§ 44) ist vollständig korrekt?",[
+          "Klassische ZP: Keine Gewichtung, kein Durchfallen | Gestreckte AP Teil 1: Zählt gewichtet zur Endnote, nicht isoliert vor Teil 2 wiederholbar",
+          "Klassische ZP: Zählt zu 20 % zur Endnote | Gestreckte AP Teil 1: Kann sofort vor Teil 2 zweimal wiederholt werden",
+          "Klassische ZP: Teilnahme freiwillig | Gestreckte AP Teil 1: Zählt gewichtet zur Endnote, nicht isoliert wiederholbar",
+          "Klassische ZP: Keine Gewichtung | Gestreckte AP Teil 1: Reine Lernstandskontrolle ohne Einfluss auf die Endnote"
+        ],"Klassische ZP = reine Lernstandskontrolle; Gestreckte AP Teil 1 = gewichtet in der Endnote, keine isolierte Wiederholung!"],
+        [204,2,"§§ 43, 45 BBiG","Welche Zuordnung der drei Zulassungswege zur Abschlussprüfung ist vollständig korrekt?",[
+          "§ 43 Abs. 1: Regulär (Zeit, ZP/AP1, Nachweis, Eintragung) | § 45 Abs. 1: Vorzeitig (< 2,5, Anhörung Betrieb/Schule) | § 45 Abs. 2: Extern (1,5-fache Praxiszeit)",
+          "§ 43 Abs. 1: Extern (1,5-fache Praxiszeit) | § 45 Abs. 1: Regulär | § 45 Abs. 2: Vorzeitig (< 2,5)",
+          "§ 43 Abs. 1: Regulär | § 45 Abs. 1: Extern (2-fache Praxiszeit) | § 45 Abs. 2: Vorzeitig (nur mit Betriebs-Zustimmung)",
+          "§ 43 Abs. 1: Regulär (mind. Note 3 in ZP) | § 45 Abs. 1: Vorzeitig | § 45 Abs. 2: Extern (1,5-fache Praxiszeit)"
+        ],"§ 43 Abs. 1 regulär · § 45 Abs. 1 vorzeitig (< 2,5) · § 45 Abs. 2 extern (1,5-fache Regelausbildungszeit)."],
+        [205,2,"§ 46 BBiG / VwGO","Bringe das Verfahren bei Zweifeln an der Prüfungszulassung in die rechtlich exakte Reihenfolge:",[
+          "1. Prüfungsanmeldung → 2. Prüfung durch IHK-Verwaltung (Zweifel) → 3. Ablehnungsbeschluss durch den Prüfungsausschuss (§ 46 Abs. 1 S. 2) → 4. Widerspruch / Klage vor dem Verwaltungsgericht",
+          "1. Prüfungsanmeldung → 2. Endgültige Ablehnung durch IHK-Sachbearbeitung → 3. Klage vor dem Arbeitsgericht → 4. Schlichtung",
+          "1. Ablehnung durch Ausbilder → 2. Anmeldung bei der Berufsschule → 3. Prüfungsausschuss → 4. Arbeitsgericht",
+          "1. Prüfungsanmeldung → 2. Zustimmung Betriebsrat → 3. Ablehnung durch IHK-Verwaltung → 4. Zivilgericht"
+        ],"Ablehnung darf nur der Prüfungsausschuss (§ 46 Abs. 1 S. 2 BBiG); Rechtsweg ist das Verwaltungsgericht!"],
+        [206,3,"§ 21 Abs. 3 / § 37 BBiG","Bringe die Schritte bei nicht bestandener Abschlussprüfung in die rechtlich korrekte Reihenfolge:",[
+          "1. Feststellung des Nichtbestehens → 2. Unverzügliches Verlängerungsverlangen des Auszubildenden (§ 21 Abs. 3) → 3. Verlängerung bis zur Wiederholung (max. 1 Jahr) → 4. Bis zu 2 Wiederholungen (3 Versuche gesamt)",
+          "1. Feststellung des Nichtbestehens → 2. Automatische Verlängerung um 2 Jahre → 3. Einmalige Wiederholung (2 Versuche gesamt) → 4. Zustimmung des Betriebs nötig",
+          "1. Feststellung des Nichtbestehens → 2. Genehmigung durch den Ausbildungsbetrieb → 3. Verlängerung max. 6 Monate → 4. Unbegrenzte Wiederholungen",
+          "1. Sofortige Beendigung des Vertrags → 2. Kündigung durch den Betrieb → 3. Verlängerungsverlangen nach 6 Monaten → 4. 1 Wiederholung"
+        ],"§ 21 Abs. 3: Verlängerung auf Verlangen des Auszubildenden (max. 1 Jahr); § 37 Abs. 1 S. 2: max. 2× wiederholbar (3 Versuche)."],
+        [207,3,"§ 21 Abs. 1–3 & § 24 BBiG","Welche Zuordnung der Beendigungs- und Übernahmetatbestände im BBiG ist vollständig korrekt?",[
+          "§ 21 Abs. 1: Ende mit Zeitablauf | § 21 Abs. 2: Ende mit Bekanntgabe des Bestehens | § 21 Abs. 3: Verlängerung auf Verlangen (max. 1 J.) | § 24: Weiterarbeit → unbefristetes AV",
+          "§ 21 Abs. 1: Ende erst mit Kündigung | § 21 Abs. 2: Ende erst mit Postzeugnis | § 21 Abs. 3: Verlängerung nur mit Betrieb | § 24: Befristung 6 Mon.",
+          "§ 21 Abs. 1: Ende mit Zeitablauf | § 21 Abs. 2: Verlängerung max. 1 J. | § 21 Abs. 3: Ende mit Bestehen | § 24: Weiterarbeit → unbefristetes AV",
+          "§ 21 Abs. 1: Ende mit Zeitablauf | § 21 Abs. 2: Ende mit Bekanntgabe | § 21 Abs. 3: Automatische Verlängerung | § 24: Neues Ausbildungsverhältnis"
+        ],"§ 21 Abs. 1 Ablauf · Abs. 2 Bestehen (Bekanntgabe) · Abs. 3 Nichtbestehen (Verlangen, max. 1 J.) · § 24 Unbefristetes AV."],
+        [208,3,"Fristen-Staffel HF 4","Welche Zuordnung der kritischen Abschlussfristen ist vollständig korrekt?",[
+          "Übernahmebindung (§ 12 Abs. 1): Erst in den letzten 6 Mon. | JAV-Übernahme (§ 78a BetrVG): Letzte 3 Mon. (AG-Klage 2 Wo.) | § 38 SGB III: 3 Mon. (Ausnahme für betriebl. Azubis!)",
+          "Übernahmebindung (§ 12): Ab Tag 1 zulässig | JAV-Übernahme (§ 78a): Letzte 12 Mon. | § 38 SGB III: 6 Mon. zwingend für alle Azubis",
+          "Übernahmebindung (§ 12): Erst in den letzten 3 Mon. | JAV-Übernahme (§ 78a): Erst nach der Prüfung | § 38 SGB III: 3 Mon. (Ausnahme Azubis)",
+          "Übernahmebindung (§ 12): Erst in den letzten 6 Mon. | JAV-Übernahme (§ 78a): Letzte 2 Wo. | § 38 SGB III: 4 Wo. vor Prüfung"
+        ],"§ 12 BBiG = letzte 6 Mon. · § 78a BetrVG = letzte 3 Mon. (Klage 2 Wo.) · § 38 SGB III = 3 Mon. (Satz 2: Ausnahme betriebl. Azubis!)."],
+        [209,4,"Zeugnissprache","Bringe die Zufriedenheitsformeln im qualifizierten Ausbildungszeugnis von Note 1 bis Note 5 in die exakte Reihenfolge:",[
+          "1. stets zu unserer vollsten Zufriedenheit → 2. stets zu unserer vollen Zufriedenheit → 3. zu unserer vollen Zufriedenheit → 4. zu unserer Zufriedenheit → 5. im Wesentlichen / bemühte sich",
+          "1. stets zu unserer vollsten Zufriedenheit → 2. zu unserer vollsten Zufriedenheit → 3. stets zu unserer vollen Zufriedenheit → 4. zu unserer vollen Zufriedenheit → 5. zu unserer Zufriedenheit",
+          "1. stets zu unserer vollen Zufriedenheit → 2. stets zu unserer vollsten Zufriedenheit → 3. zu unserer vollen Zufriedenheit → 4. zu unserer Zufriedenheit → 5. im Wesentlichen",
+          "1. stets zu unserer vollsten Zufriedenheit → 2. stets zu unserer vollen Zufriedenheit → 3. zu unserer Zufriedenheit → 4. zu unserer vollen Zufriedenheit → 5. bemühte sich"
+        ],"1: stets vollste → 2: stets volle → 3: volle → 4: zu unserer Zufriedenheit → 5: im Wesentlichen / bemühte sich."],
+        [210,4,"§ 16 BBiG / BAG","Welche Zuordnung zu Zeugnisform (2025), Beweislast und den drei Zeugnissen am Ausbildungsende ist vollständig korrekt?",[
+          "Elektronisch (§ 16): Nur mit Einwilligung Azubi | Beweislast: Besser als 3 = Azubi, schlechter als 3 = Betrieb | 3 Zeugnisse: Betrieb (§ 16) + IHK (§ 37) + Berufsschule",
+          "Elektronisch (§ 16): Einseitig durch Betrieb | Beweislast: Immer der Betrieb | 2 Zeugnisse: IHK ersetzt Betrieb",
+          "Elektronisch (§ 16): Komplett verboten | Beweislast: Besser als 3 = Betrieb | 3 Zeugnisse: Betrieb + IHK + Berufsschule",
+          "Elektronisch (§ 16): Nur mit Einwilligung Azubi | Beweislast: Besser als 3 = Azubi | Schlussformel: Zwingender Rechtsanspruch"
+        ],"2025: Elektronisches Zeugnis nur mit Einwilligung; Beweislast-Wendepunkt Note 3; 3 eigenständige Zeugnisse!"],
+        [211,5,"DQR 1–4","Bringe die unteren DQR-Niveaus 1 bis 4 in die exakt aufsteigende Abschluss-Reihenfolge:",[
+          "DQR 1: Berufsvorbereitung (BvB/BVJ) → DQR 2: Berufsfachschule Grundbildung (ESA/EQ) → DQR 3: 2-jähr. duale Ausbildung (MSA) → DQR 4: 3-/3,5-jähr. duale Ausbildung & Abitur",
+          "DQR 1: ESA & BvB → DQR 2: 2-jähr. Ausbildung → DQR 3: 3-jähr. Ausbildung → DQR 4: Abitur & Berufsspezialist",
+          "DQR 1: Berufsvorbereitung → DQR 2: Grundbildung → DQR 3: Abitur & 2-jähr. Ausbildung → DQR 4: 3-jähr. Ausbildung",
+          "DQR 1: Grundbildung → DQR 2: Berufsvorbereitung → DQR 3: 2-jähr. Ausbildung → DQR 4: 3-/3,5-jähr. Ausbildung & Abitur"
+        ],"1 (BvB) → 2 (Grundbildung/ESA/EQ) → 3 (2 J. / MSA) → 4 (3–3,5 J. / Abitur)."],
+        [212,5,"DQR 5–8","Bringe die oberen DQR-Niveaus 5 bis 8 in die exakt aufsteigende Abschluss-Reihenfolge:",[
+          "DQR 5: Geprüfter Berufsspezialist (§ 53b) → DQR 6: Bachelor / Meister / Fachwirt / Bachelor Prof. → DQR 7: Master / Geprüfter Betriebswirt IHK / Master Prof. → DQR 8: Promotion",
+          "DQR 5: AEVO & Berufsspezialist → DQR 6: Bachelor / Meister → DQR 7: Master / Staatl. gepr. Betriebswirt → DQR 8: Master Professional",
+          "DQR 5: Berufsspezialist → DQR 6: Bachelor / Gepr. Betriebswirt IHK → DQR 7: Master / Meister → DQR 8: Promotion",
+          "DQR 5: Abitur & IT-Spezialist → DQR 6: Bachelor / Fachwirt → DQR 7: Master / Technischer Betriebswirt → DQR 8: Promotion"
+        ],"5 (§ 53b) → 6 (§ 53c / Bachelor / Meister / Fachschule) → 7 (§ 53d / Master / Gepr. BW IHK) → 8 (Promotion)."],
+        [213,5,"DQR-Matrix","Welche Zuordnung der zwei Kategorien und vier Kompetenzsäulen im DQR ist vollständig korrekt?",[
+          "Fachkompetenz: Wissen & Fertigkeiten | Personale Kompetenz: Sozialkompetenz & Selbstständigkeit (Methodenkompetenz = Querschnitt)",
+          "Fachkompetenz: Wissen & Methodenkompetenz | Personale Kompetenz: Fertigkeiten & Sozialkompetenz",
+          "Fachkompetenz: Theorie & Praxis | Personale Kompetenz: Teamfähigkeit & Führungsstärke",
+          "Fachkompetenz: Wissen & Fertigkeiten | Methodenkompetenz: Planen & Kontrollieren | Personale Kompetenz: Selbstständigkeit"
+        ],"2 Kategorien × 2 Säulen = 4 Säulen: Wissen, Fertigkeiten (Fach) + Sozialkompetenz, Selbstständigkeit (Personal)."],
+        [214,5,"§§ 53b–53d BBiG","Welche Zuordnung der drei BBiG-Fortbildungsstufen nach Paragraph, Titel, DQR-Stufe und Mindestlernumfang ist vollständig korrekt?",[
+          "§ 53b: Geprüfter Berufsspezialist (DQR 5, mind. 400 Std.) | § 53c: Bachelor Professional (DQR 6, mind. 1.200 Std.) | § 53d: Master Professional (DQR 7, mind. 1.600 Std.)",
+          "§ 53b: Geprüfter Berufsspezialist (DQR 5, mind. 200 Std.) | § 53c: Bachelor Professional (DQR 6, mind. 800 Std.) | § 53d: Master Professional (DQR 7, mind. 1.600 Std.)",
+          "§ 53b: Bachelor Professional (DQR 5, mind. 400 Std.) | § 53c: Master Professional (DQR 6, mind. 1.200 Std.) | § 53d: Doktor Professional (DQR 7, mind. 1.600 Std.)",
+          "§ 53b: Geprüfter Berufsspezialist (DQR 4, mind. 400 Std.) | § 53c: Bachelor Professional (DQR 6, mind. 1.200 Std.) | § 53d: Master Professional (DQR 8, mind. 1.600 Std.)"
+        ],"§§ 53b/53c/53d BBiG = DQR 5/6/7 mit 400 / 1.200 / 1.600 Mindeststunden!"],
+        [215,5,"DQR Gastgewerbe","Bringe die Gastgewerbe- und Hospitality-Karriereleiter im DQR von Stufe 3 bis Stufe 7 in die exakte aufsteigende Reihenfolge:",[
+          "Fachkraft für Gastronomie (2 J., DQR 3) → Koch / Hotelfachmann (3 J., DQR 4) → Gepr. Berufsspezialist (§ 53b, DQR 5) → Küchenmeister / Fachwirt / Hotelbetriebswirt (DQR 6) → Gepr. Betriebswirt IHK (DQR 7)",
+          "Koch (DQR 3) → Fachkraft für Gastronomie (DQR 4) → Berufsspezialist (DQR 5) → Küchenmeister (DQR 6) → Staatlich geprüfter Hotelbetriebswirt (DQR 7)",
+          "Fachkraft für Gastronomie (DQR 3) → Hotelfachmann (DQR 4) → Küchenmeister (DQR 5) → Fachwirt im Gastgewerbe (DQR 6) → Gepr. Betriebswirt IHK (DQR 7)",
+          "Fachkraft für Gastronomie (DQR 2) → Koch (DQR 4) → Berufsspezialist (DQR 5) → Gepr. Betriebswirt IHK (DQR 6) → Hotelmeister (DQR 7)"
+        ],"3 (2 J.) → 4 (3 J.) → 5 (§ 53b) → 6 (Meister/Fachwirt/Sommelier/Hotelbetriebswirt) → 7 (Gepr. Betriebswirt IHK)."],
+        [216,5,"AEVO & Berufspädagogik","Bringe die berufspädagogische Laufbahn von der Eignungsprüfung bis zur Promotion in die exakte DQR-Reihenfolge:",[
+          "AEVO-Prüfung (keine DQR-Stufe) → Geprüfter Aus- und Weiterbildungspädagoge (DQR 6) → Geprüfter Berufspädagoge (DQR 7) → Promotion (DQR 8)",
+          "AEVO-Prüfung (DQR 5) → Geprüfter Aus- und Weiterbildungspädagoge (DQR 6) → Geprüfter Berufspädagoge (DQR 7) → Promotion (DQR 8)",
+          "AEVO-Prüfung (keine DQR-Stufe) → Geprüfter Berufspädagoge (DQR 6) → Geprüfter Aus- und Weiterbildungspädagoge (DQR 7) → Promotion (DQR 8)",
+          "Geprüfter Aus- und Weiterbildungspädagoge (DQR 5) → AEVO (DQR 6) → Geprüfter Berufspädagoge (DQR 7) → Promotion (DQR 8)"
+        ],"AEVO (keine Stufe) → Aus- und Weiterbildungspädagoge (6) → Berufspädagoge (7) → Promotion (8)."]
+      ];
+
+      /* =====================================================================
+         5. 10 LEKTORIERTE DYNAMISCHE TEXT-MINENFELDER (5 HF 4, 5 DQR)
+            Je 7 parts + 6 clauses: [ok, err, law, exp]
+         ===================================================================== */
+      const MINES = [
+        // --- 5 HF-4-DOKUMENTE (m1–m5) ---
+        { id:"m1", b:2, cat:"hf4", title:"Merkblatt zur Anmeldung & Zulassung zur IHK-Abschlussprüfung", doc:"PRÜFUNGS-MERKBLATT · HF 4",
+          parts:["Hinweise zur Prüfungszulassung: Regulär zugelassen wird, wer die Ausbildungszeit zurückgelegt hat oder wessen Vertrag höchstens "," nach dem Prüfungstermin endet. Weitere zwingende Voraussetzungen sind die Teilnahme an der Zwischenprüfung bzw. Teil 1, die Eintragung im Verzeichnis sowie ",". Für eine vorzeitige Zulassung (§ 45 Abs. 1 BBiG) bei überdurchschnittlichen Leistungen stellt "," den Antrag (nach Anhörung von Betrieb und Berufsschule). Für eine Externenprüfung ohne Ausbildung (§ 45 Abs. 2 BBiG) ist grundsätzlich "," der regulären Ausbildungszeit an Berufspraxis erforderlich. Hält die IHK-Verwaltung die Zulassungsvoraussetzungen für nicht gegeben, entscheidet zwingend ",". Ein behinderungsbedingter Nachteilsausgleich (§ 65 BBiG) wird im Zeugnis ","."],
+          clauses:[
+            ["zwei Monate","sechs Monate","§ 43 Abs. 1 Nr. 1 BBiG","Zwei-Monats-Toleranz vor Vertragsablauf."],
+            ["das ordnungsgemäße Führen der vorgeschriebenen Ausbildungsnachweise","ein Berufsschuldurchschnitt von mindestens 3,0","§ 43 Abs. 1 Nr. 2 BBiG","Der Ausbildungsnachweis ist zwingende Zulassungsvoraussetzung; Schulnoten sind es bei regulärer Zulassung nicht."],
+            ["der Auszubildende selbst","ausschließlich der Ausbildungsbetrieb","§ 45 Abs. 1 BBiG","Eigenständiges Antragsrecht des leistungsstarken Auszubildenden."],
+            ["das 1,5-Fache","das Doppelte","§ 45 Abs. 2 BBiG","Bei einem dreijährigen Beruf also mindestens 4,5 Jahre Berufspraxis."],
+            ["der ehrenamtliche Prüfungsausschuss","die IHK-Sachbearbeitung endgültig allein","§ 46 Abs. 1 S. 2 BBiG","Eine Ablehnung der Zulassung darf nur der Prüfungsausschuss beschließen."],
+            ["nicht vermerkt (strenges Vermerkverbot)","zwingend auf der ersten Seite vermerkt","§ 65 BBiG","Vermerkverbot schützt vor Benachteiligung."]
+          ]
+        },
+        { id:"m2", b:3, cat:"hf4", title:"Schreiben zur Beendigung und Verlängerung nach nicht bestandener Prüfung", doc:"MITTEILUNG · HF 4",
+          parts:["Information zum Ausbildungsverlauf: Regulär endet das Ausbildungsverhältnis mit Ablauf der Ausbildungszeit, ohne dass es einer Kündigung bedarf. Besteht der Auszubildende vorzeitig, endet das Verhältnis bereits ",". Besteht er die Abschlussprüfung nicht, verlängert sich das Ausbildungsverhältnis "," bis zur nächstmöglichen Wiederholungsprüfung, höchstens jedoch ",". Eine nicht bestandene Abschlussprüfung kann nach § 37 Abs. 1 Satz 2 BBiG "," wiederholt werden. Bereits bestandene Prüfungsteile können bei der Wiederholung "," angerechnet werden. Kann Resturlaub bei Beendigung nicht mehr genommen werden, ist er ","."],
+          clauses:[
+            ["mit Bekanntgabe des Ergebnisses durch den Prüfungsausschuss","erst mit dem postalischen Eingang des gedruckten Zeugnisses","§ 21 Abs. 2 BBiG","Maßgeblich ist der Tag der offiziellen Ergebnisbekanntgabe."],
+            ["auf Verlangen des Auszubildenden","nur bei schriftlicher Zustimmung des Ausbildungsbetriebs","§ 21 Abs. 3 BBiG","Einseitiges Gestaltungsrecht des Auszubildenden."],
+            ["um ein Jahr","um sechs Monate","§ 21 Abs. 3 BBiG","Die gesetzliche Höchstverlängerung beträgt ein Jahr."],
+            ["zweimal (insgesamt drei Versuche)","einmal (insgesamt zwei Versuche)","§ 37 Abs. 1 S. 2 BBiG","Es stehen insgesamt drei Prüfungsversuche zur Verfügung."],
+            ["auf Antrag innerhalb von zwei Jahren","gesetzlich überhaupt nicht","Prüfungsordnung","Auf Antrag erfolgt Befreiung von bereits bestandenen Teilen."],
+            ["finanziell abzugelten (§ 7 Abs. 4 BUrlG)","ersatzlos zu streichen","§ 7 Abs. 4 BUrlG","Nicht genommener Resturlaub muss ausgezahlt werden."]
+          ]
+        },
+        { id:"m3", b:4, cat:"hf4", title:"Qualifiziertes Ausbildungszeugnis eines Auszubildenden (§ 16 BBiG)", doc:"ZEUGNIS-ENTWURF · HF 4",
+          parts:["Prüfvermerk Ausbildungszeugnis: Bei jeder Beendigung der Ausbildung ist ein einfaches Zeugnis Pflicht; ein qualifiziertes Zeugnis erstellen wir ",". Seit dem 1. Januar 2025 darf das Zeugnis elektronisch (§ 126a BGB) erteilt werden, jedoch ",". Für eine glatte Note 2 (gut) verwenden wir die Formulierung ",". In der Verhaltensbewertung achten wir auf die korrekte Reihenfolge: ",". Angaben zu Krankheitstagen oder Abmahnungen sind im Zeugnis ",". Nach ständiger Rechtsprechung des Bundesarbeitsgerichts besteht auf eine abschließende Dankes- und Bedauernsformel ","."],
+          clauses:[
+            ["auf Verlangen des Auszubildenden","ausschließlich bei bestandener Abschlussprüfung","§ 16 Abs. 1 & 2 BBiG","Zeugnispflicht gilt bei jeder Beendigung; qualifiziert auf Verlangen."],
+            ["nur mit Einwilligung des Auszubildenden","jederzeit einseitig ohne Zustimmung","§ 16 Abs. 1 S. 2 BBiG","Ohne Einwilligung ist weiterhin zwingend die Papierform mit Unterschrift nötig."],
+            ["„stets zu unserer vollen Zufriedenheit“","„zu unserer vollen Zufriedenheit“","Zeugnissprache","Ohne das Zeitwort „stets“ sinkt die Bewertung auf Note 3 ab!"],
+            ["Vorgesetzte, Kollegen und Kunden","Kollegen, Vorgesetzte und Kunden","Zeugnissprache","Vorgesetzte an zweiter Stelle gilt als versteckte Kritik."],
+            ["grundsätzlich unzulässig","zur Wahrheitspflicht zwingend aufzunehmen","Zeugnisrecht","Krankheiten, Abmahnungen und Geheimcodes gehören nicht ins Zeugnis."],
+            ["kein gesetzlicher Rechtsanspruch","ein einklagbarer gesetzlicher Anspruch","BAG 9 AZR 227/11","Dank und Bedauern sind persönliche Empfindungen ohne Rechtsanspruch."]
+          ]
+        },
+        { id:"m4", b:1, cat:"hf4", title:"Interne Richtlinie zu Freistellung, Gebühren und Prüfungsausschuss", doc:"INTERNE RICHTLINIE · HF 4",
+          parts:["Richtlinie Prüfungswesen: Für die Teilnahme an Prüfungen sowie am Arbeitstag unmittelbar vor "," stellen wir alle jugendlichen und volljährigen Auszubildenden bezahlt frei. Diese Freistellung erfolgt ",". Die Prüfungsgebühren der IHK trägt ",". Im Prüfungsausschuss wirken mindestens "," Mitglieder ehrenamtlich mit (Arbeitgeber und Arbeitnehmer in gleicher Zahl sowie mindestens eine Berufsschullehrkraft). Beschlussfähig ist der Ausschuss, wenn "," der Mitglieder (mindestens drei) mitwirken. Ein Prüfer, der zugleich der eigene Ausbilder des Prüflings ist, ","."],
+          clauses:[
+            ["der schriftlichen Abschlussprüfung","der praktischen Zwischenprüfung","§ 15 Abs. 1 Nr. 5 BBiG","Der freie Vorbereitungstag gilt vor der schriftlichen Abschlussprüfung für alle Azubis."],
+            ["ohne Anrechnung auf den Erholungsurlaub","unter Abzug eines halben Urlaubstages","§ 15 / § 19 BBiG","Bezahlte Freistellung ohne Urlaubsanrechnung."],
+            ["der Ausbildende (für Auszubildende gebührenfrei)","der Auszubildende hälftig aus seiner Vergütung","§ 37 Abs. 4 BBiG","Die Abschlussprüfung ist für Auszubildende gebührenfrei."],
+            ["drei","fünf","§ 40 Abs. 2 BBiG","Mindestens drei ehrenamtliche Mitglieder."],
+            ["zwei Drittel","die Hälfte","§ 41 Abs. 2 BBiG","Beschlussfähigkeit ab zwei Dritteln, mindestens aber drei Mitgliedern."],
+            ["ist wegen Befangenheit von der Mitwirkung ausgeschlossen","darf mit doppeltem Stimmrecht mitbewerten","§§ 20, 21 VwVfG","Eigene Ausbilder sind wegen Besorgnis der Befangenheit ausgeschlossen."]
+          ]
+        },
+        { id:"m5", b:3, cat:"hf4", title:"Übernahmeangebot & JAV-Vermerk am Ausbildungsende", doc:"PERSONAL-VERMERK · HF 4",
+          parts:["Vermerk zur Übernahme: Eine verbindliche Vereinbarung über ein anschließendes Arbeitsverhältnis darf erst innerhalb "," wirksam geschlossen werden. Arbeitet ein Auszubildender nach bestandener Prüfung mit Wissen des Betriebs ohne Absprache weiter, entsteht kraft Gesetzes ",". Soll stattdessen ein befristeter Anschlussvertrag gelten, muss dieser zwingend "," geschlossen werden. Ein Mitglied der JAV kann seine unbefristete Übernahme schriftlich innerhalb "," verlangen. Will der Betrieb dies wegen Unzumutbarkeit abwenden, muss er binnen "," nach Ausbildungsende beim Arbeitsgericht klagen. Die Drei-Monats-Meldepflicht nach § 38 Abs. 1 SGB III sieht für betriebliche Ausbildungsverhältnisse "," vor."],
+          clauses:[
+            ["der letzten sechs Monate der Ausbildung","des ersten Ausbildungsjahres","§ 12 Abs. 1 BBiG","Frühere Bindungsklauseln sind nichtig."],
+            ["ein unbefristetes Arbeitsverhältnis","ein auf sechs Monate befristetes Arbeitsverhältnis","§ 24 BBiG","Stillschweigende Weiterarbeit begründet sofort ein unbefristetes Arbeitsverhältnis!"],
+            ["vor Arbeitsaufnahme schriftlich (§ 14 Abs. 4 TzBfG)","innerhalb von zwei Wochen mündlich","§ 14 Abs. 4 TzBfG","Mündliche Befristungen sind unwirksam."],
+            ["der letzten drei Monate vor Ausbildungsende","des letzten Jahres vor Ausbildungsende","§ 78a Abs. 2 BetrVG","Schriftliches Verlangen innerhalb der letzten drei Monate vor Ende."],
+            ["zwei Wochen","sechs Monaten","§ 78a Abs. 4 BetrVG","Strenge Zwei-Wochen-Frist für den Auflösungsantrag beim Arbeitsgericht."],
+            ["eine ausdrückliche gesetzliche Ausnahme (Satz 2)","eine zwingende Sperrzeit von vier Wochen","§ 38 Abs. 1 S. 2 SGB III","Satz 2 nimmt betriebliche Ausbildungsverhältnisse von der Sperrzeit bei der 3-Monats-Frist aus."]
+          ]
+        },
+
+        // --- 5 DQR- & FORTBILDUNGS-DOKUMENTE (m6–m10) ---
+        { id:"m6", b:5, cat:"dqr", title:"Karriere-Leitfaden zu den DQR-Niveaus 1 bis 8 und ihrer Rechtswirkung", doc:"KARRIERE-LEITFADEN · DQR",
+          parts:["Übersicht zum Deutschen Qualifikationsrahmen: Der DQR ist die "," des achtstufigen Europäischen Qualifikationsrahmens (EQR). Entscheidend für die Einstufung ist "," (Outcome), nicht die bloße Lernzeit. Während zweijährige duale Ausbildungen auf DQR 3 liegen, erreichen drei- und dreieinhalbjährige duale Ausbildungen gemeinsam mit dem Abitur ",". Meister, Fachwirte und Hochschul-Bachelor stehen auf "," und gelten als gleichwertig, aber nicht gleichartig. Die Promotion bildet die höchste Stufe auf ",". Rechtlich ist der DQR ein Transparenzinstrument und begründet ","."],
+          clauses:[
+            ["nationale 1:1-Umsetzung","sechsstufige Verkürzung","DQR / EQR","Alle acht DQR-Stufen entsprechen eins zu eins dem EQR."],
+            ["die erworbene Handlungskompetenz","die reine Anzahl der Unterrichtsjahre","Outcome-Prinzip","Lernergebnisorientierung statt Lernort- oder Zeitmessung."],
+            ["DQR-Niveau 4","DQR-Niveau 5","DQR 4","3- und 3,5-jährige duale Ausbildungen sowie das Abitur = DQR 4."],
+            ["DQR-Niveau 6","DQR-Niveau 5","DQR 6","Zweite Fortbildungsstufe und Hochschul-Bachelor = DQR 6."],
+            ["DQR-Niveau 8","DQR-Niveau 7","DQR 8","Promotion / Doktorat = DQR 8."],
+            ["keine unmittelbaren tarif- oder arbeitsrechtlichen Ansprüche","einen einklagbaren Anspruch auf akademische Tarifgruppen","DQR-Rechtswirkung","Maßgeblich bleiben allein Tarifverträge und Hochschulgesetze."]
+          ]
+        },
+        { id:"m7", b:5, cat:"dqr", title:"Beratungsprotokoll zu den BBiG-Fortbildungsstufen (§§ 53a–53d BBiG)", doc:"BERATUNGSPROTOKOLL · DQR",
+          parts:["Protokoll Fortbildungsberatung: Das BBiG regelt drei gesetzliche Fortbildungsstufen. Stufe 1 ist der Geprüfte Berufsspezialist (§ 53b BBiG) auf DQR-Niveau 5 mit mindestens "," Lernumfang. Stufe 2 ist der Bachelor Professional (§ 53c BBiG) auf DQR-Niveau 6 mit mindestens "," Lernumfang. Stufe 3 ist der Master Professional (§ 53d BBiG) auf "," mit mindestens "," Lernumfang. Die Titel „Bachelor Professional“ und „Master Professional“ sind ",". Ein reiner 60-stündiger IHK-Zertifikatslehrgang ohne öffentlich-rechtliche Kammerprüfung verleiht ","."],
+          clauses:[
+            ["400 Stunden","200 Stunden","§ 53b BBiG","Mindestlernumfang Stufe 1 = 400 Stunden."],
+            ["1.200 Stunden","800 Stunden","§ 53c BBiG","Mindestlernumfang Stufe 2 = 1.200 Stunden."],
+            ["DQR-Niveau 7","DQR-Niveau 8","§ 53d BBiG","Master Professional entspricht DQR-Niveau 7 (nicht Promotion!)."],
+            ["1.600 Stunden","2.400 Stunden","§ 53d BBiG","Mindestlernumfang Stufe 3 = 1.600 Stunden."],
+            ["geschützte berufliche Fortbildungsabschlüsse (keine Hochschulgrade)","identische akademische Universitätsgrade","§§ 53c, 53d BBiG","Eigenständige berufliche Abschlüsse auf DQR 6 bzw. 7."],
+            ["keine offizielle DQR-Niveaustufe","automatisch das DQR-Niveau 5","DQR-Zuordnung","Nur öffentlich-rechtlich geregelte Abschlüsse erhalten eine DQR-Stufe."]
+          ]
+        },
+        { id:"m8", b:5, cat:"dqr", title:"Laufbahnübersicht im Gastgewerbe & in der Hotellerie (DQR 3 bis 7)", doc:"HOSPITALITY-KARRIERE · DQR",
+          parts:["Karrierewege im Gastgewerbe: Die zweijährige Ausbildung zur Fachkraft für Gastronomie ist dem "," zugeordnet. Die dreijährigen Berufe Koch und Hotelfachmann erreichen ",". Mit dem Küchenmeister, dem Hotelmeister, dem Fachwirt im Gastgewerbe oder dem Geprüften Sommelier gelangt man auf ",". Auch der zweijährige „Staatlich geprüfte Betriebswirt für Hotellerie und Gastronomie“ (Fachschule) liegt auf ",". Erst der „Geprüfte Betriebswirt (IHK)“ als dritte Fortbildungsstufe erreicht ",". Auf Basis der Landeshochschulgesetze erhalten Meister und Fachwirte zudem ","."],
+          clauses:[
+            ["DQR-Niveau 3","DQR-Niveau 2","DQR 3","Zweijährige duale Berufsausbildungen liegen auf DQR 3."],
+            ["DQR-Niveau 4","DQR-Niveau 3","DQR 4","Dreijährige duale Berufsausbildungen liegen auf DQR 4."],
+            ["DQR-Niveau 6","DQR-Niveau 5","DQR 6","Meister, Fachwirt und Geprüfter Sommelier = DQR 6."],
+            ["DQR-Niveau 6","DQR-Niveau 7","DQR 6 vs. 7","Fachschul-Betriebswirt = DQR 6; Kammer-Betriebswirt (IHK/HwO) = DQR 7!"],
+            ["DQR-Niveau 7","DQR-Niveau 8","DQR 7","Geprüfter Betriebswirt (IHK) / Master Professional = DQR 7."],
+            ["die allgemeine Hochschulzugangsberechtigung","keinerlei Zugang zu Hochschulen ohne Abitur","KMK 2009 / LHG","Landeshochschulgesetze eröffnen Meistern/Fachwirten das Studium ohne Abitur."]
+          ]
+        },
+        { id:"m9", b:5, cat:"dqr", title:"Infoblatt zur DQR-Kompetenzmatrix (Vier Säulen & Deskriptoren)", doc:"INFOBLATT · DQR-MATRIX",
+          parts:["Aufbau der DQR-Kompetenzmatrix: Das Leitbild des DQR ist die umfassende ",". Die Matrix gliedert sich in zwei Kategorien mit insgesamt vier Säulen: Die Fachkompetenz umfasst ",". Die Personale Kompetenz umfasst ",". Die Methodenkompetenz bildet im DQR ",". In der Selbstständigkeit steigert sich der DQR von „unter Anleitung“ (DQR 1) über „weitgehend unter Anleitung“ (DQR 2) bis hin zu "," ab DQR-Niveau 6. Auf DQR-Niveau 7 stehen neuartige komplexe Problemstellungen in einem "," Tätigkeitsfeld im Fokus."],
+          clauses:[
+            ["Handlungskompetenz","theoretische Wissensspeicherung","DQR-Leitbild","Handlungskompetenz verbindet Fach- und Personale Kompetenz."],
+            ["Wissen und Fertigkeiten","Theorie und Prüfungsnoten","DQR-Matrix","Die zwei Säulen der Fachkompetenz sind Wissen und Fertigkeiten."],
+            ["Sozialkompetenz und Selbstständigkeit","Führungsmacht und Berufserfahrung","DQR-Matrix","Die zwei Säulen der Personalen Kompetenz sind Sozialkompetenz und Selbstständigkeit."],
+            ["eine Querschnittskompetenz in allen vier Säulen","eine eigenständige fünfte Hauptsäule","DQR-Matrix","Es gibt genau vier Säulen; Methodenkompetenz wirkt querschnittlich."],
+            ["eigenverantwortlicher Steuerung von Prozessen","reiner Ausführung nach strenger Vorgabe","DQR-Deskriptoren","Ab DQR 6 erfolgt eigenverantwortliche Prozess- und Führungssteuerung."],
+            ["strategieorientierten","rein operativen und überschaubaren","DQR 7","Schlüsselbegriff für DQR 7 ist „strategieorientiert“."]
+          ]
+        },
+        { id:"m10", b:5, cat:"dqr", title:"Förder-Ratgeber zu Aufstiegs-BAföG, Stipendien und AEVO-Einordnung", doc:"FÖRDER-RATGEBER · DQR",
+          parts:["Finanzierung und pädagogische Karriere: Alle drei BBiG-Fortbildungsstufen (DQR 5 bis 7) werden durch das Aufstiegs-BAföG (AFBG) "," gefördert. Bei Bestehen der Fortbildungsprüfung wird ein großer Teil des KfW-Darlehens ",". Junge Absolventen mit sehr gutem Abschluss (besser als "," und unter 25 Jahre) können zudem das Weiterbildungsstipendium nutzen. Für ein erstes Studium Berufserfahrener existiert das ",". Die Ausbildereignungsprüfung (AEVO) selbst besitzt im DQR ",". Wer sich berufspädagogisch weiterentwickeln möchte, steigt über den Aus- und Weiterbildungspädagogen (DQR 6) bis zum "," auf."],
+          clauses:[
+            ["altersunabhängig in Vollzeit und Teilzeit","ausschließlich bis zum 25. Lebensjahr","AFBG","Das Aufstiegs-BAföG kennt keine Altersgrenze."],
+            ["als Erfolgsbonus erlassen","mit einem zusätzlichen Strafzins belegt","AFBG","Hoher Grundzuschuss plus Darlehenserlass bei bestandener Prüfung."],
+            ["1,9 bzw. mindestens 87 Punkte","3,0 bzw. mindestens 67 Punkte","BMBF / SBB","Weiterbildungsstipendium für besonders begabte junge Fachkräfte."],
+            ["Aufstiegsstipendium","Schüler-BAföG","BMBF / SBB","Das Aufstiegsstipendium fördert ein erstes akademisches Studium."],
+            ["keine eigenständige DQR-Niveaustufe","automatisch das DQR-Niveau 5","AEVO / § 30 BBiG","AEVO ist eine pädagogische Eignungsprüfung ohne eigene DQR-Stufe."],
+            ["Geprüften Berufspädagogen (DQR 7)","Geprüften Berufspädagogen (DQR 8)","DQR Berufspädagogik","Berufspädagoge = DQR 7 (Promotion = DQR 8)."]
+          ]
+        }
+      ];
+
+      /* =====================================================================
+         6. HELPER & 8-FORMATE-CHAOS-ENGINE
+         ===================================================================== */
+      const LETTERS = ["A", "B", "C", "D", "E", "F"];
+      const ROMAN = ["I", "II", "III", "IV"];
+      const $ = id => document.getElementById(id);
+
+      let selFmt = "chaos";
+      let selStress = "off";
+      let mineCnt = 3;
+      let selBlocks = new Set(BLOCKS.map(b => b.id));
+
+      const ses = { modeType: "normal", srcSpec: null, items: [], idx: 0, tH: null, remSec: 0, maxSec: 0 };
+
+      function shuf(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+
+      function esc(s) {
+        return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+      }
+
+      function countWords(txt) {
+        return txt.trim().split(/\s+/).filter(Boolean).length;
+      }
+
+      function calcTime(wc, fmt) {
+        const sc = STRESS[selStress];
+        if (!sc || selStress === "off") return 0;
+        const extra = (fmt === "raster" || fmt === "multi" || fmt === "mine") ? sc.bonus : 0;
+        return Math.max(15, Math.round(sc.base + wc * sc.perW + extra));
+      }
+
+      function rTpl(q, okA, okB, hl) {
+        const va = okA ? q.aR : q.aW, vb = okB ? q.bR : q.bW;
+        if (!hl) return q.tpl.replace("{A}", va).replace("{B}", vb);
+        return esc(q.tpl)
+          .replace("{A}", `<span class="${okA ? "hok" : "herr"}">${esc(va)}</span>`)
+          .replace("{B}", `<span class="${okB ? "hok" : "herr"}">${esc(vb)}</span>`);
+      }
+
+      function peers(q, n) {
+        return shuf(KB.filter(x => x.b === q.b && x.id !== q.id)).slice(0, n);
+      }
+
+      // 1. 2x2-Zwillingsmatrix
+      function genMatrix(q) {
+        const cs = shuf([{a:1,b:1,ok:1},{a:0,b:1,ok:0},{a:1,b:0,ok:0},{a:0,b:0,ok:0}]);
+        const opts = cs.map(c => ({ p: rTpl(q, c.a, c.b, 0), h: rTpl(q, c.a, c.b, 1), ok: !!c.ok }));
+        const wc = countWords(q.stem + " " + opts.map(o => o.p).join(" "));
+        return {
+          trackId: q.id, b: q.b, law: q.law, fmt: "matrix", qTxt: q.stem, theses: null, opts,
+          diffs: [{ l: "Stellschraube A", b: q.aW, o: q.aR }, { l: "Stellschraube B", b: q.bW, o: q.bR }],
+          tip: q.tip, wc, timeSec: calcTime(wc, "matrix")
+        };
+      }
+
+      // 2. Negativ-Frage (NICHT)
+      function genNeg(q) {
+        const ps = peers(q, 3), flA = Math.random() < 0.5;
+        const bObj = BLOCKS.find(x => x.id === q.b);
+        const qTxt = `Welche der folgenden Aussagen im Bereich „${bObj.name}“ trifft NICHT zu?`;
+        const opts = shuf([
+          { p: rTpl(q, !flA, flA, 0), h: rTpl(q, !flA, flA, 1), ok: true },
+          ...ps.map(p => ({ p: rTpl(p, 1, 1, 0), h: rTpl(p, 1, 1, 1), ok: false }))
+        ]);
+        const wc = countWords(qTxt + " " + opts.map(o => o.p).join(" "));
+        return {
+          trackId: q.id, b: q.b, law: q.law, fmt: "neg", qTxt, theses: null, opts,
+          diffs: [
+            { l: "Verfälschte Falle (gesuchte Antwort!)", b: flA ? q.aW : q.bW, o: flA ? q.aR : q.bR },
+            { l: "Prüfungstrick", b: "Reflexartig eine wahre Aussage wählen", o: "Gezielt die EINZIGE falsche Aussage finden" }
+          ],
+          tip: q.tip, wc, timeSec: calcTime(wc, "neg")
+        };
+      }
+
+      // 3. All-Quantoren-Falle
+      function genQuant(q) {
+        const ps = peers(q, 3);
+        const qTxt = "Achte genau auf Absolutheitswörter und rechtliche Einschränkungen! Welche Aussage ist korrekt?";
+        const okOpt = {
+          p: q.qStmt.replace("{Q}", q.qR),
+          h: esc(q.qStmt).replace("{Q}", `<span class="hok">${esc(q.qR)}</span>`),
+          ok: true
+        };
+        const badOpts = ps.map(p => ({
+          p: p.qStmt.replace("{Q}", p.qW),
+          h: esc(p.qStmt).replace("{Q}", `<span class="herr">${esc(p.qW)}</span>`),
+          ok: false
+        }));
+        const opts = shuf([okOpt, ...badOpts]);
+        const wc = countWords(qTxt + " " + opts.map(o => o.p).join(" "));
+        return {
+          trackId: q.id, b: q.b, law: q.law, fmt: "quant", qTxt, theses: null, opts,
+          diffs: [
+            { l: "Absolutheits-Falle", b: `„${q.qW}“ (und überzogene Absolutheitswörter in den falschen Optionen)`, o: `„${q.qR}“` },
+            { l: "Fakten-Anker", b: q.aW, o: q.aR }
+          ],
+          tip: q.tip, wc, timeSec: calcTime(wc, "quant")
+        };
+      }
+
+      // 4. Weil-Falle (2x2 Kausalmatrix im korrekten Nebensatzbau)
+      function genWeil(q) {
+        const cOk = rTpl(q, 1, 1, 0).replace(/\.$/, ""), cOkH = rTpl(q, 1, 1, 1).replace(/\.$/, "");
+        const cBd = rTpl(q, 0, 1, 0).replace(/\.$/, ""), cBdH = rTpl(q, 0, 1, 1).replace(/\.$/, "");
+        const qTxt = `${q.stem} Welche Aussage ist samt Begründung vollständig korrekt?`;
+        const opts = shuf([
+          { p: `${cOk}, weil ${q.rR}.`, h: `${cOkH}, <span class="hok">weil ${esc(q.rR)}</span>.`, ok: true },
+          { p: `${cOk}, weil ${q.rW}.`, h: `${cOkH}, <span class="herr">weil ${esc(q.rW)}</span>.`, ok: false },
+          { p: `${cBd}, weil ${q.rR}.`, h: `${cBdH}, <span class="hok">weil ${esc(q.rR)}</span>.`, ok: false },
+          { p: `${cBd}, weil ${q.rW}.`, h: `${cBdH}, <span class="herr">weil ${esc(q.rW)}</span>.`, ok: false }
+        ]);
+        const wc = countWords(qTxt + " " + opts.map(o => o.p).join(" "));
+        return {
+          trackId: q.id, b: q.b, law: q.law, fmt: "weil", qTxt, theses: null, opts,
+          diffs: [{ l: "„Weil“-Begründung", b: `… weil ${q.rW}`, o: `… weil ${q.rR}` }, { l: "Kernsatz-Detail", b: q.aW, o: q.aR }],
+          tip: q.tip, wc, timeSec: calcTime(wc, "weil")
+        };
+      }
+
+      // 5. Kombiniertes Antwort-Raster (I–IV → A–D)
+      function genRaster(q) {
+        const grp = shuf([q, ...peers(q, 3)]);
+        const tCnt = 1 + Math.floor(Math.random() * 3);
+        const flgs = shuf([...Array(tCnt).fill(true), ...Array(4 - tCnt).fill(false)]);
+        const theses = grp.map((item, i) => {
+          const isT = flgs[i], flA = Math.random() < 0.5;
+          return { r: ROMAN[i], ok: isT, p: rTpl(item, isT ? 1 : !flA, isT ? 1 : flA, 0), h: rTpl(item, isT ? 1 : !flA, isT ? 1 : flA, 1) };
+        });
+        function mStr(arr) {
+          if (arr.length === 4) return "Alle Aussagen (I–IV) sind richtig.";
+          if (arr.length === 1) return `Nur Aussage ${arr[0]} ist richtig.`;
+          return `Nur die Aussagen ${arr.slice(0, -1).join(", ")} und ${arr[arr.length - 1]} sind richtig.`;
+        }
+        const okR = theses.filter(t => t.ok).map(t => t.r);
+        const okS = mStr(okR);
+        const masks = [["I"],["II"],["III"],["IV"],["I","II"],["I","III"],["I","IV"],["II","III"],["II","IV"],["III","IV"],["I","II","III"],["I","II","IV"],["I","III","IV"],["II","III","IV"],["I","II","III","IV"]];
+        const dists = shuf(masks.map(mStr).filter(s => s !== okS)).slice(0, 3);
+        const opts = shuf([{ p: okS, h: `<span class="hok">${esc(okS)}</span>`, ok: true }, ...dists.map(s => ({ p: s, h: esc(s), ok: false }))]);
+        const qTxt = `Prüfe die vier Aussagen (I–IV) aus Block ${q.b}. Welche Kombination ist vollständig korrekt?`;
+        const wc = countWords(qTxt + " " + theses.map(t => t.p).join(" ") + " " + opts.map(o => o.p).join(" "));
+        return {
+          trackId: q.id, b: q.b, law: q.law, fmt: "raster", qTxt, theses, opts,
+          diffs: [
+            { l: "Verfälschte Thesen (rot oben)", b: theses.filter(t => !t.ok).map(t => t.r).join(", ") || "Keine", o: "Fehlerstelle oben durchgestrichen" },
+            { l: "Korrekte Thesen (grün oben)", b: "Nicht verwechseln", o: okR.join(", ") }
+          ],
+          tip: q.tip, wc, timeSec: calcTime(wc, "raster")
+        };
+      }
+
+      // 6. Reihenfolge & Zuordnung
+      function genSeq(s, fbId) {
+        const opts = shuf(s[4].map((txt, idx) => ({
+          p: txt, h: idx === 0 ? `<span class="hok">${esc(txt)}</span>` : `<span class="herr">${esc(txt)}</span>`, ok: idx === 0
+        })));
+        const wc = countWords(s[3] + " " + opts.map(x => x.p).join(" "));
+        return {
+          trackId: fbId || s[0], b: s[1], law: s[2], fmt: "seq", qTxt: s[3], theses: null, opts,
+          diffs: [{ l: "Vertauschungs-Falle", b: "Subtil vertauschte Stufen oder Zuordnungen", o: "Exakte fachliche/gesetzliche Folge" }, { l: "Richtige Lösung", b: "–", o: s[4][0] }],
+          tip: s[5], wc, timeSec: calcTime(wc, "seq")
+        };
+      }
+
+      // 7. Mehrfachauswahl (X aus 5 oder X aus 6)
+      function genMulti(q) {
+        const bObj = BLOCKS.find(x => x.id === q.b);
+        const totalShow = Math.random() < 0.5 ? 5 : 6;
+        const okCnt = 2 + Math.floor(Math.random() * 3); // 2, 3 oder 4 wahr
+        const grp = shuf([q, ...peers(q, totalShow - 1)]);
+        const flags = shuf([...Array(okCnt).fill(true), ...Array(totalShow - okCnt).fill(false)]);
+        const opts = grp.map((item, i) => {
+          const isT = flags[i], flA = Math.random() < 0.5;
+          return {
+            p: rTpl(item, isT ? 1 : !flA, isT ? 1 : flA, 0),
+            h: rTpl(item, isT ? 1 : !flA, isT ? 1 : flA, 1),
+            ok: isT, law: item.law, tip: item.tip
+          };
+        });
+        const qTxt = `Prüfe die folgenden ${totalShow} Aussagen zum Bereich „${bObj.name}“:`;
+        const wc = countWords(qTxt + " " + opts.map(o => o.p).join(" "));
+        return {
+          trackId: q.id, b: q.b, law: q.law, fmt: "multi", qTxt, theses: null, opts,
+          targetCount: okCnt, selected: new Set(),
+          tip: q.tip, wc, timeSec: calcTime(wc, "multi")
+        };
+      }
+
+      // 8. Dynamisches Text-Minenfeld
+      function genMine(mDoc) {
+        const mCnt = 2 + Math.floor(Math.random() * 3); // 2, 3 oder 4 Minen
+        const flags = shuf([...Array(mCnt).fill(true), ...Array(6 - mCnt).fill(false)]);
+        const clauses = mDoc.clauses.map((c, idx) => ({
+          okText: c[0], errText: c[1], law: c[2], exp: c[3],
+          isMine: flags[idx], shown: flags[idx] ? c[1] : c[0]
+        }));
+        const fullTxt = mDoc.parts.reduce((acc, p, i) => acc + p + (clauses[i] ? clauses[i].shown : ""), "");
+        const wc = countWords(mDoc.title + " " + fullTxt);
+        return {
+          trackId: mDoc.id, b: mDoc.b, law: "Praxistext", fmt: "mine",
+          qTxt: `Text-Minenfeld: ${mDoc.title}`, docHead: mDoc.doc,
+          parts: mDoc.parts, clauses, targetCount: mCnt, marked: new Set(),
+          wc, timeSec: calcTime(wc, "mine")
+        };
+      }
+
+      function buildTask(q, mode, usedSeq, usedMine, allowMine) {
+        let f = mode;
+        if (f === "chaos") {
+          if (allowMine && Math.random() < 0.1) {
+            const targetCat = q.b === 5 ? "dqr" : "hf4";
+            const availM = MINES.filter(m => m.cat === targetCat && !usedMine.has(m.id));
+            if (availM.length) {
+              const pickM = availM[Math.floor(Math.random() * availM.length)];
+              usedMine.add(pickM.id);
+              return genMine(pickM);
+            }
+          }
+          const availS = SEQ.filter(s => s[1] === q.b && !usedSeq.has(s[0]));
+          if (availS.length && Math.random() < 0.14) {
+            const pickS = availS[Math.floor(Math.random() * availS.length)];
+            usedSeq.add(pickS[0]);
+            return genSeq(pickS, q.id);
+          }
+          const pool = ["matrix", "neg", "quant", "weil", "raster", "multi"];
+          f = pool[Math.floor(Math.random() * pool.length)];
+        }
+        if (f === "neg") return genNeg(q);
+        if (f === "quant") return genQuant(q);
+        if (f === "weil") return genWeil(q);
+        if (f === "raster") return genRaster(q);
+        if (f === "multi") return genMulti(q);
+        return genMatrix(q);
+      }
+
+      /* =====================================================================
+         7. UI & STARTSEITE
+         ===================================================================== */
+      function ihkGrade(p) {
+        if (p >= 92) return { l: "Note 1 (sehr gut) · Bestanden", s: "Note 1", pass: true };
+        if (p >= 81) return { l: "Note 2 (gut) · Bestanden", s: "Note 2", pass: true };
+        if (p >= 67) return { l: "Note 3 (befriedigend) · Bestanden", s: "Note 3", pass: true };
+        if (p >= 50) return { l: "Note 4 (ausreichend) · Bestanden", s: "Note 4", pass: true };
+        if (p >= 30) return { l: "Note 5 (mangelhaft) · Nicht bestanden", s: "Note 5", pass: false };
+        return { l: "Note 6 (ungenügend) · Nicht bestanden", s: "Note 6", pass: false };
+      }
+
+      function fmtName(id) {
+        const f = FORMATS.find(x => x.id === id);
+        return f ? f.short : id;
+      }
+
+      function showView(v) {
+        ["vStart", "vQuiz", "vRes"].forEach(id => $(id).classList.toggle("active", id === v));
+        $("btnHome").style.display = v === "vStart" ? "none" : "inline-flex";
+        if (v === "vStart") { stopTmr(); renderStart(); }
+      }
+
+      function renderFmtPills() {
+        $("fmtPills").innerHTML = FORMATS.map(f =>
+          `<button type="button" class="pill ${selFmt === f.id ? "active" : ""}" data-f="${f.id}">${esc(f.label)}</button>`
+        ).join("");
+        $("fmtPills").querySelectorAll(".pill").forEach(b => b.addEventListener("click", () => {
+          selFmt = b.getAttribute("data-f");
+          renderFmtPills();
+        }));
+      }
+
+      function updSelInfo() {
+        const cnt = selBlocks.size;
+        const qCnt = KB.filter(q => selBlocks.has(q.b)).length;
+        $("selInfo").textContent = `${cnt} Blöcke ausgewählt (${qCnt} Fragen)`;
+        $("btnStartSel").disabled = cnt === 0;
+      }
+
+      function renderStart() {
+        renderFmtPills();
+        const learnedQ = Array.from(learnedSet).filter(id => typeof id === "number" && id <= 85).length;
+        $("stDone").textContent = `${learnedQ} / 85`;
+        $("stErr").textContent = wrongSet.size;
+        $("stBest").textContent = st.bestPct !== null ? `${st.bestPct} % (${ihkGrade(st.bestPct).s})` : "–";
+        $("stTo").textContent = st.stats.timeouts || 0;
+
+        const dqrDone = KB.filter(q => q.b === 5 && learnedSet.has(q.id)).length;
+        const hf4Done = KB.filter(q => q.b <= 4 && learnedSet.has(q.id)).length;
+        $("chipDqr").textContent = `${dqrDone} / 25 ✓`;
+        $("chipHf4").textContent = `${hf4Done} / 60 ✓`;
+
+        $("errLbl").textContent = wrongSet.size;
+        $("btnErr").disabled = wrongSet.size === 0;
+        $("btnAskReset").disabled = wrongSet.size === 0;
+        $("cboxReset").classList.remove("vis");
+
+        $("stressInfoChip").textContent = STRESS[selStress].label;
+        $("stressSeg").querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-st") === selStress));
+        $("btnMineSpec").textContent = `Minenfeld (${mineCnt} Texte) →`;
+
+        $("blockGrid").innerHTML = BLOCKS.map(b => {
+          const qs = KB.filter(q => q.b === b.id);
+          const dn = qs.filter(q => learnedSet.has(q.id)).length;
+          const pc = Math.round((dn / qs.length) * 100);
+          return `
+            <label class="b-item ${b.dqr ? "dqr-b" : ""}">
+              <input type="checkbox" data-b="${b.id}" ${selBlocks.has(b.id) ? "checked" : ""} />
+              <div style="flex:1;">
+                <div class="b-meta"><span>Block ${b.id} (${b.count} Fragen)</span><span>${dn}/${b.count} ✓</span></div>
+                <div class="b-name">${esc(b.name)}</div>
+                <div class="mbar"><div class="mfill" style="width:${pc}%"></div></div>
+              </div>
+            </label>
+          `;
+        }).join("");
+        $("blockGrid").querySelectorAll("input").forEach(c => c.addEventListener("change", () => {
+          const id = Number(c.getAttribute("data-b"));
+          if (c.checked) selBlocks.add(id); else selBlocks.delete(id);
+          updSelInfo();
+        }));
+        updSelInfo();
+      }
+
+      /* =====================================================================
+         8. SESSION-START & STRESS-TIMER
+         ===================================================================== */
+      function startSession(spec) {
+        stopTmr();
+        ses.srcSpec = spec;
+        ses.modeType = spec.modeType || "normal";
+        const usedSeq = new Set(), usedMine = new Set();
+        let tasks = [];
+
+        if (spec.kind === "mineSpec") {
+          tasks = shuf(MINES).slice(0, spec.cnt).map(m => ({ d: genMine(m), done: false, ok: false, timedOut: false, pick: null, rem: null }));
+        } else if (spec.kind === "seqDrill") {
+          tasks = shuf(SEQ).map(s => ({ d: genSeq(s, s[0]), done: false, ok: false, timedOut: false, pick: null, rem: null }));
+        } else if (spec.kind === "errors") {
+          shuf(Array.from(spec.ids)).forEach(id => {
+            if (typeof id === "string" && id.startsWith("m")) {
+              const md = MINES.find(m => m.id === id);
+              if (md) tasks.push({ d: genMine(md), done: false, ok: false, timedOut: false, pick: null, rem: null });
+            } else {
+              const q = KB.find(x => x.id === id);
+              if (q) tasks.push({ d: buildTask(q, selFmt === "mine" ? "chaos" : selFmt, usedSeq, usedMine, false), done: false, ok: false, timedOut: false, pick: null, rem: null });
+            }
+          });
+        } else {
+          const fFmt = spec.forceFmt || selFmt;
+          if (fFmt === "mine") {
+            const bls = new Set(spec.qList.map(q => q.b));
+            let pool = MINES.filter(m => bls.has(m.b) || (bls.has(5) && m.cat === "dqr"));
+            if (!pool.length) pool = MINES.slice();
+            tasks = shuf(pool).map(m => ({ d: genMine(m), done: false, ok: false, timedOut: false, pick: null, rem: null }));
+          } else if (fFmt === "seq") {
+            const bls = new Set(spec.qList.map(q => q.b));
+            let pool = SEQ.filter(s => bls.has(s[1]));
+            if (!pool.length) pool = SEQ.slice();
+            tasks = shuf(pool).map(s => ({ d: genSeq(s, s[0]), done: false, ok: false, timedOut: false, pick: null, rem: null }));
+          } else {
+            tasks = spec.qList.map(q => ({
+              d: buildTask(q, fFmt, usedSeq, usedMine, spec.allowMine !== false),
+              done: false, ok: false, timedOut: false, pick: null, rem: null
+            }));
+          }
+        }
+
+        if (!tasks.length) return;
+        ses.items = tasks;
+        ses.idx = 0;
+        showView("vQuiz");
+        renderCurrent();
+      }
+
+      function stopTmr() { if (ses.tH) { clearInterval(ses.tH); ses.tH = null; } }
+
+      function updTmrUI() {
+        const rem = Math.max(0, ses.remSec);
+        const m = String(Math.floor(rem / 60)).padStart(2, "0");
+        const s = String(rem % 60).padStart(2, "0");
+        const pct = ses.maxSec > 0 ? (rem / ses.maxSec) * 100 : 0;
+        const clk = $("tmrClk"), fill = $("tmrFill");
+        clk.textContent = `${m}:${s}`;
+        fill.style.width = `${pct}%`;
+        if (pct > 50) { clk.className = "tmr-clk ok"; fill.style.backgroundColor = "#10b981"; }
+        else if (pct >= 20) { clk.className = "tmr-clk warn"; fill.style.backgroundColor = "#f59e0b"; }
+        else { clk.className = "tmr-clk crit"; fill.style.backgroundColor = "#f43f5e"; }
+      }
+
+      function startTmrFor(it) {
+        stopTmr();
+        if (selStress === "off" || it.done) { $("tmrBox").classList.remove("vis"); return; }
+        ses.maxSec = it.d.timeSec;
+        ses.remSec = it.d.timeSec;
+        $("tmrBox").classList.add("vis");
+        $("tmrInfo").textContent = `⏱️ ${it.d.timeSec} Sek. berechnet für ${it.d.wc} Wörter (${STRESS[selStress].label})`;
+        updTmrUI();
+        ses.tH = setInterval(() => {
+          ses.remSec--;
+          updTmrUI();
+          if (ses.remSec <= 0) { stopTmr(); handleTimeout(); }
+        }, 1000);
+      }
+
+      /* =====================================================================
+         9. RENDERING & AUSWERTUNG
+         ===================================================================== */
+      function updHintCnt(d) {
+        if (d.fmt === "multi") $("hintCnt").textContent = `Ausgewählt: ${d.selected.size} / ${d.targetCount}`;
+        else if (d.fmt === "mine") $("hintCnt").textContent = `Markiert: ${d.marked.size} / ${d.targetCount}`;
+      }
+
+      function renderCurrent() {
+        const it = ses.items[ses.idx], d = it.d, tot = ses.items.length;
+        const bObj = BLOCKS.find(x => x.id === d.b);
+        const stl = $("chkStealth").checked;
+        const okC = ses.items.filter(x => x.done && x.ok).length;
+        const erC = ses.items.filter(x => x.done && !x.ok).length;
+
+        $("qProg").textContent = `Aufgabe ${ses.idx + 1} von ${tot}`;
+        $("okChip").textContent = `✓ ${okC}`;
+        $("errChip").textContent = `✕ ${erC}`;
+        $("pFill").style.width = `${((ses.idx + (it.done ? 1 : 0)) / tot) * 100}%`;
+        $("qBlk").textContent = `${d.b === 5 ? "DQR 1–8" : "HF 4"} · Block ${d.b}: ${bObj ? bObj.short : ""}`;
+
+        if (!stl || it.done || d.fmt === "multi" || d.fmt === "mine") {
+          $("qTrap").style.display = "inline-block";
+          $("qTrap").textContent = `Format: ${fmtName(d.fmt)}`;
+          $("qStl").style.display = "none";
+        } else {
+          $("qTrap").style.display = "none";
+          $("qStl").style.display = "inline-block";
+        }
+
+        $("toBanner").classList.toggle("vis", it.timedOut);
+        $("qTxt").textContent = d.qTxt;
+
+        const hb = $("hintBar");
+        if (d.fmt === "multi") {
+          hb.className = "hint-bar vis";
+          $("hintTxt").textContent = `Genau ${d.targetCount} von ${d.opts.length} Antworten sind richtig`;
+          updHintCnt(d);
+        } else if (d.fmt === "mine") {
+          hb.className = "hint-bar vis mine";
+          $("hintTxt").textContent = `Finde alle ${d.targetCount} versteckten Fehler im Text`;
+          updHintCnt(d);
+        } else {
+          hb.className = "hint-bar";
+        }
+
+        const tb = $("tBox");
+        if (d.theses && d.theses.length) {
+          tb.classList.add("vis");
+          tb.innerHTML = d.theses.map(t => {
+            let cl = "trow", tx = esc(t.p), nm = t.r;
+            if (it.done) { cl += t.ok ? " tok" : " terr"; tx = t.h; nm = `${t.r} ${t.ok ? "✓" : "✕"}`; }
+            return `<div class="${cl}"><span class="tnum">${nm}</span><div>${tx}</div></div>`;
+          }).join("");
+        } else { tb.classList.remove("vis"); tb.innerHTML = ""; }
+
+        if (d.fmt === "mine") renderMineBody(it);
+        else if (d.fmt === "multi") renderMultiBody(it);
+        else renderSingleBody(it);
+
+        const fb = $("fbBox");
+        if (it.done) {
+          fb.classList.add("vis");
+          $("fbHead").className = `fb-h ${it.ok ? "ok" : "err"}`;
+          const hTxt = it.timedOut
+            ? "⏱️ Zeit abgelaufen – 0 Punkte! Vollständige Musterlösung:"
+            : (it.ok ? "✓ Richtig geknackt! Das Zünglein an der Waage:" : "✕ In die Falle getappt! Das Zünglein an der Waage:");
+          $("fbHead").innerHTML = `<span>${hTxt}</span><span class="btrap">${esc(fmtName(d.fmt))}</span>`;
+
+          if (d.fmt === "mine") {
+            $("fbContent").innerHTML = buildMineFeedback(d);
+          } else if (d.fmt === "multi") {
+            $("fbContent").innerHTML = `<div class="tip"><span class="law-tag">${esc(d.law)}</span><div>Alle ${d.opts.length} Aussagen wurden oben einzeln (Richtig/Falsch + Paragraf + Begründung) aufgelöst.</div></div>`;
+          } else {
+            $("fbContent").innerHTML = `
+              <div class="dgrid">
+                <div class="dcol trap"><div class="dtit">✕ Falle (Falsch)</div>${d.diffs.map(x => `<div class="ditem"><span class="dlbl">${esc(x.l)}:</span>${esc(x.b)}</div>`).join("")}</div>
+                <div class="dcol right"><div class="dtit">✓ Entscheidendes Detail (Richtig)</div>${d.diffs.map(x => `<div class="ditem"><span class="dlbl">${esc(x.l)}:</span>${esc(x.o)}</div>`).join("")}</div>
+              </div>
+              <div class="tip"><span class="law-tag">${esc(d.law)}</span><div>${esc(d.tip)}</div></div>
+            `;
+          }
+        } else { fb.classList.remove("vis"); }
+
+        const needsCheck = (d.fmt === "multi" || d.fmt === "mine") && !it.done;
+        $("btnCheck").style.display = needsCheck ? "inline-flex" : "none";
+        $("btnCheck").textContent = d.fmt === "mine" ? "Dokument prüfen" : "Antwort prüfen";
+        $("btnNext").disabled = !it.done;
+        $("btnNext").textContent = ses.idx === tot - 1 ? "Ergebnis anzeigen →" : "Nächste Aufgabe →";
+
+        if (!it.done) startTmrFor(it);
+      }
+
+      function renderSingleBody(it) {
+        const d = it.d;
+        $("bodyHost").innerHTML = `<div class="olist">${d.opts.map((o, i) => {
+          let cl = "obtn", tx = esc(o.p);
+          if (it.done) {
+            if (o.ok) { cl += " ok"; tx = o.h; }
+            else if (i === it.pick) { cl += " err"; tx = o.h; }
+            else cl += " dim";
+          }
+          return `<button type="button" class="${cl}" data-i="${i}" ${it.done ? "disabled" : ""}><span class="okey">${LETTERS[i]}</span><span>${tx}</span></button>`;
+        }).join("")}</div>`;
+        if (!it.done) $("bodyHost").querySelectorAll(".obtn").forEach(b => b.addEventListener("click", () => pickSingle(Number(b.getAttribute("data-i")))));
+      }
+
+      function renderMultiBody(it) {
+        const d = it.d;
+        $("bodyHost").innerHTML = `<div class="olist">${d.opts.map((o, i) => {
+          const sel = d.selected.has(i);
+          let cl = "obtn", sym = sel ? "✓" : String(i + 1), tx = esc(o.p), why = "";
+          if (!it.done) { if (sel) cl += " sel"; }
+          else {
+            tx = o.h;
+            if (o.ok && sel) { cl += " ok"; sym = "✓"; }
+            else if (o.ok && !sel) { cl += " miss"; sym = "!"; }
+            else if (!o.ok && sel) { cl += " err"; sym = "✕"; }
+            else { cl += " dim"; sym = ""; }
+            why = `<span class="ms-why"><span class="law-tag">${esc(o.law)}</span><strong>${o.ok ? "Richtig:" : "Falsch:"}</strong> ${esc(o.tip)}</span>`;
+          }
+          return `<button type="button" class="${cl}" data-i="${i}" ${it.done ? "disabled" : ""}><span class="okey">${sym}</span><span style="flex:1;">${tx}${why}</span></button>`;
+        }).join("")}</div>`;
+        if (!it.done) {
+          $("bodyHost").querySelectorAll(".obtn").forEach(b => b.addEventListener("click", () => {
+            const idx = Number(b.getAttribute("data-i"));
+            if (d.selected.has(idx)) d.selected.delete(idx); else d.selected.add(idx);
+            renderMultiBody(it);
+            updHintCnt(d);
+          }));
+        }
+      }
+
+      function renderMineBody(it) {
+        const d = it.d;
+        let h = `<div class="doc-sheet"><div class="doc-head">${esc(d.docHead)} · ${esc(d.qTxt)}</div><div>`;
+        d.parts.forEach((p, idx) => {
+          h += esc(p);
+          if (idx < d.clauses.length) {
+            const clObj = d.clauses[idx], isM = d.marked.has(idx);
+            let cl = "slot";
+            if (!it.done) { if (isM) cl += " marked"; }
+            else {
+              cl += " locked";
+              if (clObj.isMine && isM) cl += " ev-defused";
+              else if (clObj.isMine && !isM) cl += " ev-missed";
+              else if (!clObj.isMine && isM) cl += " ev-false";
+              else cl += " ev-ok";
+            }
+            h += `<span class="${cl}" data-s="${idx}">${esc(clObj.shown)}</span>`;
+          }
+        });
+        h += `</div></div>`;
+        $("bodyHost").innerHTML = h;
+        if (!it.done) {
+          $("bodyHost").querySelectorAll(".slot").forEach(sp => sp.addEventListener("click", () => {
+            const idx = Number(sp.getAttribute("data-s"));
+            if (d.marked.has(idx)) d.marked.delete(idx); else d.marked.add(idx);
+            renderMineBody(it);
+            updHintCnt(d);
+          }));
+        }
+      }
+
+      function buildMineFeedback(d) {
+        const cards = [];
+        d.clauses.forEach((clObj, idx) => {
+          const isM = d.marked.has(idx);
+          if (clObj.isMine && isM) {
+            cards.push(`<div class="m-card c-ok"><span class="law-tag">${esc(clObj.law)}</span><strong>✓ Rechtsfehler richtig erkannt!</strong><br/>Fehler: „${esc(clObj.errText)}“ → Korrekt: <strong>„${esc(clObj.okText)}“</strong><br/><span style="color:var(--muted)">${esc(clObj.exp)}</span></div>`);
+          } else if (clObj.isMine && !isM) {
+            cards.push(`<div class="m-card c-miss"><span class="law-tag">${esc(clObj.law)}</span><strong>! Übersehene Mine</strong><br/>Fehler: „${esc(clObj.errText)}“ → Korrekt: <strong>„${esc(clObj.okText)}“</strong><br/><span style="color:var(--muted)">${esc(clObj.exp)}</span></div>`);
+          } else if (!clObj.isMine && isM) {
+            cards.push(`<div class="m-card c-false"><span class="law-tag">${esc(clObj.law)}</span><strong>✕ Fehlalarm (diese Passage war korrekt!)</strong><br/>Textstelle: „${esc(clObj.okText)}“<br/><span style="color:var(--muted)">${esc(clObj.exp)}</span></div>`);
+          }
+        });
+        return `<div class="mine-res">${cards.join("")}</div>`;
+      }
+
+      function recordResult(it, ok, timedOut) {
+        stopTmr();
+        it.done = true; it.ok = !!ok; it.timedOut = !!timedOut;
+        it.rem = selStress !== "off" ? Math.max(0, ses.remSec) : null;
+        if (timedOut) st.stats.timeouts = (st.stats.timeouts || 0) + 1;
+
+        const tid = it.d.trackId;
+        if ((typeof tid === "number" && tid <= 85) || typeof tid === "string") {
+          if (ok) { learnedSet.add(tid); if (ses.modeType === "errors") wrongSet.delete(tid); }
+          else wrongSet.add(tid);
+        }
+        persist();
+        renderCurrent();
+      }
+
+      function pickSingle(i) {
+        const it = ses.items[ses.idx];
+        if (it.done) return;
+        it.pick = i;
+        recordResult(it, it.d.opts[i].ok, false);
+      }
+
+      function checkMultiOrMine() {
+        const it = ses.items[ses.idx];
+        if (it.done) return;
+        const d = it.d;
+        let perfect = false;
+        if (d.fmt === "multi") perfect = d.opts.every((o, i) => o.ok === d.selected.has(i));
+        else if (d.fmt === "mine") perfect = d.clauses.every((cl, i) => cl.isMine === d.marked.has(i));
+        recordResult(it, perfect, false);
+      }
+
+      function handleTimeout() {
+        const it = ses.items[ses.idx];
+        if (!it || it.done) return;
+        recordResult(it, false, true);
+      }
+
+      function nextTask() {
+        const it = ses.items[ses.idx];
+        if (!it || !it.done) return;
+        if (ses.idx < ses.items.length - 1) { ses.idx++; renderCurrent(); }
+        else finishSession();
+      }
+
+      /* =====================================================================
+         10. ERGEBNIS & FALLEN-RADAR (ALLE 8 PRÜFUNGSFORMATE)
+         ===================================================================== */
+      function drawChart(id, rows) {
+        const el = $(id);
+        if (!rows.length) { el.innerHTML = `<div style="color:var(--muted); font-size:0.82rem;">Keine Aufgaben in dieser Kategorie.</div>`; return; }
+        el.innerHTML = rows.map(r => {
+          const col = r.p >= 80 ? "#10b981" : r.p >= 50 ? "#f59e0b" : "#f43f5e";
+          return `<div class="crow"><div>${esc(r.n)} <span style="color:var(--muted)">(${r.ok}/${r.t})</span></div><div class="ctrack"><div class="cfill" style="width:${r.p}%; background:${col};"></div></div><div style="text-align:right; font-weight:800;">${r.p} %</div></div>`;
+        }).join("");
+      }
+
+      function finishSession() {
+        stopTmr();
+        const done = ses.items.filter(x => x.done);
+        const tot = done.length || ses.items.length;
+        const ok = done.filter(x => x.ok).length;
+        const pct = tot ? Math.round((ok / tot) * 100) : 0;
+        const g = ihkGrade(pct);
+
+        st.stats.runs = (st.stats.runs || 0) + 1;
+        if (done.length >= 4 && (st.bestPct === null || pct > st.bestPct)) st.bestPct = pct;
+        persist();
+
+        $("rPct").textContent = `${pct} %`;
+        $("rSub").textContent = `${ok} von ${tot} beantworteten Aufgaben richtig`;
+        $("rGrade").textContent = g.l;
+        $("rGrade").className = `gpill ${g.pass ? "pass" : "fail"}`;
+
+        const wIds = Array.from(new Set(done.filter(x => !x.ok).map(x => x.d.trackId)));
+        const bErr = $("btnRetryErr");
+        if (wIds.length) {
+          bErr.style.display = "inline-flex";
+          bErr.textContent = `${wIds.length} Fehler im neuen Zufallsformat wiederholen`;
+          bErr.onclick = () => startSession({ kind: "errors", ids: wIds, modeType: "errors" });
+        } else { bErr.style.display = "none"; }
+
+        $("btnRetryMix").onclick = () => {
+          if (ses.srcSpec) {
+            const cp = Object.assign({}, ses.srcSpec);
+            if (cp.qList) cp.qList = shuf(cp.qList);
+            startSession(cp);
+          } else showView("vStart");
+        };
+
+        const bRows = [];
+        BLOCKS.forEach(b => {
+          const list = done.filter(x => x.d.b === b.id);
+          if (list.length) { const o = list.filter(x => x.ok).length; bRows.push({ n: b.short, ok: o, t: list.length, p: Math.round((o / list.length) * 100) }); }
+        });
+        drawChart("rBlkChart", bRows);
+
+        const fRows = [];
+        FORMATS.filter(f => f.id !== "chaos").forEach(f => {
+          const list = done.filter(x => x.d.fmt === f.id);
+          if (list.length) { const o = list.filter(x => x.ok).length; fRows.push({ n: f.short, ok: o, t: list.length, p: Math.round((o / list.length) * 100) }); }
+        });
+        drawChart("rFmtChart", fRows);
+
+        const tBox = $("rTimeBox");
+        if (selStress !== "off") {
+          const toCnt = done.filter(x => x.timedOut).length;
+          const rems = done.filter(x => x.rem !== null);
+          const avgR = rems.length ? Math.round(rems.reduce((a, b) => a + b.rem, 0) / rems.length) : 0;
+          tBox.innerHTML = `<strong>⏱️ Stress-Modus (${esc(STRESS[selStress].label)}):</strong> ${toCnt} Zeit-Überschreitungen (0 Pkt.) · Ø Restzeit: <strong>${avgR} Sek.</strong>`;
+        } else {
+          tBox.innerHTML = `<strong>⏱️ Stress-Modus:</strong> In diesem Durchgang war kein Zeitlimit aktiv.`;
+        }
+        showView("vRes");
+      }
+
+      /* =====================================================================
+         11. EVENTS & TASTATURSTEUERUNG (1–6, ENTER)
+         ===================================================================== */
+      $("btnTheme").addEventListener("click", () => {
+        const nxt = (document.documentElement.getAttribute("data-theme") || "dark") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", nxt);
+        st.theme = nxt;
+        persist();
+      });
+      $("btnLogo").addEventListener("click", () => showView("vStart"));
+      $("btnHome").addEventListener("click", () => showView("vStart"));
+      $("btnResHome").addEventListener("click", () => showView("vStart"));
+
+      $("stressSeg").querySelectorAll(".seg-btn").forEach(b => b.addEventListener("click", () => {
+        selStress = b.getAttribute("data-st");
+        renderStart();
+      }));
+
+      $("mineCntPills").querySelectorAll(".pill").forEach(p => p.addEventListener("click", () => {
+        mineCnt = Number(p.getAttribute("data-mn"));
+        $("mineCntPills").querySelectorAll(".pill").forEach(x => x.classList.toggle("acc-active", x === p));
+        $("btnMineSpec").textContent = `Minenfeld (${mineCnt} Texte) →`;
+      }));
+
+      $("btnDqr").addEventListener("click", () => startSession({ kind: "normal", qList: shuf(KB.filter(q => q.b === 5)), allowMine: true }));
+      $("btnAll").addEventListener("click", () => startSession({ kind: "normal", qList: KB.slice(), allowMine: true }));
+      $("btnHf4").addEventListener("click", () => startSession({ kind: "normal", qList: KB.filter(q => q.b <= 4), allowMine: true }));
+      $("btnSim").addEventListener("click", () => startSession({ kind: "normal", qList: shuf(KB).slice(0, 25), allowMine: $("chkSimMine").checked }));
+      $("btnMineSpec").addEventListener("click", () => startSession({ kind: "mineSpec", cnt: mineCnt }));
+      $("btnMsDrill").addEventListener("click", () => startSession({ kind: "normal", qList: shuf(KB).slice(0, 20), forceFmt: "multi" }));
+      $("btnSeqDrill").addEventListener("click", () => startSession({ kind: "seqDrill" }));
+      $("btnErr").addEventListener("click", () => startSession({ kind: "errors", ids: Array.from(wrongSet), modeType: "errors" }));
+
+      $("btnAskReset").addEventListener("click", () => $("cboxReset").classList.add("vis"));
+      $("btnNoReset").addEventListener("click", () => $("cboxReset").classList.remove("vis"));
+      $("btnDoReset").addEventListener("click", () => { wrongSet.clear(); persist(); renderStart(); });
+
+      $("btnSelAll").addEventListener("click", () => { BLOCKS.forEach(b => selBlocks.add(b.id)); renderStart(); });
+      $("btnSelNone").addEventListener("click", () => { selBlocks.clear(); renderStart(); });
+      $("btnStartSel").addEventListener("click", () => startSession({ kind: "normal", qList: KB.filter(q => selBlocks.has(q.b)), allowMine: true }));
+
+      $("btnCheck").addEventListener("click", checkMultiOrMine);
+      $("btnNext").addEventListener("click", nextTask);
+      $("btnAbort").addEventListener("click", finishSession);
+
+      document.addEventListener("keydown", e => {
+        if (!$("vQuiz").classList.contains("active")) return;
+        const it = ses.items[ses.idx];
+        if (!it) return;
+        const d = it.d;
+        const k = e.key.toLowerCase();
+
+        if (!it.done) {
+          const map = { "1":0, "2":1, "3":2, "4":3, "5":4, "6":5 };
+          if (k in map) {
+            const idx = map[k];
+            if (d.fmt === "multi" && idx < d.opts.length) {
+              e.preventDefault();
+              if (d.selected.has(idx)) d.selected.delete(idx); else d.selected.add(idx);
+              renderMultiBody(it);
+              updHintCnt(d);
+            } else if (d.fmt === "mine" && idx < d.clauses.length) {
+              e.preventDefault();
+              if (d.marked.has(idx)) d.marked.delete(idx); else d.marked.add(idx);
+              renderMineBody(it);
+              updHintCnt(d);
+            } else if (d.fmt !== "multi" && d.fmt !== "mine" && idx < d.opts.length) {
+              e.preventDefault();
+              pickSingle(idx);
+            }
+          } else if (e.key === "Enter" && (d.fmt === "multi" || d.fmt === "mine")) {
+            e.preventDefault();
+            checkMultiOrMine();
+          }
+        } else if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          nextTask();
+        }
+      });
+
+      renderStart();
+    })();
+  </script>
+</body>
+</html>

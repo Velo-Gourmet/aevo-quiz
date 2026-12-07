@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IHK AEVO Prüfungstrainer – Start-Hub</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-grad: radial-gradient(circle at top right, #1e1b4b 0%, #0b1120 58%);
+      --card: #11192b;
+      --elev: #172236;
+      --hover: #1f2e48;
+      --inset: #090e1a;
+      --border: #263550;
+      --border-s: #3b4f75;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --pri: #6366f1;
+      --pri-h: #4f46e5;
+      --pri-s: rgba(99, 102, 241, 0.16);
+      --acc: #f59e0b;
+      --acc-s: rgba(245, 158, 11, 0.15);
+      --ok: #10b981;
+      --ok-bg: rgba(16, 185, 129, 0.14);
+      --ok-b: #059669;
+      --ok-t: #a7f3d0;
+      --err: #f43f5e;
+      --err-bg: rgba(244, 63, 94, 0.14);
+      --err-b: #e11d48;
+      --err-t: #fecdd3;
+      --rad: 16px;
+      --rad-s: 10px;
+      --sh: 0 12px 30px rgba(0, 0, 0, 0.36);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-grad: radial-gradient(circle at top right, #e0e7ff 0%, #f1f5f9 58%);
+      --card: #ffffff;
+      --elev: #f8fafc;
+      --hover: #eef2ff;
+      --inset: #f1f5f9;
+      --border: #cbd5e1;
+      --border-s: #94a3b8;
+      --text: #0f172a;
+      --muted: #475569;
+      --pri: #4f46e5;
+      --pri-h: #4338ca;
+      --pri-s: rgba(79, 70, 229, 0.1);
+      --acc: #d97706;
+      --acc-s: rgba(217, 119, 6, 0.12);
+      --ok: #059669;
+      --ok-bg: rgba(5, 150, 105, 0.1);
+      --ok-b: #047857;
+      --ok-t: #064e3b;
+      --err: #e11d48;
+      --err-bg: rgba(225, 29, 72, 0.1);
+      --err-b: #be123c;
+      --err-t: #881337;
+      --sh: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-grad);
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 14px 56px;
+    }
+
+    /* Toast / Inline Notice */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 200;
+      max-width: 380px;
+      background: var(--card);
+      border: 1px solid var(--ok-b);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: var(--rad-s);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+    .toast.vis { display: flex; animation: fadeUp 0.2s ease; }
+    .toast.err { border-color: var(--err-b); }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--rad);
+      padding: 20px 22px;
+      box-shadow: var(--sh);
+      margin-bottom: 18px;
+    }
+    .head-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--pri);
+      background: var(--pri-s);
+      border: 1px solid var(--pri);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .head-title {
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .head-sub { font-size: 0.9rem; color: var(--muted); }
+    .head-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid var(--border-s);
+      background: var(--elev);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 9px 14px;
+      border-radius: var(--rad-s);
+      cursor: pointer;
+      text-decoration: none;
+      min-height: 42px;
+      transition: transform 0.1s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+    .btn:hover:not(:disabled) { background: var(--hover); border-color: var(--pri); }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-pri { background: var(--pri); border-color: var(--pri); color: #fff; }
+    .btn-pri:hover:not(:disabled) { background: var(--pri-h); border-color: var(--pri-h); }
+    .btn-acc { background: linear-gradient(135deg, #f59e0b, #d97706); border-color: #d97706; color: #0f172a; }
+    .btn-acc:hover:not(:disabled) { filter: brightness(1.06); }
+    .btn-err { background: var(--err-bg); border-color: var(--err-b); color: var(--err-t); }
+    .btn-sm { min-height: 36px; padding: 6px 11px; font-size: 0.8rem; }
+    .btn-icon {
+      min-height: 34px;
+      min-width: 34px;
+      padding: 5px 8px;
+      font-size: 0.82rem;
+    }
+
+    /* KPI Dashboard */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--rad);
+      padding: 15px 17px;
+      box-shadow: var(--sh);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 5px;
+    }
+    .kpi-l {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .kpi-v { font-size: 1.48rem; font-weight: 900; line-height: 1.15; }
+    .kpi-v.ok { color: var(--ok); }
+    .kpi-v.warn { color: var(--acc); }
+    .kpi-v.err { color: var(--err); }
+    .kpi-s { font-size: 0.78rem; color: var(--muted); }
+    .ptrack {
+      width: 100%;
+      height: 8px;
+      background: var(--inset);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 3px;
+    }
+    .pfill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--pri), var(--ok));
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    /* Filter & Search Bar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--rad);
+      padding: 12px 15px;
+      margin-bottom: 18px;
+      box-shadow: var(--sh);
+    }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .pill {
+      background: var(--inset);
+      border: 1px solid var(--border-s);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .pill:hover { border-color: var(--pri); color: var(--text); }
+    .pill.active { background: var(--pri); border-color: var(--pri); color: #fff; }
+    .search-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .inp-sm, .sel-sm {
+      background: var(--inset);
+      border: 1px solid var(--border-s);
+      color: var(--text);
+      font-size: 0.83rem;
+      padding: 8px 11px;
+      border-radius: 9px;
+      min-height: 36px;
+    }
+    .inp-sm { width: 210px; }
+
+    /* Category Sections */
+    .cat-block { margin-bottom: 24px; }
+    .cat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-left: 4px;
+    }
+    .cat-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    /* Module Grid & Cards */
+    .mod-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+    .mod-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--mod-accent, var(--pri));
+      border-radius: var(--rad);
+      padding: 18px;
+      box-shadow: var(--sh);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 13px;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .mod-card:hover { transform: translateY(-2px); border-color: var(--mod-accent, var(--pri)); }
+
+    .mod-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mod-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: var(--text);
+      background: var(--elev);
+      border: 1px solid var(--mod-accent, var(--pri));
+    }
+    .mod-title { font-size: 1.08rem; font-weight: 800; line-height: 1.3; margin: 7px 0 4px; }
+    .mod-desc { font-size: 0.83rem; color: var(--muted); margin-bottom: 8px; }
+    .mod-scope { font-size: 0.78rem; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--elev);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .mod-stats {
+      background: var(--inset);
+      border: 1px solid var(--border);
+      border-radius: var(--rad-s);
+      padding: 10px 12px;
+      font-size: 0.79rem;
+    }
+    .ms-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .ms-row strong { color: var(--text); }
+    .ms-err { color: var(--err); font-weight: 800; }
+    .ms-ok { color: var(--ok); font-weight: 800; }
+
+    .mod-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .file-lbl {
+      font-size: 0.74rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    /* Add-Module Tile */
+    .add-tile {
+      background: transparent;
+      border: 2px dashed var(--border-s);
+      border-radius: var(--rad);
+      padding: 24px 18px;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      min-height: 180px;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+    .add-tile:hover {
+      border-color: var(--pri);
+      color: var(--text);
+      background: var(--pri-s);
+    }
+    .add-plus {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--elev);
+      border: 1px solid var(--border-s);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    /* Collapsible Info */
+    details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--rad);
+      padding: 14px 18px;
+      box-shadow: var(--sh);
+      margin-bottom: 18px;
+    }
+    summary {
+      font-weight: 800;
+      font-size: 0.94rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "▾"; color: var(--muted); transition: transform 0.16s ease; }
+    details[open] summary::after { transform: rotate(180deg); }
+    .det-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .det-steps { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+    .det-steps strong { color: var(--text); }
+
+    /* Footer */
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Modals */
+    .backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.74);
+      z-index: 150;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+    .backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 580px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border-s);
+      border-radius: var(--rad);
+      padding: 20px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
+    }
+    .m-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .m-title { font-size: 1.1rem; font-weight: 800; }
+    .m-desc { font-size: 0.83rem; color: var(--muted); margin-bottom: 14px; }
+
+    .f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .field { margin-bottom: 11px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      display: block;
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-s);
+      background: var(--inset);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-family: inherit;
+    }
+    .field input.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .f-err { font-size: 0.78rem; color: var(--err); font-weight: 700; margin-top: 4px; display: none; }
+    .f-err.vis { display: block; }
+
+    /* Color Swatches */
+    .swatches { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+    .swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .swatch:hover { transform: scale(1.1); }
+    .swatch.active { border-color: #fff; box-shadow: 0 0 0 2px var(--pri); }
+
+    /* Settings Sections */
+    .set-sec {
+      background: var(--elev);
+      border: 1px solid var(--border);
+      border-radius: var(--rad-s);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .set-sec h3 { font-size: 0.88rem; font-weight: 800; margin-bottom: 5px; }
+    .set-sec p { font-size: 0.8rem; color: var(--muted); margin-bottom: 10px; }
+    .quick-files { display: flex; flex-direction: column; gap: 7px; margin-bottom: 10px; }
+    .qf-row { display: grid; grid-template-columns: 1fr 1.1fr; gap: 8px; align-items: center; font-size: 0.8rem; }
+    .qf-row input {
+      padding: 6px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border-s);
+      background: var(--inset);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+    }
+    .m-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 860px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .mod-grid, .kpi-grid, .f-grid, .qf-row { grid-template-columns: 1fr; }
+      .inp-sm { width: 100%; }
+      .head-title { font-size: 1.32rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- HEADER -->
+    <header class="header">
+      <div>
+        <span class="head-badge">IHK-AEVO-Prüfungstrainer · DIHK-Rahmenplan · Upgrade v2</span>
+        <h1 class="head-title">IHK AEVO Prüfungstrainer – Start-Hub</h1>
+        <p class="head-sub">Zentrale Startseite für alle Handlungsfelder, Spezialmodule &amp; eigene Erweiterungen</p>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn btn-pri btn-sm" id="btnAddTop">+ Neues Modul hinzufügen</button>
+        <button type="button" class="btn btn-sm" id="btnSettings">⚙ Verwaltung &amp; Sync</button>
+        <button type="button" class="btn btn-sm" id="btnTheme" title="Hell-/Dunkelmodus umschalten">☀/☾ Design</button>
+      </div>
+    </header>
+
+    <!-- KPI DASHBOARD -->
+    <section class="kpi-grid" aria-label="Gesamtfortschritt">
+      <div class="kpi">
+        <div class="kpi-l">Gesamtfortschritt</div>
+        <div class="kpi-v" id="kpiProgPct">0 %</div>
+        <div class="ptrack"><div class="pfill" id="kpiProgBar"></div></div>
+        <div class="kpi-s" id="kpiProgSub">0 von 500 Aufgaben gelernt</div>
+      </div>
+
+      <div class="kpi">
+        <div class="kpi-l">Offener Fehlerspeicher</div>
+        <div class="kpi-v ok" id="kpiErr">0</div>
+        <div class="kpi-s" id="kpiErrSub">Keine offenen Fehler</div>
+      </div>
+
+      <div class="kpi">
+        <div class="kpi-l">Ø Bestleistung &amp; IHK-Note</div>
+        <div class="kpi-v" id="kpiGrade">Noch offen</div>
+        <div class="kpi-s" id="kpiGradeSub">Noch keine abgeschlossenen Runden</div>
+      </div>
+
+      <div class="kpi">
+        <div class="kpi-l">Aktive Module</div>
+        <div class="kpi-v" id="kpiMods">5</div>
+        <div class="kpi-s" id="kpiModsSub">Eingebundene Quiz-Dateien</div>
+      </div>
+    </section>
+
+    <!-- FILTER & SEARCH TOOLBAR -->
+    <section class="toolbar" aria-label="Filter und Suche">
+      <div class="filter-pills" id="filterPills">
+        <button type="button" class="pill active" data-f="all">Alle Module</button>
+        <button type="button" class="pill" data-f="core">Kernmodule (HF 1–4)</button>
+        <button type="button" class="pill" data-f="extra">Zusatz- &amp; Spezialmodule</button>
+      </div>
+      <div class="search-group">
+        <input type="search" id="inpSearch" class="inp-sm" placeholder="Modul oder Thema suchen …" aria-label="Module durchsuchen" />
+        <select id="selSort" class="sel-sm" aria-label="Sortierung">
+          <option value="order">Sortierung: Standard</option>
+          <option value="progress">Sortierung: Fortschritt</option>
+          <option value="errors">Sortierung: Offene Fehler</option>
+          <option value="title">Sortierung: Titel (A–Z)</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- MODULE CONTAINER -->
+    <main id="modulesRoot" aria-label="Quiz-Module"></main>
+
+    <!-- COLLAPSIBLE HELP BOX -->
+    <details>
+      <summary>So funktioniert dein AEVO-Hub &amp; das GitHub-Update ohne Code</summary>
+      <div class="det-body">
+        <ol class="det-steps">
+          <li><strong>Neues Quiz ergänzen:</strong> Klicke oben auf <strong>„+ Neues Modul hinzufügen“</strong>, trage Titel und Dateinamen (z. B. <code>teil6_fachgespraech.html</code>) ein und speichere.</li>
+          <li><strong>Für Kollegen auf GitHub Pages freigeben:</strong> Öffne <strong>„⚙ Verwaltung &amp; Sync“</strong> und klicke auf <strong>„Modulliste als modules.json herunterladen“</strong>. Lade diese Datei zusammen mit deinem neuen Quiz per Drag-and-Drop neben deine <code>index.html</code> hoch – fertig, ganz ohne Code!</li>
+          <li><strong>Gerätewechsel (PC ↔ Smartphone):</strong> Nutze im Verwaltungs-Menü das <strong>Lernstand-Backup (Export/Import)</strong>, um deinen gesamten Fortschritt in Sekunden zu übertragen.</li>
+        </ol>
+      </div>
+    </details>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <span>100 % offlinefähig · Alle Lernstände werden privat im Browser gespeichert.</span>
+      <span id="syncStatus">Standard-Konfiguration aktiv</span>
+    </footer>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- MODAL 1: MODUL HINZUFÜGEN / BEARBEITEN -->
+  <div class="backdrop" id="modalEdit" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+    <div class="modal">
+      <div class="m-head">
+        <h2 class="m-title" id="editTitle">Neues Modul hinzufügen</h2>
+        <button type="button" class="btn btn-sm" id="btnEditClose">✕</button>
+      </div>
+      <p class="m-desc">Füge neue Quiz-Dateien oder externe Lernlinks hinzu – ganz ohne Code zu bearbeiten.</p>
+
+      <div class="f-grid">
+        <div class="field full">
+          <label for="fTitle">Modultitel *</label>
+          <input type="text" id="fTitle" placeholder="z. B. Teil 6 – Mündliches Fachgespräch" />
+          <div class="f-err" id="errTitle">Bitte gib einen Modultitel ein.</div>
+        </div>
+
+        <div class="field">
+          <label for="fCat">Kategorie</label>
+          <select id="fCat">
+            <option value="core">Kernmodul (HF 1–4)</option>
+            <option value="extra">Zusatz- &amp; Spezialmodul</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="fBadge">Badge-Text</label>
+          <input type="text" id="fBadge" placeholder="z. B. Neu · Praxis oder Bonus" />
+        </div>
+
+        <div class="field full">
+          <label for="fFile">Dateiname oder URL *</label>
+          <input type="text" id="fFile" class="mono" placeholder="z. B. teil6_fachgespraech.html oder https://…" />
+          <div class="f-err" id="errFile">Bitte gib einen Dateinamen oder eine URL ein.</div>
+        </div>
+
+        <div class="field full">
+          <label for="fDesc">Kurzbeschreibung / Themengebiete</label>
+          <input type="text" id="fDesc" placeholder="z. B. Prüferfragen zu Unterweisung, Lernzielen &amp; Methodenwahl" />
+        </div>
+
+        <div class="field">
+          <label for="fTotal">Anzahl Aufgaben/Fragen</label>
+          <input type="number" id="fTotal" min="0" max="9999" value="50" />
+        </div>
+
+        <div class="field">
+          <label for="fScope">Umfang-Hinweis (optional)</label>
+          <input type="text" id="fScope" placeholder="z. B. 50 Fragen · 5 Blöcke" />
+        </div>
+
+        <div class="field full">
+          <label for="fKey">Optionaler localStorage-Schlüssel (für automatische Fortschrittsanzeige)</label>
+          <input type="text" id="fKey" class="mono" placeholder="z. B. aevo_4er_teil6_v1 (leer lassen, falls nicht vorhanden)" />
+        </div>
+
+        <div class="field full">
+          <label for="fTags">Schlagwörter / Tags (kommagetrennt)</label>
+          <input type="text" id="fTags" placeholder="z. B. Fachgespräch, Praxis, Mündliche Prüfung" />
+        </div>
+
+        <div class="field full">
+          <label>Farbakzent</label>
+          <div class="swatches" id="swatchList"></div>
+        </div>
+      </div>
+
+      <div class="m-actions">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;" id="editLeftActions">
+          <button type="button" class="btn btn-sm" id="btnMoveUp" title="Nach oben verschieben">↑</button>
+          <button type="button" class="btn btn-sm" id="btnMoveDown" title="Nach unten verschieben">↓</button>
+          <button type="button" class="btn btn-err btn-sm" id="btnDeleteMod">Entfernen</button>
+        </div>
+        <div style="display:flex; gap:8px; margin-left:auto;">
+          <button type="button" class="btn btn-sm" id="btnEditCancel">Abbrechen</button>
+          <button type="button" class="btn btn-pri btn-sm" id="btnEditSave">Speichern</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: VERWALTUNG, ZERO-CODE-SYNC & BACKUP -->
+  <div class="backdrop" id="modalSettings" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <div class="modal">
+      <div class="m-head">
+        <h2 class="m-title" id="setTitle">Verwaltung, GitHub-Sync &amp; Backup</h2>
+        <button type="button" class="btn btn-sm" id="btnSetClose">✕</button>
+      </div>
+
+      <!-- 1. Zero-Code GitHub Sync -->
+      <div class="set-sec">
+        <h3>1. Modulliste für Kollegen veröffentlichen (Zero-Code-Sync)</h3>
+        <p>Für Kollegen auf GitHub Pages: Lade diese Datei einfach per Drag-and-Drop neben deine <code>index.html</code> hoch – fertig, ganz ohne Code!</p>
+        <button type="button" class="btn btn-acc btn-sm" id="btnExportModules">⬇ Modulliste als modules.json herunterladen</button>
+      </div>
+
+      <!-- 2. Lernstand-Backup -->
+      <div class="set-sec">
+        <h3>2. Lernstand-Backup (Gerätewechsel PC ↔ Smartphone)</h3>
+        <p>Sichere alle Lernstände deiner eingebundenen Module inklusive Hub-Einstellungen als JSON-Datei oder stelle sie wieder her.</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-pri btn-sm" id="btnExportBackup">⬇ Lernstand-Backup exportieren</button>
+          <button type="button" class="btn btn-sm" id="btnImportBackup">⬆ Backup-Datei importieren</button>
+          <input type="file" id="inpBackupFile" accept=".json,application/json" style="display:none;" />
+        </div>
+      </div>
+
+      <!-- 3. Dateinamen-Schnellansicht -->
+      <div class="set-sec">
+        <h3>3. Dateinamen-Schnellansicht</h3>
+        <p>Passe die Ziel-Dateinamen aller Module kompakt an einem Ort an:</p>
+        <div class="quick-files" id="quickFilesList"></div>
+        <button type="button" class="btn btn-sm" id="btnSaveQuickFiles">Dateinamen übernehmen</button>
+      </div>
+
+      <!-- 4. Reset-Optionen -->
+      <div class="set-sec" style="margin-bottom:0;">
+        <h3>4. Zurücksetzen</h3>
+        <p>Stelle ausgeblendete/bearbeitete Standardmodule wieder her oder lösche alle lokalen Spielstände (zweistufig abgesichert).</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm" id="btnRestoreDefaults">Standardmodule wiederherstellen</button>
+          <button type="button" class="btn btn-err btn-sm" id="btnResetProgress">Gesamten Lernstand löschen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         1. ABSTURZSICHERER STORAGE-WRAPPER (MIT IN-MEMORY-FALLBACK)
+         ===================================================================== */
+      const memStore = {};
+      const SafeStore = {
+        get(key) {
+          try {
+            const raw = window.localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : null;
+          } catch (e) {
+            return key in memStore ? memStore[key] : null;
+          }
+        },
+        set(key, val) {
+          memStore[key] = val;
+          try { window.localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+        },
+        remove(key) {
+          delete memStore[key];
+          try { window.localStorage.removeItem(key); } catch (e) {}
+        }
+      };
+
+      const KEY_MODULES = "aevo_hub_modules_v2";
+      const KEY_PREFS = "aevo_hub_prefs_v2";
+
+      const COLOR_PRESETS = [
+        { hex: "#4f46e5", name: "Indigo" },
+        { hex: "#0284c7", name: "Blau" },
+        { hex: "#059669", name: "Smaragd" },
+        { hex: "#7c3aed", name: "Violett" },
+        { hex: "#d97706", name: "Bernstein" },
+        { hex: "#e11d48", name: "Rubin" }
+      ];
+
+      /* =====================================================================
+         2. 5 VORKONFIGURIERTE STANDARDMODULE
+         ===================================================================== */
+      const DEFAULT_MODULES = [
+        {
+          id: "core_teil1",
+          category: "core",
+          title: "Teil 1 von 4 – HF 1 & HF 2: Voraussetzungen, Planung & Einstellung",
+          desc: "Duales System, Eignung (§§ 27–30 BBiG), Ausbildungsplan, BetrVG/JAV, AGG/DSGVO, Vertrag (§ 11 Textform) & JArbSchG.",
+          file: "teil1.html",
+          storageKey: "aevo_4er_teil1_v1",
+          total: 135,
+          scope: "135 Wissensfelder · 18 Reihenfolgen · 10 Text-Minenfelder",
+          badge: "IHK-Gewichtung 35 % (HF 1: 15 % + HF 2: 20 %)",
+          tags: ["8 Prüfungsformate", "X aus 5/6", "Zeit-Stress", "Rechtsstand 2025/26"],
+          color: "#4f46e5",
+          isDefault: true,
+          hidden: false
+        },
+        {
+          id: "core_teil2",
+          category: "core",
+          title: "Teil 2 von 4 – HF 3A: Didaktik, Lernziele, Methoden & Medien",
+          desc: "Lernziele nach Mager, Taxonomien (Bloom, Krathwohl, Dave), Lerntheorien, Motivation, Methoden, Medien & AEVO-Praxis.",
+          file: "teil2.html",
+          storageKey: "aevo_4er_teil2_v1",
+          total: 120,
+          scope: "120 Wissensfelder · 16 Reihenfolgen · 10 Text-Minenfelder",
+          badge: "IHK-Gewichtung 25 % (HF 3 – Teil A)",
+          tags: ["8 Prüfungsformate", "Mager & Taxonomien", "§ 60a UrhG", "Text-Minenfeld"],
+          color: "#0284c7",
+          isDefault: true,
+          hidden: false
+        },
+        {
+          id: "core_teil3",
+          category: "core",
+          title: "Teil 3 von 4 – HF 3B: Probezeit, Konflikte, Beurteilung & Führung",
+          desc: "Probezeit, Kommunikation, Glasl & Mobbing, Suchthilfe, AsA flex, Verkürzung/Teilzeit, Beurteilung, Kündigung & Kultur.",
+          file: "teil3.html",
+          storageKey: "aevo_4er_teil3_v1",
+          total: 120,
+          scope: "120 Wissensfelder · 16 Reihenfolgen · 10 Text-Minenfelder",
+          badge: "IHK-Gewichtung 25 % (HF 3 – Teil B)",
+          tags: ["8 Prüfungsformate", "Kündigung § 22 BBiG", "Beurteilungsfehler", "Interkulturalität"],
+          color: "#059669",
+          isDefault: true,
+          hidden: false
+        },
+        {
+          id: "core_teil4",
+          category: "core",
+          title: "Teil 4 von 4 – HF 4 & DQR 1–8: Abschluss, Zeugnis & Fortbildung",
+          desc: "Prüfungen & Zulassung (§§ 43–46 BBiG), Beendigung/Übernahme (§§ 21, 24), Zeugnisrecht (§ 16) & kompletter DQR 1–8.",
+          file: "teil4.html",
+          storageKey: "aevo_4er_teil4_v1",
+          total: 85,
+          scope: "85 Wissensfelder · 16 Reihenfolgen · 10 Text-Minenfelder",
+          badge: "IHK-Gewichtung 15 % (HF 4 inkl. DQR-Spezial)",
+          tags: ["8 Prüfungsformate", "Zeugnisrecht", "DQR 1–8", "§§ 53a–53d BBiG"],
+          color: "#7c3aed",
+          isDefault: true,
+          hidden: false
+        },
+        {
+          id: "extra_teil5",
+          category: "extra",
+          title: "Spezial-Trainer (Teil 5) – Mehrfachauswahl & Text-Minenfeld",
+          desc: "Reiner Fokus-Trainer für Mehrfachauswahl mit Anzahl-Hinweis, dynamische Fehler-Dokumente & wortgenauen Zeitdruck.",
+          file: "teil5_spezial.html",
+          storageKey: "aevo_4er_teil5_spezial_v1",
+          total: 40,
+          scope: "20 Mehrfachauswahl-Pools (X aus 5/6) · 20 dynamische Text-Minenfelder",
+          badge: "Zusatzteil · Alle HF",
+          tags: ["X aus 5/6 Drill", "Wechselnde Fristen & Fehler", "Wortzahl-Countdown"],
+          color: "#d97706",
+          isDefault: true,
+          hidden: false
+        }
+      ];
+
+      /* =====================================================================
+         3. STATE, PREFS & HELPER
+         ===================================================================== */
+      const $ = id => document.getElementById(id);
+
+      let prefs = Object.assign({ theme: "dark" }, SafeStore.get(KEY_PREFS) || {});
+      document.documentElement.setAttribute("data-theme", prefs.theme);
+
+      let modules = loadLocalModules();
+      let activeFilter = "all";
+      let searchQuery = "";
+      let sortMode = "order";
+      let editingId = null;
+      let pickedColor = COLOR_PRESETS[0].hex;
+      let resetStep = 0;
+      let toastTimer = null;
+
+      function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+      function loadLocalModules() {
+        const saved = SafeStore.get(KEY_MODULES);
+        if (Array.isArray(saved) && saved.length > 0) return saved;
+        return clone(DEFAULT_MODULES);
+      }
+
+      function saveModules() { SafeStore.set(KEY_MODULES, modules); }
+
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function showToast(msg, isErr) {
+        const el = $("toast");
+        el.textContent = msg;
+        el.className = "toast vis" + (isErr ? " err" : "");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("vis"), 3400);
+      }
+
+      function ihkGrade(pct) {
+        if (pct >= 92) return { note: "Note 1", text: "sehr gut" };
+        if (pct >= 81) return { note: "Note 2", text: "gut" };
+        if (pct >= 67) return { note: "Note 3", text: "befriedigend" };
+        if (pct >= 50) return { note: "Note 4", text: "ausreichend" };
+        if (pct >= 30) return { note: "Note 5", text: "mangelhaft" };
+        return { note: "Note 6", text: "ungenügend" };
+      }
+
+      /* =====================================================================
+         4. ROBUSTES AUSLESEN DER LERNSTÄNDE PRO MODUL
+         ===================================================================== */
+      function extractCount(obj, keys) {
+        for (const k of keys) {
+          if (obj && obj[k] !== undefined && obj[k] !== null) {
+            const v = obj[k];
+            if (Array.isArray(v)) return v.length;
+            if (typeof v === "number" && !Number.isNaN(v)) return Math.max(0, Math.round(v));
+            if (typeof v === "object") return Object.keys(v).length;
+          }
+        }
+        return 0;
+      }
+
+      function extractBest(obj) {
+        const keys = ["bestPct", "best", "bestScore", "highScore"];
+        for (const k of keys) {
+          if (obj && typeof obj[k] === "number" && !Number.isNaN(obj[k]) && obj[k] > 0) {
+            return Math.min(100, Math.round(obj[k]));
+          }
+        }
+        return null;
+      }
+
+      function readModuleProgress(mod) {
+        const total = Math.max(0, Number(mod.total) || 0);
+        if (!mod.storageKey || !mod.storageKey.trim()) {
+          return { hasKey: false, learned: 0, wrong: 0, best: null, pct: 0, started: false };
+        }
+        const data = SafeStore.get(mod.storageKey.trim());
+        if (!data || typeof data !== "object") {
+          return { hasKey: true, learned: 0, wrong: 0, best: null, pct: 0, started: false };
+        }
+        const rawLearned = extractCount(data, ["learned", "mastered", "done", "solved", "completed", "correctIds"]);
+        const learned = total > 0 ? Math.min(total, rawLearned) : rawLearned;
+        const wrong = extractCount(data, ["wrong", "errors", "mistakes", "wrongIds"]);
+        const best = extractBest(data);
+        const pct = total > 0 ? Math.round((learned / total) * 100) : 0;
+        const started = learned > 0 || wrong > 0 || best !== null;
+        return { hasKey: true, learned, wrong, best, pct, started };
+      }
+
+      /* =====================================================================
+         5. STILLER AUTO-IMPORT VON ./modules.json (ZERO-CODE GITHUB SYNC)
+         ===================================================================== */
+      function mergeRemoteModules(remoteList) {
+        if (!Array.isArray(remoteList) || !remoteList.length) return;
+        const localSaved = SafeStore.get(KEY_MODULES);
+        const merged = [];
+        const seen = new Set();
+
+        remoteList.forEach(rm => {
+          if (!rm || !rm.title || !rm.file) return;
+          const key = rm.id || rm.file;
+          if (!seen.has(key)) {
+            seen.add(key);
+            merged.push(Object.assign({ category: "extra", total: 0, tags: [], color: "#4f46e5", hidden: false }, rm));
+          }
+        });
+
+        // Lokale Nutzer-Ergänzungen sauber anfügen (ohne Duplikate)
+        if (Array.isArray(localSaved)) {
+          localSaved.forEach(lm => {
+            if (!lm || !lm.title || !lm.file) return;
+            const key = lm.id || lm.file;
+            if (!seen.has(key) && !lm.isDefault) {
+              seen.add(key);
+              merged.push(lm);
+            }
+          });
+        }
+
+        if (merged.length) {
+          modules = merged;
+          $("syncStatus").textContent = "Modulliste aus modules.json geladen";
+          renderHub();
+        }
+      }
+
+      function tryLoadModulesJson() {
+        try {
+          if (window.location.protocol === "file:" || typeof window.fetch !== "function") return;
+          window.fetch("./modules.json", { cache: "no-store" })
+            .then(res => (res.ok ? res.json() : null))
+            .then(data => { if (data) mergeRemoteModules(Array.isArray(data) ? data : data.modules); })
+            .catch(() => {});
+        } catch (e) {}
+      }
+
+      /* =====================================================================
+         6. RENDERING: KPI-DASHBOARD & MODUL-KARTEN
+         ===================================================================== */
+      function renderCard(mod, prog) {
+        const tagsHtml = (Array.isArray(mod.tags) ? mod.tags : [])
+          .filter(Boolean)
+          .map(t => `<span class="tag">${esc(t)}</span>`)
+          .join("");
+
+        let statsHtml = "";
+        if (!prog.hasKey) {
+          statsHtml = `
+            <div class="mod-stats">
+              <div class="ms-row"><span>Externes Modul / ohne eigenen Speicher-Schlüssel</span></div>
+            </div>
+          `;
+        } else {
+          const bestTxt = prog.best !== null ? `${prog.best} % (${ihkGrade(prog.best).note})` : "Noch offen";
+          const errCls = prog.wrong > 0 ? "ms-err" : "ms-ok";
+          statsHtml = `
+            <div class="mod-stats">
+              <div class="ms-row">
+                <span>Gelernt: <strong>${prog.learned}${mod.total ? " / " + mod.total : ""}</strong> (${prog.pct} %)</span>
+                <span>Fehler: <span class="${errCls}">${prog.wrong}</span></span>
+                <span>Bestwert: <strong>${esc(bestTxt)}</strong></span>
+              </div>
+              <div class="ptrack"><div class="pfill" style="width:${prog.pct}%; background:${esc(mod.color || "#6366f1")};"></div></div>
+            </div>
+          `;
+        }
+
+        const isExt = /^https?:\/\//i.test(mod.file);
+        const targetAttr = isExt ? ` target="_blank" rel="noopener noreferrer"` : "";
+
+        return `
+          <article class="mod-card" style="--mod-accent:${esc(mod.color || "#4f46e5")};">
+            <div>
+              <div class="mod-top">
+                <span class="mod-badge">${esc(mod.badge || (mod.category === "core" ? "Kernmodul" : "Zusatzmodul"))}</span>
+                <button type="button" class="btn btn-icon" data-edit="${esc(mod.id)}" title="Modul bearbeiten">✎</button>
+              </div>
+              <h2 class="mod-title">${esc(mod.title)}</h2>
+              ${mod.desc ? `<p class="mod-desc">${esc(mod.desc)}</p>` : ""}
+              ${mod.scope ? `<div class="mod-scope">${esc(mod.scope)}</div>` : ""}
+              ${tagsHtml ? `<div class="tags">${tagsHtml}</div>` : ""}
+            </div>
+            <div style="display:flex; flex-direction:column; gap:11px;">
+              ${statsHtml}
+              <div class="mod-foot">
+                <span class="file-lbl">${esc(mod.file)}</span>
+                <a class="btn btn-pri" style="background:${esc(mod.color || "#4f46e5")}; border-color:${esc(mod.color || "#4f46e5")};" href="${esc(mod.file)}"${targetAttr}>Modul starten →</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderHub() {
+        const visible = modules.filter(m => !m.hidden);
+        const enriched = visible.map((m, idx) => ({ mod: m, prog: readModuleProgress(m), origIdx: idx }));
+
+        // KPIs berechnen
+        let totQuestions = 0;
+        let totLearned = 0;
+        let totWrong = 0;
+        const bestValues = [];
+
+        enriched.forEach(x => {
+          totQuestions += Math.max(0, Number(x.mod.total) || 0);
+          totLearned += x.prog.learned;
+          totWrong += x.prog.wrong;
+          if (x.prog.best !== null) bestValues.push(x.prog.best);
+        });
+
+        const overallPct = totQuestions > 0 ? Math.round((totLearned / totQuestions) * 100) : 0;
+        $("kpiProgPct").textContent = `${overallPct} %`;
+        $("kpiProgBar").style.width = `${overallPct}%`;
+        $("kpiProgSub").textContent = `${totLearned} von ${totQuestions} Aufgaben gelernt`;
+
+        const errEl = $("kpiErr");
+        errEl.textContent = String(totWrong);
+        errEl.className = "kpi-v " + (totWrong === 0 ? "ok" : totWrong <= 15 ? "warn" : "err");
+        $("kpiErrSub").textContent = totWrong === 0
+          ? "Keine offenen Fehler"
+          : `${totWrong} Frage${totWrong === 1 ? "" : "n"} zum Wiederholen`;
+
+        if (bestValues.length > 0) {
+          const avgBest = Math.round(bestValues.reduce((a, b) => a + b, 0) / bestValues.length);
+          const g = ihkGrade(avgBest);
+          $("kpiGrade").textContent = `${avgBest} % · ${g.note}`;
+          $("kpiGradeSub").textContent = `IHK-Schlüssel: ${g.text} (${bestValues.length} Modul${bestValues.length === 1 ? "" : "e"})`;
+        } else {
+          $("kpiGrade").textContent = "Noch offen";
+          $("kpiGradeSub").textContent = "Noch keine abgeschlossenen Runden";
+        }
+
+        $("kpiMods").textContent = String(visible.length);
+        $("kpiModsSub").textContent = `${visible.filter(m => m.category === "core").length} Kern- · ${visible.filter(m => m.category !== "core").length} Zusatzmodule`;
+
+        // Filtern & Suchen
+        const q = searchQuery.trim().toLowerCase();
+        let filtered = enriched.filter(x => {
+          if (activeFilter !== "all" && x.mod.category !== activeFilter) return false;
+          if (!q) return true;
+          const hay = [x.mod.title, x.mod.desc, x.mod.file, x.mod.badge, (x.mod.tags || []).join(" ")].join(" ").toLowerCase();
+          return hay.includes(q);
+        });
+
+        // Sortieren
+        if (sortMode === "progress") filtered.sort((a, b) => b.prog.pct - a.prog.pct);
+        else if (sortMode === "errors") filtered.sort((a, b) => b.prog.wrong - a.prog.wrong);
+        else if (sortMode === "title") filtered.sort((a, b) => a.mod.title.localeCompare(b.mod.title, "de"));
+        else filtered.sort((a, b) => a.origIdx - b.origIdx);
+
+        // Rendern nach Kategorien
+        const coreList = filtered.filter(x => x.mod.category === "core");
+        const extraList = filtered.filter(x => x.mod.category !== "core");
+
+        let html = "";
+        if (activeFilter === "all" || activeFilter === "core") {
+          const coreQ = visible.filter(m => m.category === "core").reduce((s, m) => s + (Number(m.total) || 0), 0);
+          html += `
+            <section class="cat-block">
+              <div class="cat-head">
+                <h2 class="cat-title">Kernmodule (HF 1–4 · ${coreQ} Wissensfelder · Upgrade v2)</h2>
+              </div>
+              <div class="mod-grid">
+                ${coreList.map(x => renderCard(x.mod, x.prog)).join("")}
+                ${activeFilter === "core" ? `<button type="button" class="add-tile" data-add-cat="core"><span class="add-plus">+</span><strong>Neues Kernmodul hinzufügen</strong><span style="font-size:0.8rem;">Ohne Code direkt einbinden</span></button>` : ""}
+              </div>
+            </section>
+          `;
+        }
+
+        if (activeFilter === "all" || activeFilter === "extra") {
+          html += `
+            <section class="cat-block">
+              <div class="cat-head">
+                <h2 class="cat-title">Zusatz- &amp; Spezialmodule</h2>
+              </div>
+              <div class="mod-grid">
+                ${extraList.map(x => renderCard(x.mod, x.prog)).join("")}
+                <button type="button" class="add-tile" data-add-cat="extra">
+                  <span class="add-plus">+</span>
+                  <strong>Neues Modul hinzufügen</strong>
+                  <span style="font-size:0.8rem;">Weitere Quiz-Datei oder externen Link einbinden</span>
+                </button>
+              </div>
+            </section>
+          `;
+        }
+
+        $("modulesRoot").innerHTML = html;
+
+        // Bind Edit & Add-Tile Buttons
+        $("modulesRoot").querySelectorAll("[data-edit]").forEach(btn => {
+          btn.addEventListener("click", () => openEditModal(btn.getAttribute("data-edit")));
+        });
+        $("modulesRoot").querySelectorAll("[data-add-cat]").forEach(btn => {
+          btn.addEventListener("click", () => openEditModal(null, btn.getAttribute("data-add-cat")));
+        });
+      }
+
+      /* =====================================================================
+         7. MODAL 1: MODUL HINZUFÜGEN / BEARBEITEN
+         ===================================================================== */
+      function renderSwatches() {
+        $("swatchList").innerHTML = COLOR_PRESETS.map(c => `
+          <button type="button" class="swatch ${pickedColor === c.hex ? "active" : ""}"
+            style="background:${c.hex};" title="${c.name}" data-col="${c.hex}" aria-label="${c.name}"></button>
+        `).join("");
+        $("swatchList").querySelectorAll(".swatch").forEach(b => {
+          b.addEventListener("click", () => {
+            pickedColor = b.getAttribute("data-col");
+            renderSwatches();
+          });
+        });
+      }
+
+      function openEditModal(modId, defaultCat) {
+        editingId = modId || null;
+        $("errTitle").classList.remove("vis");
+        $("errFile").classList.remove("vis");
+
+        if (editingId) {
+          const m = modules.find(x => x.id === editingId);
+          if (!m) return;
+          $("editTitle").textContent = "Modul bearbeiten";
+          $("fTitle").value = m.title || "";
+          $("fCat").value = m.category === "core" ? "core" : "extra";
+          $("fBadge").value = m.badge || "";
+          $("fFile").value = m.file || "";
+          $("fDesc").value = m.desc || "";
+          $("fTotal").value = Number(m.total) || 0;
+          $("fScope").value = m.scope || "";
+          $("fKey").value = m.storageKey || "";
+          $("fTags").value = Array.isArray(m.tags) ? m.tags.join(", ") : "";
+          pickedColor = m.color || COLOR_PRESETS[0].hex;
+          $("editLeftActions").style.display = "flex";
+          $("btnDeleteMod").textContent = m.isDefault ? "Ausblenden" : "Löschen";
+        } else {
+          $("editTitle").textContent = "Neues Modul hinzufügen";
+          $("fTitle").value = "";
+          $("fCat").value = defaultCat || "extra";
+          $("fBadge").value = "Neu · Zusatzmodul";
+          $("fFile").value = "";
+          $("fDesc").value = "";
+          $("fTotal").value = 50;
+          $("fScope").value = "";
+          $("fKey").value = "";
+          $("fTags").value = "";
+          pickedColor = COLOR_PRESETS[4].hex;
+          $("editLeftActions").style.display = "none";
+        }
+
+        renderSwatches();
+        $("modalEdit").classList.add("open");
+        setTimeout(() => $("fTitle").focus(), 40);
+      }
+
+      function closeEditModal() { $("modalEdit").classList.remove("open"); }
+
+      function saveEditModal() {
+        const title = $("fTitle").value.trim();
+        const file = $("fFile").value.trim();
+        $("errTitle").classList.toggle("vis", !title);
+        $("errFile").classList.toggle("vis", !file);
+        if (!title || !file) return;
+
+        const tags = $("fTags").value.split(",").map(s => s.trim()).filter(Boolean);
+        const total = Math.max(0, parseInt($("fTotal").value, 10) || 0);
+        const scope = $("fScope").value.trim() || (total > 0 ? `${total} Aufgaben` : "");
+
+        const payload = {
+          title,
+          category: $("fCat").value === "core" ? "core" : "extra",
+          badge: $("fBadge").value.trim() || "Zusatzmodul",
+          file,
+          desc: $("fDesc").value.trim(),
+          total,
+          scope,
+          storageKey: $("fKey").value.trim(),
+          tags,
+          color: pickedColor,
+          hidden: false
+        };
+
+        if (editingId) {
+          const idx = modules.findIndex(x => x.id === editingId);
+          if (idx >= 0) modules[idx] = Object.assign({}, modules[idx], payload);
+          showToast("Modul erfolgreich aktualisiert.");
+        } else {
+          payload.id = "custom_" + Date.now();
+          payload.isDefault = false;
+          modules.push(payload);
+          showToast("Neues Modul zum Hub hinzugefügt.");
+        }
+
+        saveModules();
+        closeEditModal();
+        renderHub();
+      }
+
+      function moveEditingModule(dir) {
+        if (!editingId) return;
+        const idx = modules.findIndex(x => x.id === editingId);
+        const nxt = idx + dir;
+        if (idx < 0 || nxt < 0 || nxt >= modules.length) return;
+        const tmp = modules[idx]; modules[idx] = modules[nxt]; modules[nxt] = tmp;
+        saveModules();
+        renderHub();
+        showToast("Reihenfolge angepasst.");
+      }
+
+      function removeEditingModule() {
+        if (!editingId) return;
+        const idx = modules.findIndex(x => x.id === editingId);
+        if (idx < 0) return;
+        if (modules[idx].isDefault) {
+          modules[idx].hidden = true;
+          showToast("Standardmodul ausgeblendet (über Einstellungen wiederherstellbar).");
+        } else {
+          modules.splice(idx, 1);
+          showToast("Eigenes Modul entfernt.");
+        }
+        saveModules();
+        closeEditModal();
+        renderHub();
+      }
+
+      /* =====================================================================
+         8. MODAL 2: VERWALTUNG, ZERO-CODE-SYNC & BACKUP
+         ===================================================================== */
+      function openSettingsModal() {
+        resetStep = 0;
+        $("btnResetProgress").textContent = "Gesamten Lernstand löschen";
+        $("quickFilesList").innerHTML = modules.filter(m => !m.hidden).map(m => `
+          <div class="qf-row">
+            <span style="font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${esc(m.title)}">${esc(m.title)}</span>
+            <input type="text" data-qfid="${esc(m.id)}" value="${esc(m.file)}" />
+          </div>
+        `).join("");
+        $("modalSettings").classList.add("open");
+      }
+
+      function closeSettingsModal() { $("modalSettings").classList.remove("open"); }
+
+      function downloadJson(filename, dataObj) {
+        const blob = new Blob([JSON.stringify(dataObj, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function exportModulesJson() {
+        const clean = modules.filter(m => !m.hidden).map(m => Object.assign({}, m));
+        downloadJson("modules.json", clean);
+        showToast("modules.json heruntergeladen – einfach neben index.html hochladen!");
+      }
+
+      function exportBackupJson() {
+        const progress = {};
+        modules.forEach(m => {
+          if (m.storageKey && m.storageKey.trim()) {
+            const val = SafeStore.get(m.storageKey.trim());
+            if (val !== null) progress[m.storageKey.trim()] = val;
+          }
+        });
+        const backup = {
+          app: "IHK AEVO Prüfungstrainer Hub",
+          version: 2,
+          exportedAt: new Date().toISOString(),
+          prefs,
+          modules,
+          progress
+        };
+        const dateStr = new Date().toISOString().slice(0, 10);
+        downloadJson(`aevo_lernstand_backup_${dateStr}.json`, backup);
+        showToast("Lernstand-Backup erfolgreich heruntergeladen.");
+      }
+
+      function handleBackupFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || ""));
+            if (!parsed || typeof parsed !== "object") throw new Error("Ungültiges Format");
+            if (Array.isArray(parsed.modules) && parsed.modules.length) {
+              modules = parsed.modules;
+              saveModules();
+            }
+            if (parsed.progress && typeof parsed.progress === "object") {
+              Object.keys(parsed.progress).forEach(k => SafeStore.set(k, parsed.progress[k]));
+            }
+            if (parsed.prefs && parsed.prefs.theme) {
+              prefs.theme = parsed.prefs.theme === "light" ? "light" : "dark";
+              document.documentElement.setAttribute("data-theme", prefs.theme);
+              SafeStore.set(KEY_PREFS, prefs);
+            }
+            closeSettingsModal();
+            renderHub();
+            showToast("Lernstand-Backup erfolgreich wiederhergestellt!");
+          } catch (e) {
+            showToast("Fehler: Die ausgewählte Datei ist kein gültiges JSON-Backup.", true);
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      /* =====================================================================
+         9. EVENT-LISTENER
+         ===================================================================== */
+      $("btnTheme").addEventListener("click", () => {
+        prefs.theme = prefs.theme === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", prefs.theme);
+        SafeStore.set(KEY_PREFS, prefs);
+      });
+
+      $("btnAddTop").addEventListener("click", () => openEditModal(null, "extra"));
+      $("btnSettings").addEventListener("click", openSettingsModal);
+
+      // Filter, Suche, Sortierung
+      $("filterPills").querySelectorAll(".pill").forEach(p => {
+        p.addEventListener("click", () => {
+          activeFilter = p.getAttribute("data-f");
+          $("filterPills").querySelectorAll(".pill").forEach(x => x.classList.toggle("active", x === p));
+          renderHub();
+        });
+      });
+      $("inpSearch").addEventListener("input", () => { searchQuery = $("inpSearch").value; renderHub(); });
+      $("selSort").addEventListener("change", () => { sortMode = $("selSort").value; renderHub(); });
+
+      // Edit Modal
+      $("btnEditClose").addEventListener("click", closeEditModal);
+      $("btnEditCancel").addEventListener("click", closeEditModal);
+      $("btnEditSave").addEventListener("click", saveEditModal);
+      $("btnMoveUp").addEventListener("click", () => moveEditingModule(-1));
+      $("btnMoveDown").addEventListener("click", () => moveEditingModule(1));
+      $("btnDeleteMod").addEventListener("click", removeEditingModule);
+
+      // Settings Modal
+      $("btnSetClose").addEventListener("click", closeSettingsModal);
+      $("btnExportModules").addEventListener("click", exportModulesJson);
+      $("btnExportBackup").addEventListener("click", exportBackupJson);
+      $("btnImportBackup").addEventListener("click", () => { $("inpBackupFile").value = ""; $("inpBackupFile").click(); });
+      $("inpBackupFile").addEventListener("change", e => handleBackupFile(e.target.files && e.target.files[0]));
+
+      $("btnSaveQuickFiles").addEventListener("click", () => {
+        $("quickFilesList").querySelectorAll("input[data-qfid]").forEach(inp => {
+          const id = inp.getAttribute("data-qfid");
+          const val = inp.value.trim();
+          const m = modules.find(x => x.id === id);
+          if (m && val) m.file = val;
+        });
+        saveModules();
+        renderHub();
+        showToast("Dateinamen gespeichert.");
+      });
+
+      $("btnRestoreDefaults").addEventListener("click", () => {
+        const customOnly = modules.filter(m => !m.isDefault);
+        modules = [...clone(DEFAULT_MODULES), ...customOnly];
+        saveModules();
+        openSettingsModal();
+        renderHub();
+        showToast("Alle fünf Standardmodule wiederhergestellt.");
+      });
+
+      $("btnResetProgress").addEventListener("click", () => {
+        if (resetStep === 0) {
+          resetStep = 1;
+          $("btnResetProgress").textContent = "Wirklich alle Spielstände löschen? (Erneut klicken)";
+          return;
+        }
+        modules.forEach(m => { if (m.storageKey && m.storageKey.trim()) SafeStore.remove(m.storageKey.trim()); });
+        resetStep = 0;
+        closeSettingsModal();
+        renderHub();
+        showToast("Alle lokalen Spielstände wurden zurückgesetzt.");
+      });
+
+      // Backdrop & ESC schließen
+      [$("modalEdit"), $("modalSettings")].forEach(bd => {
+        bd.addEventListener("click", e => { if (e.target === bd) bd.classList.remove("open"); });
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") { closeEditModal(); closeSettingsModal(); }
+      });
+
+      // Bei Rückkehr aus einem Modul (Browser-Zurück) Live-Stats neu einlesen
+      window.addEventListener("pageshow", renderHub);
+
+      renderHub();
+      tryLoadModulesJson();
+    })();
+  </script>
+</body>
+</html>

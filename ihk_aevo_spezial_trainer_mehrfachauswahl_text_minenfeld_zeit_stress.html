@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IHK AEVO Spezial-Trainer – Mehrfachauswahl, Text-Minenfeld &amp; Zeit-Stress</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-grad: radial-gradient(circle at top right, #1e1b4b 0%, #0b1120 55%);
+      --card: #11192b;
+      --elev: #172236;
+      --hover: #1f2e48;
+      --inset: #090e1a;
+      --border: #263550;
+      --border-s: #3b4f75;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --pri: #6366f1;
+      --pri-h: #4f46e5;
+      --pri-s: rgba(99, 102, 241, 0.16);
+      --acc: #f59e0b;
+      --acc-s: rgba(245, 158, 11, 0.16);
+      --ok: #10b981;
+      --ok-bg: rgba(16, 185, 129, 0.15);
+      --ok-b: #059669;
+      --ok-t: #a7f3d0;
+      --err: #f43f5e;
+      --err-bg: rgba(244, 63, 94, 0.15);
+      --err-b: #e11d48;
+      --err-t: #fecdd3;
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.16);
+      --warn-t: #fde68a;
+      --rad: 15px;
+      --rad-s: 10px;
+      --sh: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-grad: radial-gradient(circle at top right, #e0e7ff 0%, #f1f5f9 55%);
+      --card: #ffffff;
+      --elev: #f8fafc;
+      --hover: #eef2ff;
+      --inset: #f1f5f9;
+      --border: #cbd5e1;
+      --border-s: #94a3b8;
+      --text: #0f172a;
+      --muted: #475569;
+      --pri: #4f46e5;
+      --pri-h: #4338ca;
+      --pri-s: rgba(79, 70, 229, 0.1);
+      --acc: #d97706;
+      --acc-s: rgba(217, 119, 6, 0.12);
+      --ok: #059669;
+      --ok-bg: rgba(5, 150, 105, 0.11);
+      --ok-b: #047857;
+      --ok-t: #064e3b;
+      --err: #e11d48;
+      --err-bg: rgba(225, 29, 72, 0.1);
+      --err-b: #be123c;
+      --err-t: #881337;
+      --warn: #d97706;
+      --warn-bg: rgba(217, 119, 6, 0.14);
+      --warn-t: #78350f;
+      --sh: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-grad);
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .shell {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 16px 14px 56px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--rad);
+      box-shadow: var(--sh);
+      margin-bottom: 16px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+    .badge {
+      background: linear-gradient(135deg, #6366f1, #f59e0b);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.76rem;
+      padding: 8px 11px;
+      border-radius: 10px;
+      white-space: nowrap;
+      letter-spacing: 0.04em;
+    }
+    .b-title { font-size: 1.05rem; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .b-sub { font-size: 0.79rem; color: var(--muted); }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid var(--border-s);
+      background: var(--elev);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 15px;
+      border-radius: var(--rad-s);
+      cursor: pointer;
+      text-decoration: none;
+      min-height: 44px;
+      transition: background 0.14s, border-color 0.14s, transform 0.1s;
+    }
+    .btn:hover:not(:disabled) { background: var(--hover); border-color: var(--pri); }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-pri { background: var(--pri); border-color: var(--pri); color: #fff; }
+    .btn-pri:hover:not(:disabled) { background: var(--pri-h); border-color: var(--pri-h); }
+    .btn-acc { background: linear-gradient(135deg, #f59e0b, #d97706); border-color: #d97706; color: #0f172a; }
+    .btn-acc:hover:not(:disabled) { filter: brightness(1.06); }
+    .btn-err { background: var(--err-bg); border-color: var(--err-b); color: var(--err-t); }
+    .btn-sm { min-height: 36px; padding: 6px 11px; font-size: 0.8rem; }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.18s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--rad);
+      padding: 20px;
+      box-shadow: var(--sh);
+      margin-bottom: 16px;
+    }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .stat {
+      background: var(--elev);
+      border: 1px solid var(--border);
+      border-radius: var(--rad-s);
+      padding: 12px 14px;
+    }
+    .stat-l { font-size: 0.71rem; color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-v { font-size: 1.3rem; font-weight: 900; margin-top: 2px; }
+
+    /* Section Headings */
+    .sec-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--pri);
+      margin-bottom: 10px;
+    }
+
+    /* Mode Selector Cards */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .mode-opt {
+      text-align: left;
+      background: var(--elev);
+      border: 2px solid var(--border);
+      border-radius: var(--rad-s);
+      padding: 14px;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: border-color 0.14s, background 0.14s;
+    }
+    .mode-opt:hover { border-color: var(--pri); background: var(--hover); }
+    .mode-opt.active {
+      border-color: var(--pri);
+      background: var(--pri-s);
+      box-shadow: 0 0 0 1px var(--pri);
+    }
+    .mode-opt-title { font-size: 0.94rem; font-weight: 800; }
+    .mode-opt-desc { font-size: 0.79rem; color: var(--muted); line-height: 1.4; }
+
+    /* Config Grid */
+    .cfg-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .cfg-box {
+      background: var(--elev);
+      border: 1px solid var(--border);
+      border-radius: var(--rad-s);
+      padding: 15px;
+    }
+
+    /* HF Checkboxes */
+    .hf-list { display: flex; flex-direction: column; gap: 8px; }
+    .hf-chk {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      background: var(--inset);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .hf-chk:hover { border-color: var(--pri); }
+    .hf-chk input { width: 17px; height: 17px; accent-color: var(--pri); flex-shrink: 0; }
+
+    /* Pills */
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .pill {
+      background: var(--inset);
+      border: 1px solid var(--border-s);
+      color: var(--muted);
+      font-size: 0.83rem;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      min-height: 38px;
+    }
+    .pill:hover { border-color: var(--pri); color: var(--text); }
+    .pill.active { background: var(--pri); border-color: var(--pri); color: #fff; }
+    .pill.acc-active { background: var(--acc); border-color: var(--acc); color: #0f172a; }
+
+    /* Stress Card */
+    .stress-box {
+      background: linear-gradient(135deg, var(--acc-s), var(--elev));
+      border: 1px solid var(--acc);
+      border-radius: var(--rad-s);
+      padding: 15px;
+      margin-bottom: 18px;
+    }
+    .stress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .tgl-big {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+    }
+    .tgl-big input { width: 20px; height: 20px; accent-color: var(--acc); }
+    .stress-body { margin-top: 10px; font-size: 0.83rem; color: var(--muted); }
+    .tempo-wrap { margin-top: 10px; display: none; }
+    .tempo-wrap.vis { display: block; }
+
+    /* Start Footer */
+    .start-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Quiz Topbar & Timer */
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .chips { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .chip {
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--elev);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .chip.ok { color: var(--ok-t); background: var(--ok-bg); border-color: var(--ok-b); }
+    .chip.err { color: var(--err-t); background: var(--err-bg); border-color: var(--err-b); }
+
+    .ptrack { width: 100%; height: 7px; background: var(--inset); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+    .pfill { height: 100%; background: linear-gradient(90deg, #6366f1, #10b981); width: 0%; transition: width 0.25s ease; }
+
+    /* Stress Timer Bar */
+    .timer-panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border-s);
+      border-radius: var(--rad-s);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+    }
+    .timer-panel.vis { display: block; }
+    .timer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .timer-clock { font-size: 1.35rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .timer-clock.ok { color: var(--ok); }
+    .timer-clock.warn { color: var(--warn); }
+    .timer-clock.crit { color: var(--err); animation: pulse 0.8s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+    .timer-info { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .t-track { width: 100%; height: 10px; background: var(--inset); border-radius: 999px; overflow: hidden; }
+    .t-fill { height: 100%; width: 100%; border-radius: 999px; transition: width 0.25s linear, background-color 0.25s ease; }
+
+    /* Timeout Banner */
+    .timeout-banner {
+      display: none;
+      background: var(--err-bg);
+      border: 2px solid var(--err-b);
+      color: var(--err-t);
+      border-radius: var(--rad-s);
+      padding: 12px 16px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .timeout-banner.vis { display: block; }
+
+    /* Task Header */
+    .q-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .bhf { font-size: 0.74rem; font-weight: 800; color: var(--pri); background: var(--pri-s); border: 1px solid var(--pri); padding: 3px 10px; border-radius: 999px; }
+    .btype { font-size: 0.74rem; font-weight: 800; color: var(--acc); background: var(--acc-s); border: 1px solid var(--acc); padding: 3px 10px; border-radius: 999px; }
+
+    .q-title { font-size: 1.12rem; font-weight: 800; margin-bottom: 12px; line-height: 1.4; }
+
+    /* Instruction Hint Bar */
+    .hint-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 11px 14px;
+      border-radius: var(--rad-s);
+      background: var(--pri-s);
+      border: 1px solid var(--pri);
+      margin-bottom: 14px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .hint-bar.mine {
+      background: var(--acc-s);
+      border-color: var(--acc);
+    }
+    .counter-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border-s);
+      font-size: 0.82rem;
+    }
+
+    /* Feature 1: Multi-Select Cards */
+    .ms-list { display: flex; flex-direction: column; gap: 9px; }
+    .ms-item {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--elev);
+      border: 2px solid var(--border);
+      border-radius: var(--rad-s);
+      padding: 13px 15px;
+      color: var(--text);
+      font-size: 0.92rem;
+      line-height: 1.46;
+      cursor: pointer;
+      transition: border-color 0.14s, background 0.14s;
+    }
+    .ms-item:hover:not(:disabled) { border-color: var(--pri); background: var(--hover); }
+    .ms-item:disabled { cursor: default; }
+    .ms-item.sel { border-color: var(--pri); background: var(--pri-s); }
+    .ms-box {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 2px solid var(--border-s);
+      background: var(--inset);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.82rem;
+      margin-top: 1px;
+    }
+    .ms-item.sel .ms-box { background: var(--pri); border-color: var(--pri); color: #fff; }
+
+    /* Multi-Select Evaluation States */
+    .ms-item.ev-hit { border-color: var(--ok-b); background: var(--ok-bg); }
+    .ms-item.ev-hit .ms-box { background: var(--ok-b); border-color: var(--ok-b); color: #fff; }
+    .ms-item.ev-miss { border-color: var(--warn); background: var(--warn-bg); border-style: dashed; }
+    .ms-item.ev-miss .ms-box { background: var(--warn); border-color: var(--warn); color: #0f172a; }
+    .ms-item.ev-wrong { border-color: var(--err-b); background: var(--err-bg); }
+    .ms-item.ev-wrong .ms-box { background: var(--err-b); border-color: var(--err-b); color: #fff; }
+    .ms-item.ev-dim { opacity: 0.72; }
+
+    .ms-why {
+      display: block;
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .law-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 5px;
+      background: var(--pri-s);
+      color: var(--pri);
+      border: 1px solid var(--pri);
+      margin-right: 6px;
+    }
+
+    /* Feature 2: Text-Minenfeld Document */
+    .doc-sheet {
+      background: var(--inset);
+      border: 1px solid var(--border-s);
+      border-radius: var(--rad-s);
+      padding: 20px 22px;
+      font-size: 0.98rem;
+      line-height: 1.85;
+      color: var(--text);
+    }
+    .doc-head {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px dashed var(--border-s);
+    }
+    .slot {
+      display: inline;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border-bottom: 2px dashed var(--pri);
+      background: rgba(99, 102, 241, 0.09);
+      cursor: pointer;
+      transition: background 0.14s, border-color 0.14s;
+      font-weight: 600;
+    }
+    .slot:hover { background: rgba(99, 102, 241, 0.22); }
+    .slot.marked {
+      background: rgba(244, 63, 94, 0.22);
+      border-bottom: 2px solid var(--err);
+      color: var(--err-t);
+    }
+    .slot.locked { cursor: default; }
+    .slot.ev-defused {
+      background: var(--ok-bg);
+      border-bottom: 2px solid var(--ok-b);
+      color: var(--ok-t);
+    }
+    .slot.ev-missed {
+      background: var(--warn-bg);
+      border-bottom: 2px solid var(--warn);
+      color: var(--warn-t);
+      animation: pulse 1.2s infinite;
+    }
+    .slot.ev-false {
+      background: var(--err-bg);
+      border-bottom: 2px solid var(--err-b);
+      color: var(--err-t);
+      text-decoration: line-through;
+    }
+    .slot.ev-ok-untouched {
+      background: transparent;
+      border-bottom: 1px dotted var(--border-s);
+      font-weight: 400;
+    }
+
+    /* Minefield Resolution List */
+    .res-list {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .res-card {
+      padding: 12px 14px;
+      border-radius: var(--rad-s);
+      background: var(--elev);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+    .res-card.c-ok { border-left: 4px solid var(--ok-b); }
+    .res-card.c-miss { border-left: 4px solid var(--warn); }
+    .res-card.c-false { border-left: 4px solid var(--err-b); }
+    .res-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 5px;
+      margin-right: 6px;
+    }
+    .c-ok .res-badge { background: var(--ok-bg); color: var(--ok-t); }
+    .c-miss .res-badge { background: var(--warn-bg); color: var(--warn-t); }
+    .c-false .res-badge { background: var(--err-bg); color: var(--err-t); }
+
+    /* Feedback Summary Strip */
+    .fb-strip {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 15px;
+      border-radius: var(--rad-s);
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+    .fb-strip.vis { display: block; }
+    .fb-strip.ok { background: var(--ok-bg); border: 1px solid var(--ok-b); color: var(--ok-t); }
+    .fb-strip.err { background: var(--err-bg); border: 1px solid var(--err-b); color: var(--err-t); }
+
+    .q-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    /* Result View */
+    .r-hero {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .s-big { font-size: 2.5rem; font-weight: 900; line-height: 1.1; }
+    .gpill { display: inline-block; margin-top: 8px; padding: 6px 12px; border-radius: 999px; font-weight: 800; font-size: 0.88rem; }
+    .gpill.pass { background: var(--ok-bg); color: var(--ok-t); border: 1px solid var(--ok-b); }
+    .gpill.fail { background: var(--err-bg); color: var(--err-t); border: 1px solid var(--err-b); }
+
+    .r-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .clist { display: flex; flex-direction: column; gap: 9px; }
+    .crow { display: grid; grid-template-columns: 1fr 90px 44px; gap: 8px; align-items: center; font-size: 0.82rem; }
+    .ctrack { height: 9px; background: var(--inset); border-radius: 999px; overflow: hidden; }
+    .cfill { height: 100%; border-radius: 999px; }
+
+    .cbox {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--err-bg);
+      border: 1px solid var(--err-b);
+      font-size: 0.81rem;
+    }
+    .cbox.vis { display: flex; }
+
+    @media (max-width: 780px) {
+      .stats, .mode-grid, .cfg-grid, .r-hero, .r-grid { grid-template-columns: 1fr; }
+      .crow { grid-template-columns: 1fr 70px 42px; }
+      .doc-sheet { padding: 14px; font-size: 0.93rem; line-height: 1.75; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="brand" id="btnLogo" title="Startseite">
+        <div class="badge">AEVO · SPEZIAL</div>
+        <div>
+          <div class="b-title">IHK AEVO Spezial-Trainer</div>
+          <div class="b-sub">Mehrfachauswahl (X aus 5/6) · Dynamisches Text-Minenfeld · Textmengen-Stress-Modus</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="btn btn-sm" href="index.html">← Hub</a>
+        <button class="btn btn-sm" id="btnTheme" type="button">☀/☾ Design</button>
+        <button class="btn btn-sm" id="btnHome" type="button" style="display:none;">Startmenü</button>
+      </div>
+    </header>
+
+    <!-- START VIEW -->
+    <section id="vStart" class="view active">
+      <div class="card">
+        <!-- STATS -->
+        <div class="stats">
+          <div class="stat"><div class="stat-l">Gemeistert</div><div class="stat-v" id="stDone">0 / 40</div></div>
+          <div class="stat"><div class="stat-l">Fehlerspeicher</div><div class="stat-v" id="stErr">0</div></div>
+          <div class="stat"><div class="stat-l">Bestnote</div><div class="stat-v" id="stBest">–</div></div>
+          <div class="stat"><div class="stat-l">Zeit-Abläufe</div><div class="stat-v" id="stTimeouts">0</div></div>
+        </div>
+
+        <!-- TRAININGSMODUS -->
+        <div class="sec-title">1. Trainingsmodus wählen</div>
+        <div class="mode-grid" id="modeGrid">
+          <button type="button" class="mode-opt active" data-mode="mix">
+            <span class="mode-opt-title">⚡ Kombi-Mix (Empfohlen)</span>
+            <span class="mode-opt-desc">Mehrfachauswahl (X aus 5/6) und Dynamisches Text-Minenfeld bunt gemischt.</span>
+          </button>
+          <button type="button" class="mode-opt" data-mode="ms">
+            <span class="mode-opt-title">☑ Nur Mehrfachauswahl</span>
+            <span class="mode-opt-desc">20 Pools mit Anzahl-Hinweis („Genau 3 von 5“ / „3 von 6“) &amp; Einzelbegründung.</span>
+          </button>
+          <button type="button" class="mode-opt" data-mode="mine">
+            <span class="mode-opt-title">💣 Nur Text-Minenfeld</span>
+            <span class="mode-opt-desc">20 Praxistexte mit bei jedem Start neu gewürfelten Fristen &amp; Rechtsfehlern.</span>
+          </button>
+        </div>
+
+        <!-- THEMENFELDER & ANZAHL -->
+        <div class="cfg-grid">
+          <div class="cfg-box">
+            <div class="sec-title">2. Themenfelder (Handlungsfelder)</div>
+            <div class="hf-list" id="hfList">
+              <label class="hf-chk"><input type="checkbox" value="1" checked /><span>HF 1: Voraussetzungen prüfen &amp; planen</span></label>
+              <label class="hf-chk"><input type="checkbox" value="2" checked /><span>HF 2: Vorbereiten &amp; Einstellung</span></label>
+              <label class="hf-chk"><input type="checkbox" value="3" checked /><span>HF 3: Ausbildung durchführen</span></label>
+              <label class="hf-chk"><input type="checkbox" value="4" checked /><span>HF 4 &amp; DQR 1–8: Ausbildung abschließen</span></label>
+            </div>
+          </div>
+
+          <div class="cfg-box" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+            <div>
+              <div class="sec-title">3. Aufgaben pro Themenfeld im Durchgang</div>
+              <p style="font-size:0.81rem; color:var(--muted);">Wähle 2 bis 5 Aufgaben je aktivem Handlungsfeld (bei jedem Start frisch gewürfelt):</p>
+              <div class="pills" id="perHfPills">
+                <button type="button" class="pill" data-n="2">2</button>
+                <button type="button" class="pill active" data-n="3">3</button>
+                <button type="button" class="pill" data-n="4">4</button>
+                <button type="button" class="pill" data-n="5">5</button>
+              </div>
+            </div>
+            <div class="chip" id="roundSummary" style="align-self:flex-start;">Durchgang: 12 Aufgaben (4 Felder × 3)</div>
+          </div>
+        </div>
+
+        <!-- STRESS-MODUS -->
+        <div class="stress-box">
+          <div class="stress-head">
+            <label class="tgl-big">
+              <input type="checkbox" id="chkStress" />
+              <span>⏱️ Stress-Modus (Zeitdruck – rein zeitbasiert)</span>
+            </label>
+            <span class="chip" id="stressBadge">AUS (Ohne Zeitlimit)</span>
+          </div>
+          <div class="stress-body">
+            Zeitlimit richtet sich automatisch nach der exakten Wortzahl jeder Aufgabe. Bei 0 Sek. wird die Eingabe gesperrt und es gibt <strong>0 Punkte</strong> (kein Leben-Verlust, Lösung wird dennoch erklärt).
+          </div>
+          <div class="tempo-wrap" id="tempoWrap">
+            <div class="pills" id="tempoPills">
+              <button type="button" class="pill" data-t="real">Realistisch (IHK-Tempo)</button>
+              <button type="button" class="pill acc-active" data-t="straff">Straff (Prüfungsdruck)</button>
+              <button type="button" class="pill" data-t="hard">Hardcore (Sprint)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- START & FEHLERSPEICHER -->
+        <div class="start-foot">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn" id="btnErrStart" disabled>Fehlerspeicher üben (<span id="errCnt">0</span>)</button>
+            <button type="button" class="btn btn-err btn-sm" id="btnAskReset" disabled>Reset</button>
+            <div class="cbox" id="cboxReset">
+              <span>Leeren?</span>
+              <button type="button" class="btn btn-err btn-sm" id="btnDoReset">Ja</button>
+              <button type="button" class="btn btn-sm" id="btnNoReset">Nein</button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-pri" id="btnStart">Durchgang starten →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="vQuiz" class="view">
+      <div class="q-meta">
+        <div style="font-weight:800; font-size:0.95rem;" id="qProg">Aufgabe 1 von 12</div>
+        <div class="chips">
+          <span class="chip ok" id="okChip">✓ 0</span>
+          <span class="chip err" id="errChip">✕ 0</span>
+        </div>
+      </div>
+      <div class="ptrack"><div class="pfill" id="pFill"></div></div>
+
+      <!-- DYNAMIC STRESS TIMER -->
+      <div class="timer-panel" id="timerPanel">
+        <div class="timer-top">
+          <div class="timer-clock ok" id="timerClock">00:45</div>
+          <div class="timer-info" id="timerInfo">⏱️ 45 Sek. berechnet für 110 Wörter</div>
+        </div>
+        <div class="t-track"><div class="t-fill" id="timerFill"></div></div>
+      </div>
+
+      <div class="timeout-banner" id="timeoutBanner">⏱️ Zeit abgelaufen – 0 Punkte! Die vollständige Lösung ist unten eingeblendet.</div>
+
+      <div class="card">
+        <div class="q-badges">
+          <span class="bhf" id="qHfBadge">HF 1</span>
+          <span class="btype" id="qTypeBadge">Mehrfachauswahl</span>
+        </div>
+        <div class="q-title" id="qTitle"></div>
+        <div class="hint-bar" id="hintBar">
+          <span id="hintText">Genau 3 von 5 Antworten sind richtig</span>
+          <span class="counter-pill" id="hintCounter">Ausgewählt: 0 / 3</span>
+        </div>
+
+        <!-- DYNAMIC CONTENT (MULTI-SELECT OR MINEFIELD) -->
+        <div id="taskBody"></div>
+
+        <!-- SUMMARY STRIP & MINEFIELD RESOLUTIONS -->
+        <div class="fb-strip" id="fbStrip"></div>
+        <div class="res-list" id="resList"></div>
+
+        <div class="q-foot">
+          <button type="button" class="btn btn-sm" id="btnAbort">Auswerten</button>
+          <div style="display:flex; gap:10px; margin-left:auto;">
+            <button type="button" class="btn btn-acc" id="btnCheck">Antwort prüfen</button>
+            <button type="button" class="btn btn-pri" id="btnNext" style="display:none;">Nächste Aufgabe →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULT VIEW -->
+    <section id="vRes" class="view">
+      <div class="card">
+        <div class="r-hero">
+          <div>
+            <div class="sec-title">IHK-Auswertung (Notenschlüssel 1–6)</div>
+            <div class="s-big" id="rPct">0 %</div>
+            <div id="rSub" style="color:var(--muted); margin-top:4px;">0 von 0 Punkten erreicht</div>
+            <div class="gpill" id="rGrade">Note</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:9px;">
+            <button type="button" class="btn btn-acc" id="btnRetryErr" style="display:none;">Verpatzte Aufgaben neu gewürfelt üben</button>
+            <button type="button" class="btn btn-pri" id="btnRetryNew">Neuer Durchgang (frische Fristen &amp; Mix)</button>
+            <button type="button" class="btn" id="btnResHome">Zurück zum Startmenü</button>
+          </div>
+        </div>
+
+        <div class="r-grid">
+          <div>
+            <h3 style="font-size:0.98rem; font-weight:800; margin-bottom:10px;">Ergebnis nach Handlungsfeld</h3>
+            <div class="clist" id="rHfChart"></div>
+          </div>
+          <div>
+            <h3 style="font-size:0.98rem; font-weight:800; margin-bottom:10px;">Format- &amp; Zeit-Statistik</h3>
+            <div class="clist" id="rTypeChart"></div>
+            <div id="rTimeStats" style="margin-top:12px; padding:11px 13px; border-radius:10px; background:var(--elev); border:1px solid var(--border); font-size:0.83rem; color:var(--muted);"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         1. ABSTURZSICHERER STORAGE-WRAPPER (KEY: aevo_4er_teil5_spezial_v1)
+         ===================================================================== */
+      const STORE_KEY = "aevo_4er_teil5_spezial_v1";
+      let mem = { errors: [], mastered: [], bestPct: null, timeouts: 0, theme: "dark" };
+      function loadSt() {
+        try {
+          const raw = window.localStorage.getItem(STORE_KEY);
+          return raw ? Object.assign({}, mem, JSON.parse(raw)) : Object.assign({}, mem);
+        } catch (e) { return Object.assign({}, mem); }
+      }
+      function saveSt(s) {
+        mem = Object.assign({}, s);
+        try { window.localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch (e) {}
+      }
+      let st = loadSt();
+      let errSet = new Set(st.errors || []);
+      let mstSet = new Set(st.mastered || []);
+      function persist() {
+        st.errors = Array.from(errSet);
+        st.mastered = Array.from(mstSet);
+        saveSt(st);
+      }
+      if (st.theme === "light") document.documentElement.setAttribute("data-theme", "light");
+
+      /* =====================================================================
+         2. FEATURE 1 DATEN: 20 MEHRFACHAUSWAHL-POOLS (5 PRO HANDLUNGSFELD)
+            Format: { id, hf, title, prompt, items: [[text, ok, law, why], ...] }
+         ===================================================================== */
+      const MS_POOLS = [
+        // --- HF 1 (ms1–ms5) ---
+        { id:"ms1", hf:1, title:"Ausbildungsordnung & Lernorte", prompt:"Welche Aussagen zur Ausbildungsordnung und zum dualen System treffen zu?", items:[
+          ["Die Ausbildungsordnung wird vom zuständigen Bundesministerium im Einvernehmen mit dem BMBF erlassen.",true,"§ 4 Abs. 2 BBiG","Ausbildungsordnungen sind Bundesrecht."],
+          ["Zu den fünf Pflichtinhalten der Ausbildungsordnung gehören Bezeichnung, Dauer, Berufsbild, Ausbildungsrahmenplan und Prüfungsanforderungen.",true,"§ 5 Abs. 1 BBiG","Diese fünf Mindestinhalte schreibt § 5 Abs. 1 BBiG zwingend vor."],
+          ["Der schulische Rahmenlehrplan wird von der Kultusministerkonferenz (KMK) beschlossen.",true,"KMK / Länderhoheit","Schulische Bildung ist Ländersache."],
+          ["Überbetriebliche Berufsbildungsstätten können fehlende betriebliche Praxisanteile ergänzen.",true,"§ 2 Abs. 1 / § 27 Abs. 2 BBiG","Sie schließen betriebliche Lücken, ersetzen aber nicht die Berufsschule."],
+          ["Die zuständige IHK erlässt die bundeseinheitliche Ausbildungsordnung für ihren Kammerbezirk.",false,"§ 4 BBiG","Die IHK berät und prüft, erlässt aber keine Ausbildungsordnungen."],
+          ["Der betriebliche Ausbildungsplan ist zwingend Teil der bundeseinheitlichen Ausbildungsordnung.",false,"§ 5 / § 11 BBiG","Der betriebliche Plan wird vom Betrieb erstellt, nicht vom Bund."],
+          ["Jugendliche unter 18 Jahren dürfen jederzeit auch in nicht anerkannten Anlernberufen ausgebildet werden.",false,"§ 4 Abs. 2 & 3 BBiG","Ausschließlichkeitsgrundsatz: Unter 18 grundsätzlich nur anerkannte Berufe!"]
+        ]},
+        { id:"ms2", hf:1, title:"Eignung von Stätte & Personal", prompt:"Welche Aussagen zur Eignung nach §§ 27–30 BBiG sind rechtlich korrekt?", items:[
+          ["Sowohl der Ausbildende als auch der bestellte Ausbilder müssen persönlich geeignet sein.",true,"§§ 28, 29 BBiG","Fehlt die persönliche Eignung, darf niemand ausbilden."],
+          ["Fachkräfte ohne AEVO dürfen unter Verantwortung des bestellten Ausbilders als Ausbildungsbeauftragte mitwirken.",true,"§ 28 Abs. 3 BBiG","Sie müssen persönlich geeignet und fachlich kompetent sein."],
+          ["Die fachliche Eignung umfasst berufliche Fertigkeiten/Kenntnisse UND berufs- und arbeitspädagogische Eignung.",true,"§ 30 Abs. 1 BBiG","Beide Säulen müssen kumulativ vorliegen."],
+          ["Die nach Landesrecht zuständige Behörde untersagt das Ausbilden, wenn Eignungsmängel nicht behoben werden.",true,"§ 33 BBiG","Die IHK setzt Fristen (§ 32), die Landesbehörde untersagt (§ 33)."],
+          ["Die IHK verhängt bei Eignungsmängeln eigenständig und sofort ein gesetzliches Ausbildungsverbot.",false,"§§ 32, 33 BBiG","Die Untersagung erfolgt durch die Landesbehörde, nicht durch die IHK."],
+          ["Die bestandene AEVO-Prüfung allein ersetzt den fehlenden Berufs- oder Hochschulabschluss.",false,"§ 30 Abs. 1 & 2 BBiG","Die AEVO deckt nur den pädagogischen Teil der fachlichen Eignung ab."],
+          ["Ein Geschäftsführer ohne AEVO darf rechtlich keinen Berufsausbildungsvertrag unterschreiben.",false,"§ 28 Abs. 2 BBiG","Als Ausbildender darf er unterschreiben, wenn er einen geeigneten Ausbilder bestellt."]
+        ]},
+        { id:"ms3", hf:1, title:"Kosten & Nutzen der Ausbildung", prompt:"Welche Aussagen zu Kosten, Erträgen und Nutzen der betrieblichen Ausbildung sind richtig?", items:[
+          ["Die Nettokosten ergeben sich aus den Bruttokosten abzüglich der produktiven Erträge der Auszubildenden.",true,"BIBB-Kostenmodell","Produktive Mitarbeit mindert die Bruttokosten."],
+          ["Den größten Anteil an den Bruttokosten bilden meist die Personalkosten der Auszubildenden.",true,"Personalwirtschaft","Vergütung plus Arbeitgeberanteile zur Sozialversicherung."],
+          ["Opportunitätskosten entstehen z. B., wenn Ausbilder statt Kundenaufträgen Unterweisungen durchführen.",true,"Betriebswirtschaft","Entgangener Deckungsbeitrag der nächstbesten Alternative."],
+          ["Eigene Ausbildung senkt Rekrutierungskosten und das Risiko von Fehlbesetzungen.",true,"Screening-Effekt","Der Betrieb kennt Leistung und Teamfähigkeit über 2–3,5 Jahre."],
+          ["Durch eigene Ausbildung entsteht für den Betrieb eine gesetzliche Übernahmepflicht nach dem BBiG.",false,"§ 21 BBiG","Das BBiG kennt keinen allgemeinen Übernahmezwang."],
+          ["Die Kosten der staatlichen Berufsschule werden vollständig über monatliche Beiträge der Ausbildungsbetriebe bezahlt.",false,"Schulrecht","Staatliche Berufsschulen werden aus öffentlichen Mitteln (Länder/Kommunen) finanziert."],
+          ["Im ersten Ausbildungsjahr übersteigen die produktiven Erträge der Azubis regelmäßig die Bruttokosten.",false,"Lernkurve","Im 1. Jahr dominieren Einarbeitungs- und Betreuungskosten."]
+        ]},
+        { id:"ms4", hf:1, title:"Förderung, EQ, AsA flex & Teilzeit", prompt:"Welche Aussagen zu Förderinstrumenten und Teilzeitberufsausbildung stimmen?", items:[
+          ["Die Einstiegsqualifizierung (EQ) dauert 4 bis 12 Monate und wird von der Agentur für Arbeit bezuschusst.",true,"§ 54a SGB III","Untergrenze wurde 2024 von 6 auf 4 Monate gesenkt."],
+          ["AsA flex (Assistierte Ausbildung flexibel) unterstützt sowohl Auszubildende als auch den Betrieb kostenlos.",true,"§ 75a SGB III","Bietet Stützunterricht und sozialpädagogische Begleitung."],
+          ["Teilzeitberufsausbildung (§ 7a BBiG) steht allen Azubis bei Einigung mit dem Betrieb offen (max. 50 % Kürzung).",true,"§ 7a Abs. 1 BBiG","Kein besonderer Grund (wie Kinderbetreuung) mehr nötig."],
+          ["Bei Teilzeit verlängert sich die Ausbildungsdauer entsprechend, höchstens jedoch auf das 1,5-Fache der Regeldauer.",true,"§ 7a Abs. 2 BBiG","Bei einem 3-jährigen Beruf also maximal 4,5 Jahre."],
+          ["Bei einer 50 %-Teilzeitberufsausbildung wird auch der Berufsschulunterricht um 50 % gekürzt.",false,"§ 7a BBiG","Die Kürzung betrifft nur die betriebliche Zeit; Berufsschule bleibt 100 %."],
+          ["Ein Auszubildender hat nach § 7a BBiG einen einseitigen Rechtsanspruch auf Teilzeit gegen den Willen des Betriebs.",false,"§ 7a BBiG","Teilzeit erfordert stets eine vertragliche Einigung beider Seiten."],
+          ["AsA flex muss vom Ausbildungsbetrieb mit einer monatlichen Gebühr bei der IHK bezahlt werden.",false,"§ 75a SGB III","AsA flex wird von der Agentur für Arbeit kostenlos finanziert."]
+        ]},
+        { id:"ms5", hf:1, title:"Normenhierarchie, BBiA & Schlichtung", prompt:"Welche Aussagen zu Rechtsgrundlagen, Ausschüssen und Streitbeilegung sind korrekt?", items:[
+          ["Abweichungen vom BBiG zuungunsten des Auszubildenden sind nichtig (Günstigkeitsprinzip).",true,"§ 25 BBiG","Nur Regelungen zugunsten des Azubis sind zulässig."],
+          ["Im Berufsbildungsausschuss (BBiA) der IHK sitzen je 6 Arbeitgeber, 6 Arbeitnehmer und 6 Lehrkräfte (beratend).",true,"§ 77 Abs. 1 BBiG","Lehrkräfte haben eine beratende Stimme."],
+          ["Besteht bei der Kammer ein Schlichtungsausschuss, muss dieser zwingend vor einer Arbeitsgerichtsklage angerufen werden.",true,"§ 111 Abs. 2 ArbGG","Sonst wird die Klage als unzulässig abgewiesen."],
+          ["Tarifgebundene Betriebe dürfen unter Umständen auch eine tarifliche Vergütung unterhalb der MiAV zahlen.",true,"§ 17 Abs. 3 BBiG","Der Tarifvorrang gilt bei echter Tarifbindung."],
+          ["Lehrkräfte im Berufsbildungsausschuss haben ein doppeltes Stimmrecht bei betrieblichen Umlagen.",false,"§ 77 BBiG","Lehrkräfte wirken im BBiA nur beratend mit."],
+          ["Das Schlichtungsverfahren bei der IHK ist für Auszubildende grundsätzlich kostenpflichtig.",false,"§ 111 Abs. 2 ArbGG","Das Schlichtungsverfahren ist gebührenfrei."],
+          ["Das BIBB erlässt eigenständig alle Ausbildungsordnungen ohne Beteiligung der Bundesministerien.",false,"§§ 4, 90 BBiG","Das BIBB bereitet sie vor; das Bundesministerium erlässt sie."]
+        ]},
+
+        // --- HF 2 (ms6–ms10) ---
+        { id:"ms6", hf:2, title:"Ausbildungsvertrag & Form 2025", prompt:"Welche Aussagen zum Berufsausbildungsvertrag (Rechtsstand 2025/2026) treffen zu?", items:[
+          ["Seit 01.01.2025 genügt für die Niederschrift des Ausbildungsvertrags die Textform (§ 126b BGB, z. B. PDF/E-Mail).",true,"§ 11 Abs. 1 BBiG","Durch das BEG IV seit 2025 ermöglicht (mit Empfangsnachweis)."],
+          ["Die Vertragsniederschrift ist unverzüglich, spätestens vor Beginn der Ausbildung auszuhändigen bzw. zu übermitteln.",true,"§ 11 Abs. 2 BBiG","Muss vor Ausbildungsbeginn vorliegen."],
+          ["Vertragsstrafen, Ausbildungsentschädigungen und frühe Weiterarbeits-Bindungsklauseln sind nichtig.",true,"§ 12 BBiG","Schützt die Berufsfreiheit des Auszubildenden."],
+          ["Der Ausbildende hat die Eintragung des Vertrags unverzüglich bei der zuständigen Stelle (IHK/HWK) zu beantragen.",true,"§ 36 Abs. 1 BBiG","Pflicht des Ausbildenden, nicht des Azubis."],
+          ["Seit 2025 genügt auch für die Kündigung eines Ausbildungsverhältnisses eine einfache E-Mail in Textform.",false,"§ 22 Abs. 3 BBiG","Achtung Falle: Kündigungen bleiben zwingend strenge Schriftform (§ 623 BGB)!"],
+          ["Ein 17-jähriger Auszubildender darf den Ausbildungsvertrag nach § 113 BGB allein ohne Eltern unterschreiben.",false,"§§ 106–108, 113 BGB","§ 113 BGB gilt nicht für Ausbildungsverträge – Eltern müssen zustimmen."],
+          ["Die Ausbildungsvergütung ist erst am 15. des Folgemonats gesetzlich fällig.",false,"§ 18 Abs. 2 BBiG","Fälligkeit ist spätestens der letzte Arbeitstag des laufenden Monats."]
+        ]},
+        { id:"ms7", hf:2, title:"AGG & DSGVO im Auswahlverfahren", prompt:"Welche Aussagen zu AGG, Fragerecht und Datenschutz bei Bewerbungen sind korrekt?", items:[
+          ["Stellenausschreibungen müssen diskriminierungsfrei und geschlechtsneutral (m/w/d) formuliert sein.",true,"§ 11 AGG","Verstöße sind ein starkes Indiz für Diskriminierung (§ 22 AGG)."],
+          ["Auf unzulässige Fragen im Vorstellungsgespräch (z. B. Schwangerschaft) hat der Bewerber ein Recht zur Lüge.",true,"AGG / PersR","Der Arbeitgeber darf dann nicht wegen arglistiger Täuschung anfechten."],
+          ["Bewerberdaten sind nach einer Absage in der Regel nach 3 bis 6 Monaten (wegen AGG-Fristen) zu löschen.",true,"Art. 6 DSGVO / § 15 AGG","Längere Speicherung im Talentpool nur mit Einwilligung."],
+          ["Bei einem Verstoß gegen das AGG besteht kein Einstellungsanspruch, aber ggf. ein Entschädigungsanspruch.",true,"§ 15 Abs. 6 AGG","Geltendmachung binnen 2 Monaten schriftlich (§ 15 Abs. 4 AGG)."],
+          ["Die allgemeine Frage nach einer Schwerbehinderung ist im Vorstellungsgespräch stets zulässig.",false,"§ 1 AGG / SGB IX","Im Vorstellungsgespräch grundsätzlich unzulässig."],
+          ["Bei Einladung zum Vorstellungsgespräch muss der Betrieb Reisekosten niemals erstatten.",false,"§ 670 BGB","Kostenersatzpflicht gilt, sofern nicht vorab in der Einladung ausgeschlossen."],
+          ["Arbeitgeber dürfen private, geschützte Instagram-Profile von Bewerbern über Fake-Accounts prüfen.",false,"DSGVO / § 26 BDSG","Privatsphäre ist tabu; nur berufliche Netzwerke (z. B. LinkedIn) sind i. d. R. zulässig."]
+        ]},
+        { id:"ms8", hf:2, title:"Betriebsrat & JAV (BetrVG)", prompt:"Welche Aussagen zur Beteiligung von Betriebsrat und JAV treffen zu?", items:[
+          ["Bei der Durchführung betrieblicher Bildungsmaßnahmen hat der Betriebsrat ein echtes Mitbestimmungsrecht.",true,"§ 98 Abs. 1 BetrVG","Notfalls entscheidet die Einigungsstelle."],
+          ["In Betrieben mit > 20 wahlberechtigten AN muss vor Einstellung eines Azubis die BR-Zustimmung eingeholt werden (1-Wo.-Frist).",true,"§ 99 BetrVG","Schweigt der BR eine Woche lang, gilt die Zustimmung als erteilt."],
+          ["Eine JAV kann nur gewählt werden, wenn im Betrieb ein Betriebsrat besteht und mind. 5 Jugendliche/Azubis beschäftigt sind.",true,"§ 60 BetrVG","Ohne Betriebsrat gibt es keine JAV."],
+          ["Alle Auszubildenden (ohne Altersgrenze!) sind seit 2021 aktiv wahlberechtigt zur JAV.",true,"§ 61 Abs. 1 BetrVG","Altersgrenze von 25 Jahren beim aktiven Wahlrecht wurde 2021 abgeschafft."],
+          ["Die JAV verhandelt eigenständig und direkt verbindliche Betriebsvereinbarungen mit dem Arbeitgeber.",false,"§ 70 BetrVG","Die JAV handelt stets über den Betriebsrat."],
+          ["Auswahlrichtlinien bedürfen erst ab 500 Arbeitnehmern der Zustimmung des Betriebsrats.",false,"§ 95 BetrVG","Zustimmung gilt immer; ab > 500 AN hat der BR ein Initiativrecht."],
+          ["Bei einer Kündigung in der Probezeit muss der Betriebsrat noch nicht angehört werden.",false,"§ 102 BetrVG","BR-Anhörung ist vor JEDER Kündigung Pflicht (sonst unwirksam)!"]
+        ]},
+        { id:"ms9", hf:2, title:"Jugendarbeitsschutzgesetz (JArbSchG)", prompt:"Welche Aussagen zum Schutz jugendlicher Auszubildender (15–17 Jahre) sind richtig?", items:[
+          ["Jugendliche dürfen grundsätzlich maximal 8 Stunden täglich und 40 Stunden wöchentlich arbeiten.",true,"§ 8 Abs. 1 JArbSchG","8,5 Std./Tag nur bei Ausgleich in derselben Woche (§ 8 Abs. 2a)."],
+          ["Bei mehr als 6 Stunden Arbeitszeit stehen Jugendlichen mindestens 60 Minuten Ruhepause zu.",true,"§ 11 Abs. 1 JArbSchG","Bei > 4,5–6 Std. mind. 30 Min.; max. 4,5 Std. ohne Pause."],
+          ["Zwischen zwei Arbeitstagen müssen mindestens 12 Stunden ununterbrochene Freizeit liegen.",true,"§ 13 JArbSchG","Strenger als die 11 Stunden für Erwachsene nach § 5 ArbZG."],
+          ["Ohne eine höchstens 14 Monate alte ärztliche Erstuntersuchung besteht ein Beschäftigungsverbot.",true,"§ 32 Abs. 1 JArbSchG","Nach einem Jahr ist die 1. Nachuntersuchung fällig (§ 33)."],
+          ["Ein zu Jahresbeginn 16-jähriger Azubi hat bei einer 6-Tage-Woche Anspruch auf mindestens 25 Werktage Urlaub.",false,"§ 19 Abs. 2 JArbSchG","Unter 17 Jahre (also 16 J.) = 27 Werktage (<16 = 30, <18 = 25)."],
+          ["Die allgemeine Nachtruhe für Jugendliche beginnt erst um 22:00 Uhr.",false,"§ 14 Abs. 1 JArbSchG","Allgemeine Nachtruhe ist 20:00 bis 06:00 Uhr (Gastgewerbe ab 16 J. bis 22 Uhr)."],
+          ["Jugendliche dürfen bis zu 6 Stunden ohne Pause am Stück beschäftigt werden.",false,"§ 11 Abs. 2 JArbSchG","Länger als 4,5 Stunden ohne Pause ist verboten."]
+        ]},
+        { id:"ms10", hf:2, title:"Ausbildungsplan, Verbund & Ausland", prompt:"Welche Aussagen zu Ausbildungsplan, Verbund- und Auslandsausbildung treffen zu?", items:[
+          ["Der betriebliche Ausbildungsplan passt den bundeseinheitlichen Ausbildungsrahmenplan sachlich und zeitlich an den Betrieb an.",true,"§ 11 Abs. 1 Nr. 1 BBiG","Er ist zwingend Bestandteil der Vertragsniederschrift."],
+          ["Teile der Ausbildung können im Ausland stattfinden, wenn sie dem Ziel dienen und max. 1/4 der Dauer umfassen.",true,"§ 2 Abs. 3 BBiG","Bei 3-jährigem Beruf also maximal 9 Monate."],
+          ["Dauert ein Auslandsaufenthalt länger als 8 Wochen, ist ein mit der IHK abgestimmter Plan erforderlich.",true,"§ 76 Abs. 3 BBiG","Vertrag und Vergütung laufen dabei weiter."],
+          ["Im Verbundmodell „Leitbetrieb mit Partnerbetrieben“ bleibt der Leitbetrieb alleiniger Vertragspartner des Azubis.",true,"§ 27 Abs. 2 BBiG","Partner übernehmen nur definierte Teilabschnitte."],
+          ["Ein Auslandsaufenthalt nach § 2 Abs. 3 BBiG darf bis zu 50 % der gesamten Ausbildungsdauer betragen.",false,"§ 2 Abs. 3 BBiG","Obergrenze ist exakt ein Viertel (25 %)."],
+          ["Während eines genehmigten Auslandsaufenthalts ruht die Ausbildungsvergütung automatisch.",false,"§ 2 Abs. 3 BBiG","Der deutsche Vertrag samt Vergütung läuft regulär weiter."],
+          ["Die unbearbeitete Kopie des Ausbildungsrahmenplans ersetzt den betrieblichen Durchlaufplan vollständig.",false,"§ 11 BBiG","Er muss auf die konkreten betrieblichen Abteilungen und Zeiten angepasst sein."]
+        ]},
+
+        // --- HF 3 (ms11–ms15) ---
+        { id:"ms11", hf:3, title:"Lernziele, Mager & Taxonomien", prompt:"Welche Aussagen zu Lernzielen, Operationalisierung und Taxonomien sind korrekt?", items:[
+          ["Ein operationalisiertes Feinlernziel nach Mager enthält Endverhalten, Bedingungen/Hilfsmittel und Beurteilungsmaßstab.",true,"Robert Mager","Nur so ist das Lernziel eindeutig und objektiv prüfbar."],
+          ["Verben wie „wissen“, „kennen“ oder „verstehen“ sind für Feinlernziele ungeeignet, da sie nicht direkt beobachtbar sind.",true,"Operationalisierung","Stattdessen Handlungsverben wie „berechnen“, „montieren“, „erklären“."],
+          ["Empathie und Sicherheitsbewusstsein gehören primär zum affektiven Lernbereich.",true,"Lernbereiche","Affektiv = Einstellungen, Werte und Haltungen."],
+          ["Die revidierte kognitive Taxonomie nach Bloom steigt von Erinnern über Verstehen, Anwenden, Analysieren, Bewerten bis Erschaffen.",true,"Anderson/Krathwohl","Erschaffen (Synthese) ist die höchste Stufe."],
+          ["Feinlernziele stehen bundeseinheitlich im Ausbildungsberufsbild der Ausbildungsordnung.",false,"Lernzielhierarchie","Im Berufsbild stehen Richtziele; Feinziele erstellt der Ausbilder."],
+          ["Die psychomotorische Taxonomie nach Dave beginnt auf Stufe 1 mit der Naturalisierung.",false,"Dave-Taxonomie","Stufe 1 ist Imitation; Naturalisierung (Automatisierung) ist Stufe 5."],
+          ["Affektive Lernziele lassen sich innerhalb von zwei Minuten durch einen reinen Multiple-Choice-Test sicher prüfen.",false,"Lernzielkontrolle","Haltungen zeigen sich nur indirekt und langfristig im Verhalten."]
+        ]},
+        { id:"ms12", hf:3, title:"Ausbildungsmethoden & Vollst. Handlung", prompt:"Welche Aussagen zu Ausbildungsmethoden treffen zu?", items:[
+          ["Die 6 Phasen der vollständigen Handlung lauten: Informieren, Planen, Entscheiden, Ausführen, Kontrollieren, Bewerten.",true,"Leittextmethode","In Phase 3 erfolgt das Fachgespräch zur Planfreigabe."],
+          ["Bei der 4-Stufen-Methode demonstriert der Ausbilder in Stufe 2 aus Blickrichtung des Azubis (nicht spiegelverkehrt).",true,"4-Stufen-Methode","Verhindert seitenverkehrtes Lernen."],
+          ["Ein fragend-entwickelndes Lehrgespräch setzt anknüpfungsfähiges Vorwissen beim Auszubildenden voraus.",true,"Lehrgespräch","Ohne Vorwissen wird es zum frustrierenden Ratespiel."],
+          ["Nach einem Rollenspiel erfolgt zuerst das Entrollen, dann Feedback durch 1. Spieler, 2. Beobachter, 3. Ausbilder.",true,"Rollenspiel","Schützt die Selbstwahrnehmung der Spieler."],
+          ["Bei der Leittextmethode führt in Phase 5 ausschließlich der Ausbilder die Kontrolle ohne den Azubi durch.",false,"Leittextmethode","Zuerst erfolgt die Selbstkontrolle durch den Azubi!"],
+          ["In der Sammelphase des Brainstormings müssen unrealistische Ideen sofort kritisch aussortiert werden.",false,"Brainstorming","In Phase 1 gilt absolutes Kritikverbot („Quantität vor Qualität“)."],
+          ["Die Fallstudie schließt im Gegensatz zur Projektmethode immer die reale Umsetzung im Echtbetrieb ein.",false,"Methodenabgrenzung","Umgekehrt: Fallstudie = risikofrei auf Papier; Projekt = reale Umsetzung."]
+        ]},
+        { id:"ms13", hf:3, title:"Lerntheorien, Motivation & Medien", prompt:"Welche Aussagen zu Lernpsychologie, Motivation und Medienrecht sind richtig?", items:[
+          ["Negative Verstärkung (Skinner) belohnt erwünschtes Verhalten durch das Wegnehmen eines unangenehmen Reizes.",true,"Operantes Konditionieren","Negative Verstärkung ist KEINE Bestrafung!"],
+          ["Bei der proaktiven Hemmung erschwert bereits früher Gelerntes das Behalten von neuem Stoff.",true,"Lernhemmungen","Pro = vorwärts (Alt stört Neu); Retro = rückwärts (Neu stört Alt)."],
+          ["Hygienefaktoren nach Herzberg (z. B. Vergütung, Raum) verhindern Unzufriedenheit, motivieren aber allein nicht nachhaltig.",true,"Herzberg","Echte Motivatoren liegen im Arbeitsinhalt (Verantwortung, Sinn)."],
+          ["Die Bildungs-Schranke § 60a UrhG gilt für Schulen/Hochschulen – gewerbliche Betriebe brauchen für fremde Werke Lizenzen.",true,"§ 60a UrhG","Privatwirtschaftliche Betriebe sind nicht automatisch privilegiert."],
+          ["Beim Korrumpierungseffekt steigern materielle Geldprämien die bereits vorhandene intrinsische Motivation dauerhaft.",false,"Motivationspsychologie","Erwartete Belohnungen können bestehende innere Motivation verdrängen."],
+          ["Auf Fotos oder Lernvideos mit erkennbaren Azubis darf der Betrieb wegen des Ausbildungsvertrags ohne Einwilligung verzichten.",false,"DSGVO / KUG","Freiwillige Einwilligung nötig (bei Minderjährigen zusätzlich Eltern)."],
+          ["Bei der Ebbinghausschen Vergessenskurve tritt der größte Verlust erst nach mehreren Monaten ein.",false,"Ebbinghaus","Der steilste Verlust erfolgt bereits in den ersten Stunden und Tagen."]
+        ]},
+        { id:"ms14", hf:3, title:"Beurteilungsfehler & Kommunikation", prompt:"Welche Aussagen zu Kommunikation, Konflikten und Beurteilungen stimmen?", items:[
+          ["Beim Halo-Effekt überstrahlt ein einzelnes stark auffälliges Merkmal alle übrigen Beurteilungskriterien.",true,"Beurteilungsfehler","Wirkt sowohl positiv als auch negativ (Horn-Effekt)."],
+          ["Gegen die Tendenz zur Mitte helfen gerade Skalen (z. B. 4 oder 6 Stufen) und konkrete Verhaltensanker.",true,"Beurteilung","Verhindert die bequeme mittlere Ausweichkategorie."],
+          ["Die WWW-Feedbackregel lautet: 1. Wahrnehmung, 2. Wirkung (Ich-Botschaft), 3. Wunsch.",true,"Feedback","Konkret, verhaltensbezogen und ohne Du-Vorwürfe."],
+          ["Ab Stufe 4–6 nach Glasl (Win-Lose: Koalitionen, Gesichtsverlust, Drohungen) wird externe Hilfe bzw. Mediation nötig.",true,"Glasl-Modell","Stufen 1–3 = Win-Win; 4–6 = Win-Lose; 7–9 = Lose-Lose."],
+          ["Beim Recency-Effekt prägt ausschließlich der allererste Eindruck aus der Probezeit das gesamte Urteil.",false,"Beurteilungsfehler","Das ist der Primacy-Effekt! Recency = zeitlich letzter Eindruck."],
+          ["Das Führen des Ausbildungsnachweises (Berichtsheft) muss der Azubi grundsätzlich zu Hause in der Freizeit erledigen.",false,"§ 14 Abs. 2 BBiG","Der Azubi hat Anspruch darauf, ihn während der Ausbildungszeit zu führen."],
+          ["Ein einmaliger heftiger Streit zwischen zwei Azubis erfüllt bereits die wissenschaftliche Definition von Mobbing.",false,"Leymann","Mobbing erfordert Systematik, Wiederholung (mind. 1×/Wo.) und Dauer (ca. 6 Mon.)."]
+        ]},
+        { id:"ms15", hf:3, title:"Probezeit, Abmahnung & Kündigung", prompt:"Welche Aussagen zu Probezeit, Abmahnung und Kündigung nach § 22 BBiG sind korrekt?", items:[
+          ["Die Probezeit beträgt zwingend mindestens 1 Monat und höchstens 4 Monate.",true,"§ 20 BBiG","Keine 6 Monate wie im allgemeinen Arbeitsrecht!"],
+          ["Nach der Probezeit kann der Ausbildende nicht mehr ordentlich kündigen, sondern nur fristlos aus wichtigem Grund.",true,"§ 22 Abs. 2 Nr. 1 BBiG","Besonderer Bestandsschutz für Auszubildende."],
+          ["Eine Kündigung aus wichtigem Grund ist unwirksam, wenn die Tatsachen länger als 2 Wochen bekannt sind.",true,"§ 22 Abs. 4 BBiG","Strenge 2-Wochen-Ausschlussfrist."],
+          ["Der Azubi darf nach der Probezeit mit 4-Wochen-Frist kündigen, wenn er die Ausbildung aufgibt oder den Beruf wechselt.",true,"§ 22 Abs. 2 Nr. 2 BBiG","Nicht jedoch für einen bloßen Betriebswechsel im selben Beruf!"],
+          ["Während der Probezeit darf einer schwangeren Auszubildenden wegen § 22 Abs. 1 BBiG jederzeit gekündigt werden.",false,"§ 17 MuSchG","Absolutes Kündigungsverbot gilt ab Tag 1 auch in der Probezeit!"],
+          ["Bei einer fristlosen Kündigung hat der Betriebsrat nach § 102 BetrVG eine Woche Zeit zur Stellungnahme.",false,"§ 102 Abs. 2 BetrVG","Bei außerordentlicher (fristloser) Kündigung beträgt die Frist nur 3 Tage."],
+          ["Eine Abmahnung ist auch ohne konkrete Datums-/Sachverhaltsangabe und ohne Kündigungsandrohung voll wirksam.",false,"Arbeitsrecht","Ohne konkrete Rüge und Warnfunktion liegt nur eine bloße Ermahnung vor."]
+        ]},
+
+        // --- HF 4 & DQR (ms16–ms20) ---
+        { id:"ms16", hf:4, title:"Prüfungszulassung (§§ 43–46 BBiG)", prompt:"Welche Aussagen zur Zulassung zur Abschlussprüfung treffen zu?", items:[
+          ["Zur regulären Zulassung zählen Ausbildungszeit (max. 2 Mon. Rest), ZP/AP1-Teilnahme, Berichtsheft und Vertragseintragung.",true,"§ 43 Abs. 1 BBiG","Alle vier formalen Voraussetzungen."],
+          ["Hält die IHK-Verwaltung die Zulassungsvoraussetzungen für nicht gegeben, entscheidet zwingend der Prüfungsausschuss.",true,"§ 46 Abs. 1 S. 2 BBiG","Die Verwaltung darf nicht allein ablehnen!"],
+          ["Bei der Externenprüfung muss grundsätzlich das 1,5-Fache der regulären Ausbildungszeit an Berufspraxis nachgewiesen werden.",true,"§ 45 Abs. 2 BBiG","Bei einem 3-jährigen Beruf also 4,5 Jahre."],
+          ["Die vorzeitige Zulassung (§ 45 Abs. 1 BBiG) beantragt der Azubi bei überdurchschnittlichen Leistungen (< 2,5) nach Anhörung von Betrieb und Schule.",true,"§ 45 Abs. 1 BBiG","Im Gegensatz zu § 8 Abs. 1 kein gemeinsamer Antrag nötig."],
+          ["Die Teilnahme an der klassischen Zwischenprüfung ist nur wirksam, wenn mindestens Note 4 erreicht wurde.",false,"§§ 43, 48 BBiG","Es zählt allein die Teilnahme, nicht die Note."],
+          ["Gegen eine Ablehnung der Prüfungszulassung klagt der Azubi vor dem Arbeitsgericht.",false,"§ 46 BBiG / VwGO","Prüfungszulassung ist ein Verwaltungsakt → Verwaltungsgericht!"],
+          ["Besteht ein Azubi eine freiwillige Zusatzqualifikation (§ 49 BBiG) nicht, gilt die gesamte Abschlussprüfung als nicht bestanden.",false,"§ 49 BBiG","Zusatzqualifikationen werden getrennt geprüft und bescheinigt."]
+        ]},
+        { id:"ms17", hf:4, title:"Prüfungen, Freistellung & Ausschuss", prompt:"Welche Aussagen zu Prüfungsdurchführung, Freistellung und Wiederholung sind richtig?", items:[
+          ["Alle Azubis (auch Volljährige) erhalten bezahlte Freistellung am Arbeitstag unmittelbar vor der schriftlichen Abschlussprüfung.",true,"§ 15 Abs. 1 Nr. 5 BBiG","Ohne Anrechnung auf den Urlaub."],
+          ["Eine nicht bestandene Abschlussprüfung darf zweimal wiederholt werden (insgesamt 3 Versuche).",true,"§ 37 Abs. 1 BBiG","Bestandene Teile sind auf Antrag anrechenbar."],
+          ["Der Prüfungsausschuss besteht aus mind. 3 Mitgliedern (AG + AN in gleicher Zahl + mind. 1 Berufsschullehrkraft).",true,"§ 40 Abs. 2 BBiG","Ehrenamtliche, unabhängige Besetzung."],
+          ["Bei der gestreckten Abschlussprüfung zählt Teil 1 gewichtet zur Endnote und kann nicht isoliert vor Teil 2 wiederholt werden.",true,"§ 44 BBiG","Teil 1 und Teil 2 bilden eine einheitliche Prüfung."],
+          ["Auszubildende müssen die IHK-Prüfungsgebühr hälftig aus ihrer Ausbildungsvergütung bezahlen.",false,"§ 37 Abs. 4 BBiG","Die Abschlussprüfung ist für Azubis gebührenfrei."],
+          ["Ein Nachteilsausgleich (§ 65 BBiG) senkt die fachlichen Anforderungen ab und wird auf dem Zeugnis vermerkt.",false,"§ 65 BBiG","Gleiche Fachanforderung und strenges Vermerkverbot im Zeugnis!"],
+          ["Bei einem Täuschungsversuch schließt die Prüfungsaufsicht den Prüfling sofort endgültig von allen Versuchen aus.",false,"Prüfungsordnung","Aufsicht protokolliert; nur der Prüfungsausschuss entscheidet."]
+        ]},
+        { id:"ms18", hf:4, title:"Beendigung, Verlängerung & Übernahme", prompt:"Welche Aussagen zu Beendigung, Verlängerung und Übernahme treffen zu?", items:[
+          ["Besteht der Azubi vor Vertragsablauf, endet das Ausbildungsverhältnis am Tag der Ergebnisbekanntgabe durch den Prüfungsausschuss.",true,"§ 21 Abs. 2 BBiG","Nicht erst mit Posteingang des Zeugnisses."],
+          ["Bei Nichtbestehen verlängert sich das Verhältnis auf Verlangen des Azubis bis zur nächsten Wiederholungsprüfung (max. 1 Jahr).",true,"§ 21 Abs. 3 BBiG","Einseitiges Gestaltungsrecht des Auszubildenden."],
+          ["Arbeitet der Azubi nach bestandener Prüfung mit Wissen des Betriebs ohne Absprache weiter, entsteht sofort ein unbefristetes Arbeitsverhältnis.",true,"§ 24 BBiG","Stillschweigende Weiterbeschäftigung."],
+          ["JAV-Mitglieder können innerhalb der letzten 3 Monate vor Ausbildungsende schriftlich ihre unbefristete Übernahme verlangen.",true,"§ 78a Abs. 2 BetrVG","Schutz der jungen Interessenvertreter."],
+          ["Die 3-monatige Pflicht zur frühzeitigen Arbeitsuchendmeldung bei der Agentur für Arbeit gilt zwingend auch für betriebliche Azubis.",false,"§ 38 Abs. 1 S. 2 SGB III","Ausdrückliche gesetzliche Ausnahme für betriebliche Ausbildungen!"],
+          ["Der Ausbildungsbetrieb kann das Verlängerungsverlangen nach § 21 Abs. 3 BBiG wegen schlechter Leistungen ablehnen.",false,"§ 21 Abs. 3 BBiG","Der Betrieb hat kein Ablehnungsrecht."],
+          ["Eine verbindliche Übernahmevereinbarung darf bereits am ersten Ausbildungstag wirksam unterschrieben werden.",false,"§ 12 Abs. 1 S. 2 BBiG","Frühestens innerhalb der letzten 6 Monate der Ausbildung!"]
+        ]},
+        { id:"ms19", hf:4, title:"Ausbildungszeugnis (§ 16 BBiG)", prompt:"Welche Aussagen zum betrieblichen Ausbildungszeugnis sind rechtlich zutreffend?", items:[
+          ["Bei jeder Beendigung der Ausbildung hat der Ausbildende ein einfaches Zeugnis auszustellen; ein qualifiziertes auf Verlangen des Azubis.",true,"§ 16 Abs. 1 & 2 BBiG","Gilt auch bei vorzeitigem Abbruch oder Nichtbestehen."],
+          ["Seit 01.01.2025 ist die elektronische Form (§ 126a BGB) beim Zeugnis nur mit Einwilligung des Auszubildenden zulässig.",true,"§ 16 Abs. 1 S. 2 BBiG","Ohne Einwilligung zwingend Papier mit Originalunterschrift."],
+          ["Die Formel „stets zu unserer vollen Zufriedenheit“ entspricht der Note 2 (gut).",true,"Zeugnissprache","Note 1 wäre „stets zu unserer vollsten Zufriedenheit“."],
+          ["Nach BAG-Rechtsprechung besteht kein gesetzlicher Rechtsanspruch auf eine Dankes- und Wunschformel.",true,"BAG 9 AZR 227/11","Ausdruck persönlicher Empfindungen."],
+          ["Das IHK-Prüfungszeugnis ersetzt bei bestandener Prüfung das betriebliche Ausbildungszeugnis nach § 16 BBiG.",false,"§§ 16, 37 BBiG","Beide Zeugnisse sind völlig eigenständig auszustellen."],
+          ["Will der Azubi eine bessere Note als „befriedigend“ (Note 3) einklagen, trägt der Betrieb die Beweislast.",false,"BAG-Rechtsprechung","Besser als 3 beweist der Azubi; schlechter als 3 beweist der Betrieb."],
+          ["In der Verhaltensformel sollten Kollegen immer vor Vorgesetzten genannt werden.",false,"Zeugnissprache","Korrekte Reihenfolge: Vorgesetzte → Kollegen → Kunden!"]
+        ]},
+        { id:"ms20", hf:4, title:"DQR 1–8 & BBiG-Fortbildungsstufen", prompt:"Welche Aussagen zum Deutschen Qualifikationsrahmen (DQR 1–8) und §§ 53b–53d BBiG stimmen?", items:[
+          ["2-jährige duale Berufsausbildungen liegen auf DQR 3, 3- und 3,5-jährige duale Ausbildungen auf DQR 4.",true,"DQR 3 & 4","Abitur/FHR liegen ebenfalls auf DQR 4."],
+          ["Die drei BBiG-Fortbildungsstufen entsprechen DQR 5 (§ 53b, mind. 400 Std.), DQR 6 (§ 53c, 1.200 Std.) und DQR 7 (§ 53d, 1.600 Std.).",true,"§§ 53b–53d BBiG","Berufsspezialist → Bachelor Prof. → Master Prof."],
+          ["Der „Staatlich geprüfte Betriebswirt“ (Fachschule) liegt auf DQR 6, der „Geprüfte Betriebswirt (BBiG/HwO)“ auf DQR 7.",true,"DQR 6 vs. 7","Beliebte AEVO-Falle!"],
+          ["Der DQR ist ein Transparenzinstrument ohne unmittelbare tarif- oder arbeitsrechtliche Bindungswirkung.",true,"DQR-Handbuch","Gleichwertig, aber nicht gleichartig."],
+          ["Die AEVO-Prüfung (AdA-Schein) ist offiziell dem DQR-Niveau 5 zugeordnet.",false,"AEVO / DQR","Die AEVO ist eine Eignungsprüfung und hat KEINE eigene DQR-Stufe."],
+          ["Der Master Professional nach § 53d BBiG liegt gemeinsam mit der Promotion auf DQR-Niveau 8.",false,"DQR 7 vs. 8","Master Professional = DQR 7; DQR 8 = Promotion/Doktorat."],
+          ["Reine IHK-Zertifikatslehrgänge ab 60 Stunden erhalten automatisch DQR-Niveau 5.",false,"DQR-Zuordnung","Nur öffentlich-rechtlich geregelte Abschlüsse erhalten eine DQR-Stufe."]
+        ]}
+      ];
+
+      /* =====================================================================
+         3. FEATURE 2 DATEN: 20 DYNAMISCHE TEXT-MINENFELDER (5 PRO HF)
+            Jedes Dokument: 7 Textstücke (parts) + 6 Slots [[ok, err, law, why], ...]
+         ===================================================================== */
+      const MINE_DOCS = [
+        // --- HF 1 (m1–m5) ---
+        { id:"m1", hf:1, title:"Eignungsprüfung Ausbildungsbetrieb & Personal", docType:"INTERNER PRÜFBERICHT · HF 1",
+          parts:["Prüfvermerk zur Ausbildungsfähigkeit unseres Betriebs: Gemäß § 27 BBiG muss unsere Ausbildungsstätte nach Art und Einrichtung geeignet sein und ein angemessenes Verhältnis von Azubis zu Fachkräften aufweisen; fehlende Teilinhalte können "," ausgeglichen werden. Vertragspartner des Azubis ist rechtlich ",". Für die praktische Durchführung bestellen wir Frau Weber als Ausbilderin, die sowohl "," als auch fachlich geeignet sein muss. Zur fachlichen Eignung gehören berufliche Fertigkeiten sowie ",". In den Fachabteilungen dürfen erfahrene Fachkräfte ohne AEVO ",". Stellt die IHK behebbare Eignungsmängel fest, setzt sie eine Frist; bei Nichtbehebung erfolgt eine Untersagung durch ","."],
+          slots:[
+            ["durch Verbund- oder überbetriebliche Maßnahmen","nur durch Verkürzung der Ausbildungsdauer","§ 27 Abs. 2 BBiG","Fehlende Inhalte werden durch Maßnahmen außerhalb der Stätte ausgeglichen."],
+            ["der Ausbildende (unser Betrieb)","ausschließlich die bestellte Ausbilderin","§ 28 BBiG","Vertragspartner ist stets der Ausbildende (Betrieb)."],
+            ["persönlich geeignet (§ 29 BBiG)","mindestens 30 Jahre alt","§ 29 BBiG","Es gibt keine 30-Jahres-Altersgrenze, sondern persönliche Eignung."],
+            ["die berufs- und arbeitspädagogische Eignung (AEVO)","mindestens 5 Jahre Führungserfahrung","§ 30 Abs. 1 BBiG","Fachliche Eignung = Berufliche Qualifikation + AEVO."],
+            ["unter Verantwortung der Ausbilderin mitwirken","keinerlei Ausbildungsinhalte vermitteln","§ 28 Abs. 3 BBiG","Ausbildungsbeauftragte ohne AEVO dürfen unter Ausbilderverantwortung mitwirken."],
+            ["die nach Landesrecht zuständige Behörde","die IHK-Geschäftsführung selbst per Bußgeldbescheid","§§ 32, 33 BBiG","Die IHK berät/setzt Fristen (§ 32), die Landesbehörde untersagt (§ 33)."]
+          ]
+        },
+        { id:"m2", hf:1, title:"Interne Kosten-Nutzen-Analyse & Planung", docType:"GESCHÄFTSFÜHRUNGS-VORLAGE · HF 1",
+          parts:["Kalkulation des neuen Ausbildungsjahrgangs: Zur Ermittlung der betrieblichen Nettokosten ziehen wir von den Bruttokosten "," ab. Den größten Posten der Bruttokosten bilden erfahrungsgemäß ",". Wenn unsere nebenamtlichen Ausbilder Unterweisungen statt Kundenaufträgen durchführen, entstehen kalkulatorische ",". Die laufenden Kosten der staatlichen Berufsschule werden "," getragen. Ein wesentlicher Nutzen eigener Ausbildung liegt in ",". Nach Abschluss der dualen Ausbildung besteht für unseren Betrieb nach dem BBiG ","."],
+          slots:[
+            ["die produktiven Erträge der Auszubildenden","die gesetzliche Gewerbesteuer","BIBB-Kostenmodell","Nettokosten = Bruttokosten minus produktive Erträge der Azubis."],
+            ["die Personalkosten der Auszubildenden","die IHK-Prüfungsgebühren","Personalwirtschaft","Vergütung + SV-Beiträge der Azubis sind der größte Kostenblock."],
+            ["Opportunitätskosten (entgangener Deckungsbeitrag)","sofortige steuerliche Verlustvorträge","Betriebswirtschaft","Opportunitätskosten = entgangener Nutzen der nicht gewählten Alternative."],
+            ["aus öffentlichen Mitteln (Länder und Kommunen)","vollständig von den Ausbildungsbetrieben","Schulrecht","Staatliche Berufsschulen sind öffentlich finanziert."],
+            ["geringeren Rekrutierungskosten und geringerem Fehlbesetzungsrisiko","der Befreiung von der Sozialversicherungspflicht","Personalwirtschaft","Screening-Effekt senkt Fehlbesetzungen; SV-Pflicht besteht voll."],
+            ["keine gesetzliche Übernahmepflicht","eine zwingende 12-monatige Übernahmepflicht","§ 21 Abs. 1 BBiG","Das BBiG kennt keinen allgemeinen Übernahmezwang."]
+          ]
+        },
+        { id:"m3", hf:1, title:"Ausbildungsordnung, KMK & IHK-Ausschüsse", docType:"RECHTSNOTIZ · HF 1",
+          parts:["Grundlagen unseres neuen Ausbildungsberufs: Die bundeseinheitliche Ausbildungsordnung wird "," erlassen. Sie legt zwingend die fünf Mindestinhalte Bezeichnung, Dauer, Ausbildungsberufsbild, "," und Prüfungsanforderungen fest. Die Regeldauer soll nach § 5 BBiG nicht mehr als drei und "," betragen. Der korrespondierende schulische Rahmenlehrplan wird "," beschlossen. Im Berufsbildungsausschuss (BBiA) der IHK sitzen je sechs Arbeitgeber- und Arbeitnehmervertreter sowie sechs Berufsschullehrkräfte ",". Kommt es später zu einem Rechtsstreit aus dem Ausbildungsverhältnis, muss ein bestehender IHK-Schlichtungsausschuss "," angerufen werden."],
+          slots:[
+            ["vom zuständigen Bundesministerium","von der örtlichen IHK-Vollversammlung","§ 4 Abs. 2 BBiG","Ausbildungsordnungen erlässt das Bundesministerium (Bundesrecht)."],
+            ["Ausbildungsrahmenplan","betrieblichen Durchlaufplan","§ 5 Abs. 1 BBiG","Der Ausbildungsrahmenplan ist Teil der AO, der betriebliche Plan nicht."],
+            ["nicht weniger als zwei Jahre","nicht weniger als ein Jahr","§ 5 Abs. 1 Nr. 2 BBiG","Regeldauer im BBiG: 2 bis 3 Jahre (Ausnahme 3,5 J.)."],
+            ["von der Kultusministerkonferenz (KMK)","vom Bundesinstitut für Berufsbildung (BIBB)","KMK / Länderhoheit","Rahmenlehrpläne beschließt die KMK."],
+            ["mit beratender Stimme","mit doppeltem Stimmrecht","§ 77 Abs. 1 BBiG","Lehrkräfte haben im BBiA eine beratende Stimme."],
+            ["zwingend vor einer Arbeitsgerichtsklage (kostenfrei)","erst nach einem Urteil des Arbeitsgerichts","§ 111 Abs. 2 ArbGG","Ohne vorherige Schlichtung ist die Arbeitsgerichtsklage unzulässig."]
+          ]
+        },
+        { id:"m4", hf:1, title:"Verbundausbildung, EQ & AsA flex", docType:"FÖRDER-KONZEPT · HF 1",
+          parts:["Konzept zur Fachkräftesicherung: Bewerbern mit Startschwierigkeiten bieten wir vorab eine betriebliche Einstiegsqualifizierung (EQ) über "," an, bei der die Agentur für Arbeit die Vergütung und einen SV-Pauschbetrag bezuschusst. Eine erfolgreiche EQ kann auf eine anschließende Ausbildung "," angerechnet werden. Drohen während der Ausbildung Lern- oder Leistungsprobleme, nutzen wir die Assistierte Ausbildung flexibel (AsA flex), die "," unterstützt und "," ist. Um einzelne fehlende Inhalte im eigenen Betrieb abzudecken, nutzen wir im Modell „Leitbetrieb mit Partnerbetrieben“ Kooperationen, wobei "," Vertragspartner bleibt. Für Jugendliche unter 18 Jahren gilt im dualen System grundsätzlich der ","."],
+          slots:[
+            ["4 bis 12 Monate","18 bis 24 Monate","§ 54a SGB III","EQ dauert 4 bis 12 Monate (seit 2024 ab 4 Monaten möglich)."],
+            ["auf gemeinsamen Antrag bei der IHK","gesetzlich überhaupt nicht","§ 8 Abs. 1 BBiG","Vorkenntnisse aus der EQ sind auf Antrag anrechenbar (oft bis 6 Mon.)."],
+            ["sowohl den Azubi als auch unseren Betrieb","ausschließlich die Berufsschule","§ 75a SGB III","AsA flex stabilisiert Azubi UND Betrieb."],
+            ["über die Agentur für Arbeit kostenlos","vom Betrieb mit 250 € monatlich zu bezahlen","§ 75a SGB III","AsA flex ist für Betrieb und Azubi kostenfrei."],
+            ["der Leitbetrieb (Stammbetrieb)","jeder Partnerbetrieb anteilig","§ 27 Abs. 2 BBiG","Der Leitbetrieb bleibt alleiniger rechtlicher Ausbildender."],
+            ["Ausschließlichkeitsgrundsatz (nur anerkannte Berufe)","Grundsatz der freien Anlernausbildung","§ 4 Abs. 2 & 3 BBiG","Unter 18 darf grundsätzlich nur in anerkannten Berufen ausgebildet werden."]
+          ]
+        },
+        { id:"m5", hf:1, title:"Teilzeitberufsausbildung & Verkürzung", docType:"PERSONAL-MEMO · HF 1",
+          parts:["Prüfung eines Antrags auf Teilzeitberufsausbildung (§ 7a BBiG): Seit 2020 steht Teilzeit "," offen, sofern sich Betrieb und Azubi vertraglich einigen. Die tägliche oder wöchentliche betriebliche Ausbildungszeit darf um höchstens "," gekürzt werden. Entsprechend verlängert sich die Gesamtdauer, höchstens jedoch auf ",". Die Berufsschulzeit wird dabei ",". Die Mindestausbildungsvergütung darf nach § 17 Abs. 5 BBiG "," gekürzt werden. Möchten wir stattdessen wegen Abiturs nach § 8 Abs. 1 BBiG verkürzen, stellen "," den Antrag bei der IHK."],
+          slots:[
+            ["allen Auszubildenden (ohne besonderen Grund)","ausschließlich alleinerziehenden Eltern","§ 7a Abs. 1 BBiG","Kein besonderes berechtigtes Interesse mehr erforderlich."],
+            ["50 Prozent","25 Prozent","§ 7a Abs. 1 S. 3 BBiG","Maximal 50 % Kürzung der betrieblichen Ausbildungszeit."],
+            ["das 1,5-Fache der regulären Ausbildungsdauer","das Doppelte der regulären Ausbildungsdauer","§ 7a Abs. 2 BBiG","Gedeckelt bei 1,5-facher Regeldauer (3 J. → max. 4,5 J.)."],
+            ["nicht gekürzt (sie bleibt bei 100 %)","ebenfalls automatisch um 50 % gekürzt","§ 7a BBiG","Die Kürzung betrifft nur die betriebliche Ausbildungszeit."],
+            ["entsprechend dem Anteil der verkürzten Arbeitszeit","auf null Euro pauschal","§ 17 Abs. 5 BBiG","Anteilige Kürzung entsprechend der Arbeitszeit ist zulässig."],
+            ["Ausbildender und Auszubildender gemeinsam","der Ausbildende allein ohne den Azubi","§ 8 Abs. 1 BBiG","§ 8 Abs. 1 BBiG erfordert einen gemeinsamen Antrag."]
+          ]
+        },
+
+        // --- HF 2 (m6–m10) ---
+        { id:"m6", hf:2, title:"Stellenausschreibung & Bewerbungsleitfaden", docType:"RECRUITING-RICHTLINIE · HF 2",
+          parts:["Leitfaden für die Azubi-Auswahl: Unsere Stellenausschreibung wird nach § 11 AGG "," formuliert. Bei einem Verstoß gegen das AGG hat ein abgelehnter Bewerber ",". Im Vorstellungsgespräch sind Fragen nach Schwangerschaft oder Religion unzulässig; antwortet ein Bewerber darauf falsch, gilt ",". Laden wir Bewerber zum Gespräch ein, müssen wir notwendige Fahrtkosten erstatten, sofern wir dies ",". Nach einer Absage werden die Bewerberdaten nach DSGVO in der Regel nach "," gelöscht. Möchten wir Unterlagen länger in einem Talentpool speichern, benötigen wir ","."],
+          slots:[
+            ["geschlechtsneutral (m/w/d) und altersneutral","gezielt für „junge, dynamische Bewerber unter 20“","§§ 1, 11 AGG","Altersangaben und fehlendes (m/w/d) sind AGG-Verstöße."],
+            ["keinen Einstellungsanspruch, aber ggf. Entschädigungsanspruch","einen automatischen Anspruch auf Einstellung","§ 15 Abs. 6 AGG","Kein Kontrahierungszwang, aber Geldentschädigung (Frist: 2 Mon.)."],
+            ["das Recht zur Lüge (keine Anfechtung möglich)","arglistige Täuschung mit sofortiger Anfechtung","AGG / PersR","Auf unzulässige Fragen darf straffrei falsch geantwortet werden."],
+            ["nicht vorab in der Einladung ausdrücklich ausgeschlossen haben","nach dem Gespräch mündlich ablehnen","§ 670 BGB","Ausschluss der Kostenübernahme muss VORAB in der Einladung stehen."],
+            ["3 bis 6 Monaten (wegen möglicher AGG-Fristen)","10 Jahren wegen steuerlicher Aufbewahrungspflicht","Art. 6 DSGVO / § 15 AGG","Zweckbindung: Löschung nach Ablauf der AGG-Fristen."],
+            ["eine ausdrückliche, freiwillige Einwilligung des Bewerbers","keine weitere Information des Bewerbers","Art. 6 Abs. 1 lit. a DSGVO","Zweckänderung (Talentpool) erfordert eine Einwilligung."]
+          ]
+        },
+        { id:"m7", hf:2, title:"Berufsausbildungsvertrag (Stand 2025)", docType:"VERTRAGSENTWURF · HF 2",
+          parts:["Entwurf Berufsausbildungsvertrag (2025): Die Niederschrift der wesentlichen Vertragsinhalte darf seit 01.01.2025 "," abgefasst und muss spätestens vor Beginn übermittelt werden. Die Probezeit vereinbaren wir mit ",". Die Ausbildungsvergütung orientiert sich an der MiAV (Aufschläge +18 % im 2. LJ, "," im 3. LJ) und ist spätestens "," fällig. Eine Vertragsklausel, die den Azubi bei Abbruch zur Zahlung einer Ausbildungsentschädigung verpflichtet, ist ",". Da der Bewerber 17 Jahre alt ist, benötigt der Vertrag ","."],
+          slots:[
+            ["in Textform (§ 126b BGB, z. B. PDF/E-Mail)","nur in strenger Schriftform mit Notar","§ 11 Abs. 1 BBiG","Seit 01.01.2025 (BEG IV) genügt Textform für § 11 BBiG!"],
+            ["höchstens 4 Monaten (mind. 1 Monat)","6 Monaten wie im allgemeinen Arbeitsrecht","§ 20 BBiG","Probezeit im BBiG: zwingend 1 bis 4 Monate."],
+            ["+35 Prozent","+25 Prozent","§ 17 Abs. 2 BBiG","MiAV-Staffel: +18 % (2. LJ), +35 % (3. LJ), +40 % (4. LJ)."],
+            ["am letzten Arbeitstag des laufenden Monats","am 15. des Folgemonats","§ 18 Abs. 2 BBiG","Vergütung ist spätestens am letzten Arbeitstag des Monats fällig."],
+            ["nichtig (§ 12 Abs. 2 Nr. 1 BBiG)","wirksam ab dem 2. Ausbildungsjahr","§ 12 BBiG","Entschädigungen und Vertragsstrafen sind im BBiG nichtig."],
+            ["die Zustimmung der gesetzlichen Vertreter (Eltern)","keine Elternunterschrift wegen § 113 BGB","§§ 106–108 BGB","§ 113 BGB gilt NICHT für Ausbildungsverträge!"]
+          ]
+        },
+        { id:"m8", hf:2, title:"Dienst- & Pausenplan für 16-jährigen Azubi", docType:"SCHICHTPLAN-PRÜFUNG · HF 2",
+          parts:["Einsatzplan für unseren 16-jährigen Azubi (Gastgewerbe): Die reguläre Höchstarbeitszeit beträgt "," täglich und max. 40 Stunden wöchentlich. Bei einer geplanten Arbeitszeit von 7,5 Stunden stehen ihm mindestens "," Ruhepause zu; länger als 4,5 Stunden ohne Pause darf er nicht arbeiten. Zwischen zwei Schichten liegen mindestens "," ununterbrochene Freizeit. Im Gastgewerbe darf der 16-Jährige ausnahmsweise bis "," beschäftigt werden. Sein gesetzlicher Mindesturlaub (zu Jahresbeginn 16 J., 6-Tage-Woche) beträgt ",". Vor Arbeitsaufnahme muss seine ärztliche Erstuntersuchung vorliegen, die höchstens "," alt sein darf."],
+          slots:[
+            ["8 Stunden","9 Stunden","§ 8 Abs. 1 JArbSchG","Regulär max. 8 Std./Tag, 40 Std./Woche."],
+            ["60 Minuten","30 Minuten","§ 11 Abs. 1 JArbSchG","Bei > 6 Std. Arbeitszeit stehen Jugendlichen mind. 60 Min. Pause zu."],
+            ["12 Stunden","11 Stunden","§ 13 JArbSchG","Jugendliche haben Anspruch auf mind. 12 Std. Freizeit (Erwachsene: 11 Std.)."],
+            ["22:00 Uhr","24:00 Uhr","§ 14 Abs. 2 JArbSchG","Allgemein 20 Uhr; Gastgewerbe ab 16 J. bis 22 Uhr."],
+            ["27 Werktage","25 Werktage","§ 19 Abs. 2 JArbSchG","Alter am 01.01.: <16 J. = 30 WT, <17 J. (16 J.) = 27 WT, <18 J. = 25 WT."],
+            ["14 Monate","24 Monate","§ 32 Abs. 1 JArbSchG","Ohne max. 14 Monate alte Erstuntersuchung gilt Beschäftigungsverbot!"]
+          ]
+        },
+        { id:"m9", hf:2, title:"Anhörung Betriebsrat & JAV-Übernahme", docType:"BETRIEBSRATS-SCHREIBEN · HF 2",
+          parts:["Vorlage an den Betriebsrat (Betrieb mit 85 Beschäftigten): Vor der Einstellung unserer neuen Azubis holen wir gemäß § 99 BetrVG die Zustimmung des BR ein; schweigt der BR, gilt die Zustimmung nach "," als erteilt. Bei der Einführung eines neuen einheitlichen Beurteilungsbogens hat der BR ",". Vor einer späteren außerordentlichen (fristlosen) Kündigung eines Azubis muss der BR angehört werden und hat "," Zeit für Bedenken. Eine JAV kann in unserem Betrieb bestehen, weil ein Betriebsrat existiert und mind. "," Jugendliche oder Azubis beschäftigt sind. Wahlberechtigt zur JAV sind seit 2021 ",". Möchte ein JAV-Mitglied nach der Ausbildung übernommen werden, muss es dies schriftlich innerhalb "," verlangen."],
+          slots:[
+            ["einer Woche","vier Wochen","§ 99 Abs. 3 BetrVG","Zustimmungsfiktion nach 1 Woche bei personellen Einzelmaßnahmen."],
+            ["ein echtes Mitbestimmungsrecht (§ 94 Abs. 2 BetrVG)","nur ein unverbindliches Informationsrecht","§ 94 Abs. 2 BetrVG","Allgemeine Beurteilungsgrundsätze sind mitbestimmungspflichtig."],
+            ["drei Tage","eine Woche","§ 102 Abs. 2 S. 3 BetrVG","3 Tage bei fristloser Kündigung (1 Woche bei ordentlicher Kündigung)."],
+            ["fünf","zwanzig","§ 60 Abs. 1 BetrVG","JAV ab mind. 5 Jugendlichen (< 18) oder Azubis (wenn BR besteht)."],
+            ["alle Jugendlichen (< 18) und alle Azubis ohne Altersgrenze","nur Auszubildende unter 25 Jahren","§ 61 Abs. 1 BetrVG","2021 wurde die 25-Jahres-Grenze beim aktiven Wahlrecht abgeschafft."],
+            ["der letzten drei Monate vor Ausbildungsende","des letzten Jahres vor Ausbildungsende","§ 78a Abs. 2 BetrVG","Schriftliches Übernahmeverlangen in den letzten 3 Monaten vor Ende."]
+          ]
+        },
+        { id:"m10", hf:2, title:"Betrieblicher Ausbildungsplan & Auslandsaufenthalt", docType:"PLANUNGS-PROTOKOLL · HF 2",
+          parts:["Abstimmung zum Durchlaufplan: Grundlage unseres betrieblichen Ausbildungsplans ist ",". Er legt die sachliche und zeitliche Gliederung fest und ist ",". Werkzeuge und Werkstoffe (auch für die Abschlussprüfung) stellen wir dem Azubi "," zur Verfügung. Dem Azubi dürfen nach § 14 Abs. 3 BBiG nur Aufgaben übertragen werden, die ",". Für das 2. Lehrjahr planen wir einen Auslandsaufenthalt, der bei einem 3-jährigen Beruf maximal "," (1/4 der Dauer) umfassen darf. Da der Aufenthalt 10 Wochen dauert (länger als 8 Wochen), erstellen wir zusätzlich ","."],
+          slots:[
+            ["der Ausbildungsrahmenplan der Ausbildungsordnung","der schulische Rahmenlehrplan der KMK","§ 11 Abs. 1 Nr. 1 BBiG","Der betriebliche Plan basiert auf dem Ausbildungsrahmenplan."],
+            ["zwingender Bestandteil der Vertragsniederschrift","nur ein freiwilliger interner Aushang","§ 11 Abs. 1 Nr. 1 BBiG","Sachliche und zeitliche Gliederung gehört zur Vertragsniederschrift."],
+            ["kostenlos","gegen eine monatliche Werkzeugpauschale","§ 14 Abs. 1 Nr. 3 BBiG","Ausbildungsmittel sind zwingend kostenlos bereitzustellen."],
+            ["dem Ausbildungszweck dienen und körperlich angemessen sind","zur schnellen Gewinnsteigerung beitragen","§ 14 Abs. 3 BBiG","Verbot ausbildungsfremder Tätigkeiten."],
+            ["9 Monate","18 Monate","§ 2 Abs. 3 BBiG","Auslandsaufenthalt max. 1/4 der Ausbildungsdauer (36 / 4 = 9 Mon.)."],
+            ["einen mit der zuständigen Stelle (IHK) abgestimmten Plan","einen neuen ausländischen Arbeitsvertrag ohne deutsche Vergütung","§ 76 Abs. 3 BBiG","Über 8 Wochen Ausland → abgestimmter Plan mit IHK; Vertrag läuft weiter."]
+          ]
+        },
+
+        // --- HF 3 (m11–m15) ---
+        { id:"m11", hf:3, title:"Probezeit-Beurteilung & Verlängerungsnotiz", docType:"PERSONAL-AKTENNOTIZ · HF 3",
+          parts:["Vermerk nach 10 Wochen Probezeit (vertraglich 3 Monate): Da der Azubi 5 Wochen unverschuldet krank war, erhielt er Vergütungsfortzahlung nach § 19 BBiG "," für bis zu 6 Wochen. Die Probezeit verlängert sich wegen dieser Krankheit ",". Sollten wir uns in der Probezeit für eine Kündigung entscheiden, ist diese nach § 22 Abs. 1 BBiG "," möglich. Dennoch erfordert auch die Probezeitkündigung zwingend "," sowie die vorherige Anhörung ",". Wäre die Auszubildende schwanger, würde das Kündigungsverbot des § 17 MuSchG ","."],
+          slots:[
+            ["ab dem ersten Tag ohne 4-Wochen-Wartezeit","erst nach 4 Wochen Betriebszugehörigkeit","§ 19 Abs. 1 Nr. 2 BBiG","§ 19 BBiG verdrängt die 4-Wochen-Wartezeit des EntgFG."],
+            ["nur bei ausdrücklicher Vertragsklausel (bei Unterbrechung > 1/3)","kraft Gesetzes automatisch um exakt 5 Wochen","§ 20 BBiG / BAG","Keine automatische Verlängerung ohne vertragliche Vereinbarung!"],
+            ["jederzeit fristlos und ohne Angabe von Gründen","nur mit einer Frist von zwei Wochen","§ 22 Abs. 1 BBiG","In der Probezeit jederzeit ohne Frist und ohne Grund."],
+            ["die strenge Schriftform (Originalunterschrift)","nur eine einfache Textform per E-Mail","§ 22 Abs. 3 BBiG","Kündigungen erfordern IMMER strenge Schriftform!"],
+            ["des Betriebsrats (§ 102 BetrVG)","der zuständigen IHK","§ 102 BetrVG","Ohne vorherige BR-Anhörung ist die Kündigung unwirksam."],
+            ["bereits ab dem ersten Tag auch in der Probezeit gelten","erst nach Ablauf der Probezeit greifen","§ 17 MuSchG","Mutterschutz bricht § 22 Abs. 1 BBiG auch in der Probezeit!"]
+          ]
+        },
+        { id:"m12", hf:3, title:"Offizielle Abmahnung an einen Auszubildenden", docType:"ABMAHNUNGS-ENTWURF · HF 3",
+          parts:["Entwurf Abmahnung: Damit dieses Schreiben rechtlich als Abmahnung (und nicht bloß als Ermahnung) trägt, müssen wir das Fehlverhalten "," beschreiben (Hinweis-/Rügefunktion). Zudem fordern wir den Azubi klar zu künftigem vertragsgemäßem Verhalten auf und drohen ausdrücklich "," an (Warnfunktion). Da der Azubi unentschuldigt die Berufsschule geschwänzt hat, verletzt er seine Pflicht aus § 13 Nr. 2 BBiG; für diese Fehlzeit besteht ",". Der Azubi hat nach § 83 BetrVG das Recht auf Einsicht in seine Personalakte und darf ",". Bei einer späteren verhaltensbedingten Kündigung nach der Probezeit muss die Abmahnung "," gewesen sein. Eine pauschale Lohnkürzung als zusätzliche Vertragsstrafe ist ","."],
+          slots:[
+            ["konkret mit Datum, Uhrzeit und Sachverhalt","allgemein als „häufiges Fehlverhalten“ ohne Daten","Bestimmtheitsgebot","Pauschale Abmahnungen ohne konkrete Fakten sind unwirksam."],
+            ["arbeitsrechtliche Konsequenzen bis hin zur Kündigung","eine einmalige Ermahnung im Team","Warnfunktion","Ohne Kündigungsandrohung liegt nur eine bloße Ermahnung vor."],
+            ["kein Anspruch auf Ausbildungsvergütung","trotzdem voller Anspruch auf Vergütung","§ 13 Nr. 2 BBiG","Ohne Arbeit/Schule kein Lohn bei unentschuldigtem Fehlen."],
+            ["eine schriftliche Gegendarstellung zur Akte geben","die Abmahnung eigenmächtig aus der Akte entfernen","§ 83 Abs. 2 BetrVG","Einsichtsrecht und Recht auf Gegendarstellung."],
+            ["einschlägig (gleichartiges Fehlverhalten)","höchstens 24 Stunden alt","Arbeitsrecht","Nur einschlägige Abmahnungen stützen eine spätere Kündigung."],
+            ["nichtig (§ 12 Abs. 2 Nr. 2 BBiG)","im Ausbildungsvertrag zulässig","§ 12 Abs. 2 Nr. 2 BBiG","Vertragsstrafen sind im Berufsausbildungsverhältnis nichtig."]
+          ]
+        },
+        { id:"m13", hf:3, title:"Kündigungsschreiben nach der Probezeit", docType:"KÜNDIGUNGS-PRÜFUNG · HF 3",
+          parts:["Rechtsprüfung Kündigung im 2. Lehrjahr (nach Probezeit): Unser Betrieb kann dem Auszubildenden nach Ablauf der Probezeit ",". Eine außerordentliche Kündigung aus wichtigem Grund ist unwirksam, wenn die Tatsachen länger als "," bekannt sind. Das Kündigungsschreiben muss zwingend "," erfolgen und "," enthalten. Möchte umgekehrt der Auszubildende selbst mit 4 Wochen Frist kündigen, darf er dies nach § 22 Abs. 2 Nr. 2 BBiG nur, wenn er ",". Bei einem 17-jährigen Auszubildenden wird unsere Kündigung erst wirksam, wenn sie "," zugeht."],
+          slots:[
+            ["nur noch fristlos aus wichtigem Grund kündigen","ordentlich mit 4 Wochen Frist kündigen","§ 22 Abs. 2 Nr. 1 BBiG","Nach der Probezeit ist der Azubi für den Betrieb ordentlich unkündbar."],
+            ["zwei Wochen","vier Wochen","§ 22 Abs. 4 BBiG","Strenge 2-Wochen-Ausschlussfrist ab Kenntnis."],
+            ["in strenger Schriftform (Originalunterschrift)","in Textform per E-Mail (seit 2025)","§ 22 Abs. 3 BBiG","§ 22 Abs. 3 BBiG verlangt weiterhin zwingend Schriftform!"],
+            ["die konkreten Kündigungsgründe schriftlich","keine Gründe (nur auf Nachfrage)","§ 22 Abs. 3 BBiG","Ohne schriftliche Gründe ist die Kündigung nach PZ nichtig!"],
+            ["die Ausbildung aufgibt oder den Beruf wechselt","im selben Beruf den Ausbildungsbetrieb wechselt","§ 22 Abs. 2 Nr. 2 BBiG","Betriebswechsel im selben Beruf braucht einen Aufhebungsvertrag."],
+            ["den gesetzlichen Vertretern (Eltern)","dem Jugendlichen persönlich im Betrieb","§ 131 Abs. 2 BGB","Zugang muss bei Minderjährigen an die gesetzlichen Vertreter erfolgen."]
+          ]
+        },
+        { id:"m14", hf:3, title:"Unterweisungskonzept & Medienrecht", docType:"AEVO-KONZEPT · HF 3",
+          parts:["Unterweisungsentwurf (15 Min.): Unser Feinlernziel nach Mager formuliert ein "," (z. B. „montiert fehlerfrei“), die Bedingungen und den Beurteilungsmaßstab. Bei der 4-Stufen-Methode folgt auf Stufe 2 (Vormachen & Erklären) in Stufe 3 ",". Würden wir stattdessen die Leittextmethode einsetzen, wäre in Phase 3 (Entscheiden) "," zwingend nötig. In der praktischen AEVO-Prüfung (§ 4 Abs. 3 AEVO) beträgt die Gesamtdauer max. "," inklusive Fachgespräch. Für das Bestehen der AEVO-Prüfung müssen schriftlicher und praktischer Teil ",". Für fremde Grafiken aus dem Internet in unseren betrieblichen Handouts gilt § 60a UrhG ","."],
+          slots:[
+            ["beobachtbares Endverhalten","inneres Verb wie „versteht“ oder „kennt“","Robert Mager","Feinlernziele brauchen beobachtbare Handlungsverben."],
+            ["Nachmachen und Erklären lassen","Üben und Festigen ohne Erklärung","4-Stufen-Methode","Stufe 3: Azubi macht nach UND erklärt Was, Wie, Warum."],
+            ["das Fachgespräch zur Planfreigabe","die unkontrollierte Ausführung am Kunden","Leittextmethode","Phase 3 ist das Sicherheitsnetz vor der Ausführung."],
+            ["30 Minuten","45 Minuten","§ 4 Abs. 3 AEVO","Max. 15 Min. Praxis/Präsentation + ca. 15 Min. Fachgespräch = max. 30 Min."],
+            ["jeweils getrennt mit mindestens 50 Punkten bestanden werden","nur im gemeinsamen Durchschnitt 50 Punkte erreichen","§ 4 Abs. 4 AEVO","Kein Ausgleich zwischen schriftlichem und praktischem Teil!"],
+            ["nicht (gewerbliche Betriebe brauchen Lizenzen oder OER)","uneingeschränkt wie an öffentlichen Schulen","§ 60a UrhG","§ 60a UrhG privilegiert nur nicht-kommerzielle Bildungseinrichtungen."]
+          ]
+        },
+        { id:"m15", hf:3, title:"Konfliktgespräch, Beurteilung & Berichtsheft", docType:"FÜHRUNGS-PROTOKOLL · HF 3",
+          parts:["Nachbereitung des Beurteilungsgesprächs: Um den Beurteilungsfehler „Tendenz zur Mitte“ zu vermeiden, nutzen wir ",". Im Gespräch selbst bitten wir zuerst "," um eine Einschätzung, bevor der Ausbilder sein Fremdbild abgibt. Kritisches Feedback formulieren wir nach der WWW-Regel: Wahrnehmung, "," und Wunsch. Da der Azubi zuletzt starke Leistungen zeigte, achten wir darauf, nicht dem "," (Überbewertung des letzten Eindrucks) zu verfallen. Den Ausbildungsnachweis darf der Azubi nach § 14 Abs. 2 BBiG "," führen. Ein ordnungsgemäß geführtes Berichtsheft ist nach § 43 Abs. 1 Nr. 2 BBiG ","."],
+          slots:[
+            ["gerade Skalen (z. B. 4 Stufen) mit Verhaltensankern","ungerade 5er-Skalen ohne Beschreibung","Beurteilung","Gerade Skalen zwingen zur klaren Einordnung."],
+            ["den Auszubildenden (Selbsteinschätzung)","den Betriebsrat","Beurteilungsgespräch","Selbst- vor Fremdeinschätzung fördert Reflexion und Akzeptanz."],
+            ["Wirkung (als Ich-Botschaft)","Warnung (als Du-Vorwurf)","WWW-Regel","Wahrnehmung → Wirkung → Wunsch."],
+            ["Recency-Effekt (Nikolaus-Effekt)","Primacy-Effekt (Ersteindruck)","Beurteilungsfehler","Recency = letzter Eindruck dominiert; Primacy = erster Eindruck."],
+            ["während der betrieblichen Ausbildungszeit","ausschließlich zu Hause am Wochenende","§ 14 Abs. 2 BBiG","Gesetzliches Recht auf Führung während der Ausbildungszeit."],
+            ["eine zwingende Zulassungsvoraussetzung zur Abschlussprüfung","seit 2025 nur noch freiwillig","§ 43 Abs. 1 Nr. 2 BBiG","Ohne Berichtsheft droht die Nichtzulassung zur AP!"]
+          ]
+        },
+
+        // --- HF 4 & DQR (m16–m20) ---
+        { id:"m16", hf:4, title:"Antrag auf Prüfungszulassung (§§ 43–46)", docType:"PRÜFUNGS-ANMELDUNG · HF 4",
+          parts:["Prüfungsanmeldung zur IHK-Abschlussprüfung: Regulär zugelassen wird, wer die Ausbildungszeit zurückgelegt hat oder wessen Vertrag höchstens "," nach dem Prüfungstermin endet. Weitere Pflichtvoraussetzungen sind die Teilnahme an der Zwischenprüfung/AP1, das Berichtsheft sowie ",". Die Prüfungsgebühren der IHK trägt ",". Möchte ein sehr guter Azubi (Schnitt besser als 2,49) vorzeitig zugelassen werden, stellt "," den Antrag nach § 45 Abs. 1 BBiG (nach Anhörung von Betrieb & Berufsschule). Hält die IHK-Verwaltung die Zulassungsvoraussetzungen für NICHT erfüllt, entscheidet zwingend ",". Für eine Externenprüfung ohne Ausbildung (§ 45 Abs. 2 BBiG) ist grundsätzlich das "," der regulären Ausbildungszeit an Berufspraxis nötig."],
+          slots:[
+            ["zwei Monate","sechs Monate","§ 43 Abs. 1 Nr. 1 BBiG","2-Monats-Toleranz vor Vertragsende."],
+            ["die Eintragung im Ausbildungsverzeichnis","mindestens Note 3 in der Berufsschule","§ 43 Abs. 1 Nr. 3 BBiG","Berufsschulnoten sind keine reguläre Zulassungshürde."],
+            ["der Ausbildende (für Azubis gebührenfrei)","der Auszubildende zur Hälfte","§ 37 Abs. 4 BBiG","Prüfung ist für Azubis gebührenfrei."],
+            ["der Auszubildende selbst","zwingend nur der Ausbildungsbetrieb","§ 45 Abs. 1 BBiG","Eigenes Antragsrecht des Azubis nach Anhörung von Betrieb & Schule."],
+            ["der Prüfungsausschuss","die IHK-Sachbearbeitung endgültig allein","§ 46 Abs. 1 S. 2 BBiG","Ablehnung darf NUR der Prüfungsausschuss aussprechen!"],
+            ["1,5-Fache (bei 3 J. = 4,5 Jahre)","Doppelte (bei 3 J. = 6 Jahre)","§ 45 Abs. 2 BBiG","Externenprüfung erfordert das 1,5-Fache der Regelausbildungszeit."]
+          ]
+        },
+        { id:"m17", hf:4, title:"Qualifiziertes Ausbildungszeugnis (§ 16)", docType:"ZEUGNIS-ENTWURF · HF 4",
+          parts:["Prüfung Ausbildungszeugnis: Bei Beendigung der Ausbildung ist ein einfaches Zeugnis Pflicht; ein qualifiziertes Zeugnis erstellen wir ",". Seit 01.01.2025 darf das Zeugnis elektronisch (§ 126a BGB) erteilt werden, jedoch ",". Für eine glatte Note 2 (gut) wählen wir die Zufriedenheitsformel ",". In der Verhaltensbewertung nennen wir die Gruppen in der korrekten Reihenfolge: ",". Angaben zu Krankheitstagen oder Abmahnungen sind im Zeugnis ",". Nach ständiger Rechtsprechung des BAG besteht auf eine abschließende Dankes- und Wunschformel ","."],
+          slots:[
+            ["auf Verlangen des Auszubildenden","nur bei bestandener Abschlussprüfung","§ 16 Abs. 1 & 2 BBiG","Zeugnisanspruch gilt bei JEDER Beendigung; qualifiziert auf Verlangen."],
+            ["nur mit Einwilligung des Auszubildenden","jederzeit einseitig ohne Zustimmung","§ 16 Abs. 1 S. 2 BBiG","NEU 2025: Elektronische Form nur mit Einwilligung, sonst Papier!"],
+            ["„stets zu unserer vollen Zufriedenheit“","„zu unserer vollen Zufriedenheit“","Zeugnissprache","Ohne „stets“ rutscht die Formulierung auf Note 3 ab!"],
+            ["Vorgesetzte, Kollegen und Kunden","Kollegen, Vorgesetzte und Kunden","Zeugnissprache","Vorgesetzte an zweiter Stelle gilt als verdeckte Kritik."],
+            ["grundsätzlich unzulässig","zur Wahrheitspflicht zwingend aufzunehmen","Zeugnisrecht","Krankheiten, Abmahnungen und Geheimcodes sind tabu."],
+            ["kein gesetzlicher Rechtsanspruch","ein einklagbarer gesetzlicher Anspruch","BAG 9 AZR 227/11","Kein Rechtsanspruch auf Dankes- und Wunschformel."]
+          ]
+        },
+        { id:"m18", hf:4, title:"Nichtbestehen, Verlängerung & Übernahme", docType:"ABSCHLUSS-VERMERK · HF 4",
+          parts:["Regelungen zum Ausbildungsende: Besteht der Azubi die Prüfung vor Ablauf des Vertrags, endet das Ausbildungsverhältnis ",". Besteht er nicht, verlängert sich das Verhältnis "," bis zur nächsten Wiederholungsprüfung, höchstens jedoch um ein Jahr. Eine nicht bestandene Abschlussprüfung darf insgesamt "," wiederholt werden. Arbeitet der Azubi nach bestandener Prüfung mit Wissen des Betriebs weiter, ohne dass etwas vereinbart wurde, entsteht kraft Gesetzes ",". Die 3-monatige Pflicht zur frühzeitigen Arbeitsuchendmeldung bei der Agentur für Arbeit (§ 38 SGB III) gilt für betriebliche Ausbildungen ",". Nicht genommener Resturlaub bei Ausscheiden ist ","."],
+          slots:[
+            ["mit Bekanntgabe des Ergebnisses durch den Prüfungsausschuss","erst mit Erhalt des gedruckten Zeugnisses per Post","§ 21 Abs. 2 BBiG","Entscheidend ist der Tag der offiziellen Ergebnisbekanntgabe."],
+            ["auf Verlangen des Auszubildenden","nur mit schriftlicher Zustimmung des Betriebs","§ 21 Abs. 3 BBiG","Einseitiges Gestaltungsrecht des Azubis (max. 1 Jahr)."],
+            ["zweimal (insgesamt 3 Versuche)","einmal (insgesamt 2 Versuche)","§ 37 Abs. 1 BBiG","Max. 2 Wiederholungen = 3 Prüfungsversuche."],
+            ["ein unbefristetes Arbeitsverhältnis","ein auf 6 Monate befristeter Vertrag","§ 24 BBiG","Stillschweigende Weiterarbeit → sofort unbefristetes AV!"],
+            ["nicht (gesetzliche Ausnahme in § 38 Abs. 1 S. 2 SGB III)","zwingend (sonst 1 Woche Sperrzeit)","§ 38 Abs. 1 S. 2 SGB III","Betriebliche Ausbildungen sind von der 3-Monats-Frist ausgenommen!"],
+            ["finanziell abzugelten (§ 7 Abs. 4 BUrlG)","ersatzlos verfallen","§ 7 Abs. 4 BUrlG","Resturlaub, der wegen Ende nicht genommen wird, ist auszuzahlen."]
+          ]
+        },
+        { id:"m19", hf:4, title:"Karriere- & Fortbildungsberatung (DQR 1–8)", docType:"BERATUNGS-BOGEN · HF 4 & DQR",
+          parts:["Perspektivgespräch nach der Ausbildung: Während 2-jährige duale Ausbildungen auf DQR 3 liegen, erreicht unsere 3-jährige duale Ausbildung "," (gleichwertig neben dem Abitur). Die 1. BBiG-Fortbildungsstufe (§ 53b, Gepr. Berufsspezialist, mind. 400 Std.) liegt auf DQR 5. Meister, Fachwirte und der Bachelor Professional (§ 53c, mind. 1.200 Std.) liegen auf ",". Auf DQR-Niveau 7 stehen neben dem Hochschul-Master der Master Professional (§ 53d, mind. 1.600 Std.) sowie ",". Die Ausbildereignungsprüfung (AEVO) besitzt im DQR ",". Allein aus der DQR-Zuordnung entsteht für Meister ",". Finanziell unterstützt werden alle drei Fortbildungsstufen altersunabhängig durch ","."],
+          slots:[
+            ["DQR-Niveau 4","DQR-Niveau 5","DQR 4","3- und 3,5-jährige duale Ausbildungen = DQR 4."],
+            ["DQR-Niveau 6","DQR-Niveau 5","§ 53c BBiG / DQR 6","Meister, Fachwirt, Bachelor Prof. & Hochschul-Bachelor = DQR 6."],
+            ["der Geprüfte Betriebswirt (BBiG/HwO)","der Staatlich geprüfte Betriebswirt (Fachschule)","DQR 6 vs. 7","Fachschule (Staatl. gepr. BW) = DQR 6; Kammer-BW (BBiG/HwO) = DQR 7!"],
+            ["keine eigene DQR-Niveaustufe","automatisch DQR-Niveau 5","AEVO / DQR","AEVO ist eine Eignungsprüfung ohne eigene DQR-Stufe."],
+            ["kein unmittelbarer tarif- oder arbeitsrechtlicher Anspruch","ein einklagbarer Anspruch auf Bachelor-Tarif","DQR-Handbuch","DQR ist ein unverbindliches Transparenzinstrument."],
+            ["das Aufstiegs-BAföG (AFBG)","nur das normale Schüler-BAföG bis 25 Jahre","AFBG","Aufstiegs-BAföG fördert DQR 5–7 altersunabhängig."]
+          ]
+        },
+        { id:"m20", hf:4, title:"Gestreckte AP & Prüfungsfreistellung", docType:"PRÜFUNGS-LEITFADEN · HF 4",
+          parts:["Merkblatt zur Abschlussprüfung: Bei der gestreckten Abschlussprüfung ersetzt Teil 1 die klassische Zwischenprüfung, zählt gewichtet zur Endnote und kann bei schlechtem Ergebnis ",". Für die Prüfung selbst sowie am Arbeitstag unmittelbar vor "," sind alle Azubis (auch Volljährige!) bezahlt freizustellen. Diese Freistellung erfolgt ",". Der IHK-Prüfungsausschuss besteht aus mindestens "," Mitgliedern (AG, AN paritätisch + mind. 1 Berufsschullehrkraft). Bei behinderungsbedingtem Nachteilsausgleich (§ 65 BBiG) werden die äußeren Bedingungen angepasst, jedoch erfolgt "," im Zeugnis. Ein Prüfer, der zugleich der eigene Ausbilder des Prüflings ist, ","."],
+          slots:[
+            ["nicht isoliert vor Teil 2 wiederholt werden","sofort vor Teil 2 beliebig oft wiederholt werden","§ 44 BBiG","Teil 1 und Teil 2 bilden rechtlich EINE einheitliche Prüfung."],
+            ["der schriftlichen Abschlussprüfung","der praktischen Zwischenprüfung","§ 15 Abs. 1 Nr. 5 BBiG","Freistellung gilt am Arbeitstag direkt vor der schriftlichen AP."],
+            ["ohne Anrechnung auf den Erholungsurlaub","unter Abzug eines halben Urlaubstages","§ 15 / § 19 BBiG","Bezahlte Freistellung ohne Urlaubsabzug."],
+            ["drei","fünf","§ 40 Abs. 2 BBiG","Mindestens 3 Mitglieder, ehrenamtlich."],
+            ["kein Vermerk (strenges Vermerkverbot)","ein verpflichtender Hinweis auf Seite 1","§ 65 BBiG","Nachteilsausgleich darf im Zeugnis nicht vermerkt werden."],
+            ["ist wegen Befangenheit von der Mitwirkung ausgeschlossen","darf mit doppeltem Stimmrecht mitbewerten","§§ 20, 21 VwVfG","Eigene Ausbilder sind wegen Besorgnis der Befangenheit ausgeschlossen."]
+          ]
+        }
+      ];
+
+      /* =====================================================================
+         4. STATE, KONFIGURATION & HELPER
+         ===================================================================== */
+      const $ = id => document.getElementById(id);
+      const HF_NAMES = { 1: "HF 1 · Planung", 2: "HF 2 · Vorbereitung", 3: "HF 3 · Durchführung", 4: "HF 4 & DQR · Abschluss" };
+      const TEMPO_CFG = {
+        real:   { label: "Realistisch", msBase: 18, msPerW: 0.42, mineBase: 22, minePerW: 0.48 },
+        straff: { label: "Straff",      msBase: 12, msPerW: 0.28, mineBase: 16, minePerW: 0.34 },
+        hard:   { label: "Hardcore",    msBase: 8,  msPerW: 0.19, mineBase: 11, minePerW: 0.24 }
+      };
+
+      let cfg = { mode: "mix", hfs: [1, 2, 3, 4], perHf: 3, stress: false, tempo: "straff" };
+      let ses = { tasks: [], idx: 0, isErrorMode: false, tHandle: null, remSec: 0, maxSec: 0 };
+
+      function shuf(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+
+      function esc(s) {
+        return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+      }
+
+      function countWords(text) {
+        return text.trim().split(/\s+/).filter(Boolean).length;
+      }
+
+      function ihkGrade(p) {
+        if (p >= 92) return { l: "Note 1 (sehr gut) · Bestanden", s: "Note 1", pass: true };
+        if (p >= 81) return { l: "Note 2 (gut) · Bestanden", s: "Note 2", pass: true };
+        if (p >= 67) return { l: "Note 3 (befriedigend) · Bestanden", s: "Note 3", pass: true };
+        if (p >= 50) return { l: "Note 4 (ausreichend) · Bestanden", s: "Note 4", pass: true };
+        if (p >= 30) return { l: "Note 5 (mangelhaft) · Nicht bestanden", s: "Note 5", pass: false };
+        return { l: "Note 6 (ungenügend) · Nicht bestanden", s: "Note 6", pass: false };
+      }
+
+      /* =====================================================================
+         5. DYNAMISCHE AUFGABEN-GENERATOREN
+         ===================================================================== */
+      function buildMsTask(pool) {
+        const trues = shuf(pool.items.filter(x => x[1]));
+        const falses = shuf(pool.items.filter(x => !x[1]));
+        const totalShow = Math.random() < 0.5 ? 5 : 6;
+        // 2 bis 4 richtige Antworten
+        const minOk = totalShow === 5 ? 2 : 2;
+        const maxOk = Math.min(trues.length, totalShow - 1, 4);
+        const okCnt = minOk + Math.floor(Math.random() * (maxOk - minOk + 1));
+        const badCnt = totalShow - okCnt;
+
+        const chosen = shuf([
+          ...trues.slice(0, okCnt),
+          ...falses.slice(0, Math.min(badCnt, falses.length))
+        ]).map(it => ({ t: it[0], ok: it[1], law: it[2], why: it[3] }));
+
+        const actualOk = chosen.filter(x => x.ok).length;
+        const wordCount = countWords(pool.prompt + " " + chosen.map(c => c.t).join(" "));
+        const tc = TEMPO_CFG[cfg.tempo];
+        const timeSec = Math.max(20, Math.round(tc.msBase + wordCount * tc.msPerW));
+
+        return {
+          kind: "ms", id: pool.id, hf: pool.hf, title: pool.title, prompt: pool.prompt,
+          items: chosen, targetCount: actualOk, selected: new Set(),
+          wordCount, timeSec, checked: false, timedOut: false, earned: 0, remAtEnd: null
+        };
+      }
+
+      function buildMineTask(doc) {
+        // Zufällig 2 bis 4 der 6 Slots als Mine (err) setzen
+        const mineCnt = 2 + Math.floor(Math.random() * 3); // 2, 3 oder 4
+        const flags = shuf([...Array(mineCnt).fill(true), ...Array(6 - mineCnt).fill(false)]);
+        const slots = doc.slots.map((s, idx) => ({
+          okText: s[0], errText: s[1], law: s[2], why: s[3],
+          isMine: flags[idx],
+          shownText: flags[idx] ? s[1] : s[0]
+        }));
+
+        const fullText = doc.parts.reduce((acc, p, i) => acc + p + (slots[i] ? slots[i].shownText : ""), "");
+        const wordCount = countWords(doc.title + " " + fullText);
+        const tc = TEMPO_CFG[cfg.tempo];
+        const timeSec = Math.max(20, Math.round(tc.mineBase + wordCount * tc.minePerW));
+
+        return {
+          kind: "mine", id: doc.id, hf: doc.hf, title: doc.title, docType: doc.docType,
+          parts: doc.parts, slots, targetCount: mineCnt, marked: new Set(),
+          wordCount, timeSec, checked: false, timedOut: false, earned: 0, remAtEnd: null
+        };
+      }
+
+      function generateRound(fromErrorIds) {
+        const tasks = [];
+        if (fromErrorIds && fromErrorIds.length) {
+          shuf(fromErrorIds).forEach(id => {
+            const mp = MS_POOLS.find(x => x.id === id);
+            if (mp) { tasks.push(buildMsTask(mp)); return; }
+            const md = MINE_DOCS.find(x => x.id === id);
+            if (md) tasks.push(buildMineTask(md));
+          });
+          return tasks;
+        }
+
+        cfg.hfs.forEach(hf => {
+          const msList = shuf(MS_POOLS.filter(x => x.hf === hf));
+          const mineList = shuf(MINE_DOCS.filter(x => x.hf === hf));
+          const n = cfg.perHf;
+
+          if (cfg.mode === "ms") {
+            msList.slice(0, n).forEach(p => tasks.push(buildMsTask(p)));
+          } else if (cfg.mode === "mine") {
+            mineList.slice(0, n).forEach(d => tasks.push(buildMineTask(d)));
+          } else {
+            // Kombi-Mix: pro HF abwechselnd aus beiden Pools ziehen
+            const mineN = Math.ceil(n / 2);
+            const msN = n - mineN;
+            mineList.slice(0, mineN).forEach(d => tasks.push(buildMineTask(d)));
+            msList.slice(0, msN).forEach(p => tasks.push(buildMsTask(p)));
+          }
+        });
+        return shuf(tasks);
+      }
+
+      /* =====================================================================
+         6. UI-RENDERING: STARTSEITE
+         ===================================================================== */
+      function showView(id) {
+        ["vStart", "vQuiz", "vRes"].forEach(v => $(v).classList.toggle("active", v === id));
+        $("btnHome").style.display = id === "vStart" ? "none" : "inline-flex";
+        if (id === "vStart") { stopTimer(); renderStart(); }
+      }
+
+      function updateRoundSummary() {
+        const hfCnt = cfg.hfs.length;
+        const tot = hfCnt * cfg.perHf;
+        const modeTxt = cfg.mode === "mix" ? "Kombi-Mix" : cfg.mode === "ms" ? "Mehrfachauswahl" : "Text-Minenfeld";
+        $("roundSummary").textContent = hfCnt
+          ? `Durchgang: ${tot} Aufgaben (${hfCnt} Felder × ${cfg.perHf} · ${modeTxt})`
+          : "Bitte mindestens 1 Themenfeld wählen!";
+        $("btnStart").disabled = hfCnt === 0;
+      }
+
+      function renderStart() {
+        $("stDone").textContent = `${mstSet.size} / 40`;
+        $("stErr").textContent = errSet.size;
+        $("stBest").textContent = st.bestPct !== null ? `${st.bestPct} % (${ihkGrade(st.bestPct).s})` : "–";
+        $("stTimeouts").textContent = st.timeouts || 0;
+
+        $("errCnt").textContent = errSet.size;
+        $("btnErrStart").disabled = errSet.size === 0;
+        $("btnAskReset").disabled = errSet.size === 0;
+        $("cboxReset").classList.remove("vis");
+
+        $("chkStress").checked = cfg.stress;
+        $("tempoWrap").classList.toggle("vis", cfg.stress);
+        $("stressBadge").textContent = cfg.stress ? `AN · ${TEMPO_CFG[cfg.tempo].label}` : "AUS (Ohne Zeitlimit)";
+        updateRoundSummary();
+      }
+
+      /* =====================================================================
+         7. TIMER-STEUERUNG (STRESS-MODUS)
+         ===================================================================== */
+      function stopTimer() {
+        if (ses.tHandle) { clearInterval(ses.tHandle); ses.tHandle = null; }
+      }
+
+      function updateTimerUI() {
+        const rem = Math.max(0, ses.remSec);
+        const m = String(Math.floor(rem / 60)).padStart(2, "0");
+        const s = String(rem % 60).padStart(2, "0");
+        const pct = ses.maxSec > 0 ? (rem / ses.maxSec) * 100 : 0;
+
+        const clk = $("timerClock");
+        clk.textContent = `${m}:${s}`;
+        const fill = $("timerFill");
+        fill.style.width = `${pct}%`;
+
+        if (pct > 50) {
+          clk.className = "timer-clock ok";
+          fill.style.backgroundColor = "#10b981";
+        } else if (pct > 20) {
+          clk.className = "timer-clock warn";
+          fill.style.backgroundColor = "#f59e0b";
+        } else {
+          clk.className = "timer-clock crit";
+          fill.style.backgroundColor = "#f43f5e";
+        }
+      }
+
+      function startTaskTimer(task) {
+        stopTimer();
+        if (!cfg.stress || task.checked) {
+          $("timerPanel").classList.remove("vis");
+          return;
+        }
+        ses.maxSec = task.timeSec;
+        ses.remSec = task.timeSec;
+        $("timerPanel").classList.add("vis");
+        $("timerInfo").textContent = `⏱️ ${task.timeSec} Sek. berechnet für ${task.wordCount} Wörter (${TEMPO_CFG[cfg.tempo].label})`;
+        updateTimerUI();
+
+        ses.tHandle = setInterval(() => {
+          ses.remSec--;
+          updateTimerUI();
+          if (ses.remSec <= 0) {
+            stopTimer();
+            evaluateCurrent(true);
+          }
+        }, 1000);
+      }
+
+      /* =====================================================================
+         8. QUIZ-ANSICHT & PRÜFUNG
+         ===================================================================== */
+      function startSession(fromErrors) {
+        const tasks = generateRound(fromErrors ? Array.from(errSet) : null);
+        if (!tasks.length) return;
+        ses.tasks = tasks;
+        ses.idx = 0;
+        ses.isErrorMode = !!fromErrors;
+        showView("vQuiz");
+        renderTask();
+      }
+
+      function updateHintCounter(task) {
+        if (task.kind === "ms") {
+          $("hintCounter").textContent = `Ausgewählt: ${task.selected.size} / ${task.targetCount}`;
+        } else {
+          $("hintCounter").textContent = `Markiert: ${task.marked.size} / ${task.targetCount}`;
+        }
+      }
+
+      function renderTask() {
+        const t = ses.tasks[ses.idx];
+        const tot = ses.tasks.length;
+        const okCnt = ses.tasks.filter(x => x.checked && x.earned === 1).length;
+        const errCnt = ses.tasks.filter(x => x.checked && x.earned === 0).length;
+
+        $("qProg").textContent = `Aufgabe ${ses.idx + 1} von ${tot}`;
+        $("okChip").textContent = `✓ ${okCnt}`;
+        $("errChip").textContent = `✕ ${errCnt}`;
+        $("pFill").style.width = `${((ses.idx + (t.checked ? 1 : 0)) / tot) * 100}%`;
+
+        $("qHfBadge").textContent = HF_NAMES[t.hf];
+        $("qTypeBadge").textContent = t.kind === "ms"
+          ? `Mehrfachauswahl (${t.targetCount} aus ${t.items.length})`
+          : `Text-Minenfeld (${t.targetCount} Fehler)`;
+
+        $("timeoutBanner").classList.toggle("vis", t.timedOut);
+
+        const hBar = $("hintBar");
+        if (t.kind === "ms") {
+          $("qTitle").textContent = `${t.title}: ${t.prompt}`;
+          hBar.className = "hint-bar";
+          $("hintText").textContent = `Genau ${t.targetCount} von ${t.items.length} Antworten sind richtig`;
+          renderMsBody(t);
+        } else {
+          $("qTitle").textContent = `${t.title}`;
+          hBar.className = "hint-bar mine";
+          $("hintText").textContent = `Finde die ${t.targetCount} versteckten Rechtsfehler in diesem Dokument (klicke auf fehlerhafte Stellen)`;
+          renderMineBody(t);
+        }
+        updateHintCounter(t);
+
+        // Feedback Strip & Minefield Resolution List
+        const fb = $("fbStrip");
+        const rl = $("resList");
+        if (t.checked) {
+          fb.classList.add("vis");
+          if (t.earned === 1) {
+            fb.className = "fb-strip vis ok";
+            fb.textContent = t.kind === "ms"
+              ? "✓ Perfekt! Alle richtigen Aussagen exakt erkannt (+1 Punkt)."
+              : "✓ Alle Rechtsfehler entschärft und 0 Fehlalarme (+1 Punkt)!";
+          } else {
+            fb.className = "fb-strip vis err";
+            fb.textContent = t.timedOut
+              ? "✕ Zeit abgelaufen – 0 Punkte. Schau dir die vollständige Auflösung in Ruhe an."
+              : "✕ Leider nicht vollständig korrekt – 0 Punkte. Alle Details siehst du unten.";
+          }
+          rl.innerHTML = t.kind === "mine" ? buildMineResolutions(t) : "";
+        } else {
+          fb.classList.remove("vis");
+          rl.innerHTML = "";
+        }
+
+        $("btnCheck").style.display = t.checked ? "none" : "inline-flex";
+        $("btnCheck").textContent = t.kind === "ms" ? "Antwort prüfen" : "Dokument prüfen";
+        $("btnNext").style.display = t.checked ? "inline-flex" : "none";
+        $("btnNext").textContent = ses.idx === tot - 1 ? "Ergebnis anzeigen →" : "Nächste Aufgabe →";
+
+        if (!t.checked) startTaskTimer(t);
+      }
+
+      function renderMsBody(t) {
+        const html = `<div class="ms-list">${t.items.map((it, idx) => {
+          const isSel = t.selected.has(idx);
+          let cls = "ms-item";
+          let sym = isSel ? "✓" : "";
+          if (!t.checked) {
+            if (isSel) cls += " sel";
+          } else {
+            if (it.ok && isSel) { cls += " ev-hit"; sym = "✓"; }
+            else if (it.ok && !isSel) { cls += " ev-miss"; sym = "!"; }
+            else if (!it.ok && isSel) { cls += " ev-wrong"; sym = "✕"; }
+            else { cls += " ev-dim"; sym = ""; }
+          }
+          const whyHtml = t.checked
+            ? `<span class="ms-why"><span class="law-tag">${esc(it.law)}</span><strong>${it.ok ? "Richtig:" : "Falsch:"}</strong> ${esc(it.why)}</span>`
+            : "";
+          return `
+            <button type="button" class="${cls}" data-i="${idx}" ${t.checked ? "disabled" : ""}>
+              <span class="ms-box">${sym}</span>
+              <span style="flex:1;">${esc(it.t)}${whyHtml}</span>
+            </button>
+          `;
+        }).join("")}</div>`;
+        $("taskBody").innerHTML = html;
+
+        if (!t.checked) {
+          $("taskBody").querySelectorAll(".ms-item").forEach(btn => {
+            btn.addEventListener("click", () => {
+              const i = Number(btn.getAttribute("data-i"));
+              if (t.selected.has(i)) t.selected.delete(i);
+              else t.selected.add(i);
+              renderMsBody(t);
+              updateHintCounter(t);
+            });
+          });
+        }
+      }
+
+      function renderMineBody(t) {
+        let docHtml = `<div class="doc-sheet"><div class="doc-head">${esc(t.docType)} · ${esc(t.title)}</div><div>`;
+        t.parts.forEach((part, idx) => {
+          docHtml += esc(part);
+          if (idx < t.slots.length) {
+            const sl = t.slots[idx];
+            const isM = t.marked.has(idx);
+            let cls = "slot";
+            if (!t.checked) {
+              if (isM) cls += " marked";
+            } else {
+              cls += " locked";
+              if (sl.isMine && isM) cls += " ev-defused";
+              else if (sl.isMine && !isM) cls += " ev-missed";
+              else if (!sl.isMine && isM) cls += " ev-false";
+              else cls += " ev-ok-untouched";
+            }
+            docHtml += `<span class="${cls}" data-s="${idx}">${esc(sl.shownText)}</span>`;
+          }
+        });
+        docHtml += `</div></div>`;
+        $("taskBody").innerHTML = docHtml;
+
+        if (!t.checked) {
+          $("taskBody").querySelectorAll(".slot").forEach(sp => {
+            sp.addEventListener("click", () => {
+              const i = Number(sp.getAttribute("data-s"));
+              if (t.marked.has(i)) t.marked.delete(i);
+              else t.marked.add(i);
+              renderMineBody(t);
+              updateHintCounter(t);
+            });
+          });
+        }
+      }
+
+      function buildMineResolutions(t) {
+        const cards = [];
+        t.slots.forEach((sl, idx) => {
+          const isM = t.marked.has(idx);
+          if (sl.isMine && isM) {
+            cards.push(`<div class="res-card c-ok"><div><span class="res-badge">✓ Entschärft!</span><span class="law-tag">${esc(sl.law)}</span></div><div style="margin-top:5px;"><strong>Fehler im Text:</strong> „${esc(sl.errText)}“<br/><strong>Korrekt wäre:</strong> „${esc(sl.okText)}“<br/><span style="color:var(--muted)">${esc(sl.why)}</span></div></div>`);
+          } else if (sl.isMine && !isM) {
+            cards.push(`<div class="res-card c-miss"><div><span class="res-badge">! Übersehene Mine</span><span class="law-tag">${esc(sl.law)}</span></div><div style="margin-top:5px;"><strong>Fehler im Text:</strong> „${esc(sl.errText)}“<br/><strong>Korrekt wäre:</strong> „${esc(sl.okText)}“<br/><span style="color:var(--muted)">${esc(sl.why)}</span></div></div>`);
+          } else if (!sl.isMine && isM) {
+            cards.push(`<div class="res-card c-false"><div><span class="res-badge">✕ Fehlalarm – das war richtig!</span><span class="law-tag">${esc(sl.law)}</span></div><div style="margin-top:5px;"><strong>Textstelle:</strong> „${esc(sl.okText)}“<br/><span style="color:var(--muted)">${esc(sl.why)}</span></div></div>`);
+          }
+        });
+        return cards.join("");
+      }
+
+      function evaluateCurrent(isTimeout) {
+        const t = ses.tasks[ses.idx];
+        if (t.checked) return;
+        stopTimer();
+        t.checked = true;
+        t.timedOut = !!isTimeout;
+        t.remAtEnd = cfg.stress ? Math.max(0, ses.remSec) : null;
+
+        let perfect = false;
+        if (!isTimeout) {
+          if (t.kind === "ms") {
+            perfect = t.items.every((it, idx) => it.ok === t.selected.has(idx));
+          } else {
+            perfect = t.slots.every((sl, idx) => sl.isMine === t.marked.has(idx));
+          }
+        }
+
+        t.earned = perfect ? 1 : 0;
+        if (isTimeout) st.timeouts = (st.timeouts || 0) + 1;
+
+        if (perfect) {
+          mstSet.add(t.id);
+          if (ses.isErrorMode) errSet.delete(t.id);
+        } else {
+          errSet.add(t.id);
+        }
+        persist();
+        renderTask();
+      }
+
+      function nextTask() {
+        if (ses.idx < ses.tasks.length - 1) {
+          ses.idx++;
+          renderTask();
+        } else {
+          finishSession();
+        }
+      }
+
+      /* =====================================================================
+         9. ERGEBNIS-ANSICHT & AUSWERTUNG
+         ===================================================================== */
+      function drawChart(elId, rows) {
+        const el = $(elId);
+        if (!rows.length) { el.innerHTML = `<div style="color:var(--muted); font-size:0.83rem;">Keine Aufgaben in dieser Kategorie.</div>`; return; }
+        el.innerHTML = rows.map(r => {
+          const col = r.p >= 80 ? "#10b981" : r.p >= 50 ? "#f59e0b" : "#f43f5e";
+          return `<div class="crow"><div>${esc(r.n)} <span style="color:var(--muted)">(${r.ok}/${r.t})</span></div><div class="ctrack"><div class="cfill" style="width:${r.p}%; background:${col};"></div></div><div style="text-align:right; font-weight:800;">${r.p} %</div></div>`;
+        }).join("");
+      }
+
+      function finishSession() {
+        stopTimer();
+        const done = ses.tasks.filter(t => t.checked);
+        const tot = done.length || ses.tasks.length;
+        const ok = done.filter(t => t.earned === 1).length;
+        const pct = tot ? Math.round((ok / tot) * 100) : 0;
+        const g = ihkGrade(pct);
+
+        if (done.length >= 4 && (st.bestPct === null || pct > st.bestPct)) {
+          st.bestPct = pct;
+          persist();
+        }
+
+        $("rPct").textContent = `${pct} %`;
+        $("rSub").textContent = `${ok} von ${tot} Aufgaben zu 100 % korrekt gelöst`;
+        $("rGrade").textContent = g.l;
+        $("rGrade").className = `gpill ${g.pass ? "pass" : "fail"}`;
+
+        // Verpatzte Aufgaben dieser Runde
+        const wrongIds = Array.from(new Set(done.filter(t => t.earned === 0).map(t => t.id)));
+        const bErr = $("btnRetryErr");
+        if (wrongIds.length) {
+          bErr.style.display = "inline-flex";
+          bErr.textContent = `${wrongIds.length} verpatzte Aufgaben neu gewürfelt üben`;
+          bErr.onclick = () => {
+            ses.tasks = generateRound(wrongIds);
+            ses.idx = 0;
+            ses.isErrorMode = true;
+            showView("vQuiz");
+            renderTask();
+          };
+        } else {
+          bErr.style.display = "none";
+        }
+
+        // Chart nach Handlungsfeld
+        const hfRows = [];
+        [1, 2, 3, 4].forEach(hf => {
+          const list = done.filter(t => t.hf === hf);
+          if (list.length) {
+            const c = list.filter(t => t.earned === 1).length;
+            hfRows.push({ n: HF_NAMES[hf], ok: c, t: list.length, p: Math.round((c / list.length) * 100) });
+          }
+        });
+        drawChart("rHfChart", hfRows);
+
+        // Chart nach Format
+        const typeRows = [];
+        [
+          { k: "ms", n: "Mehrfachauswahl (X aus 5/6)" },
+          { k: "mine", n: "Dynamisches Text-Minenfeld" }
+        ].forEach(tp => {
+          const list = done.filter(t => t.kind === tp.k);
+          if (list.length) {
+            const c = list.filter(t => t.earned === 1).length;
+            typeRows.push({ n: tp.n, ok: c, t: list.length, p: Math.round((c / list.length) * 100) });
+          }
+        });
+        drawChart("rTypeChart", typeRows);
+
+        // Zeit-Statistik
+        const tBox = $("rTimeStats");
+        if (cfg.stress) {
+          const timedOutCnt = done.filter(t => t.timedOut).length;
+          const withRem = done.filter(t => t.remAtEnd !== null);
+          const avgRem = withRem.length ? Math.round(withRem.reduce((a, b) => a + b.remAtEnd, 0) / withRem.length) : 0;
+          tBox.innerHTML = `<strong>⏱️ Stress-Modus (${esc(TEMPO_CFG[cfg.tempo].label)}):</strong> ${timedOutCnt} Zeit-Überschreitung${timedOutCnt === 1 ? "" : "en"} · Durchschnittliche Restzeit: <strong>${avgRem} Sek.</strong>`;
+        } else {
+          tBox.innerHTML = `<strong>⏱️ Stress-Modus:</strong> In diesem Durchgang war kein Zeitlimit aktiv.`;
+        }
+
+        showView("vRes");
+      }
+
+      /* =====================================================================
+         10. EVENT-LISTENER
+         ===================================================================== */
+      $("btnTheme").addEventListener("click", () => {
+        const nxt = (document.documentElement.getAttribute("data-theme") || "dark") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", nxt);
+        st.theme = nxt;
+        persist();
+      });
+
+      $("btnLogo").addEventListener("click", () => showView("vStart"));
+      $("btnHome").addEventListener("click", () => showView("vStart"));
+      $("btnResHome").addEventListener("click", () => showView("vStart"));
+
+      // Modus-Karten
+      $("modeGrid").querySelectorAll(".mode-opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          cfg.mode = btn.getAttribute("data-mode");
+          $("modeGrid").querySelectorAll(".mode-opt").forEach(b => b.classList.toggle("active", b === btn));
+          updateRoundSummary();
+        });
+      });
+
+      // HF Checkboxen
+      $("hfList").querySelectorAll("input").forEach(chk => {
+        chk.addEventListener("change", () => {
+          cfg.hfs = Array.from($("hfList").querySelectorAll("input:checked")).map(c => Number(c.value));
+          updateRoundSummary();
+        });
+      });
+
+      // Anzahl pro HF
+      $("perHfPills").querySelectorAll(".pill").forEach(p => {
+        p.addEventListener("click", () => {
+          cfg.perHf = Number(p.getAttribute("data-n"));
+          $("perHfPills").querySelectorAll(".pill").forEach(x => x.classList.toggle("active", x === p));
+          updateRoundSummary();
+        });
+      });
+
+      // Stress-Modus Toggle & Tempo
+      $("chkStress").addEventListener("change", () => {
+        cfg.stress = $("chkStress").checked;
+        renderStart();
+      });
+      $("tempoPills").querySelectorAll(".pill").forEach(p => {
+        p.addEventListener("click", () => {
+          cfg.tempo = p.getAttribute("data-t");
+          $("tempoPills").querySelectorAll(".pill").forEach(x => x.classList.toggle("acc-active", x === p));
+          renderStart();
+        });
+      });
+
+      // Start & Fehlerspeicher
+      $("btnStart").addEventListener("click", () => startSession(false));
+      $("btnErrStart").addEventListener("click", () => startSession(true));
+      $("btnAskReset").addEventListener("click", () => $("cboxReset").classList.add("vis"));
+      $("btnNoReset").addEventListener("click", () => $("cboxReset").classList.remove("vis"));
+      $("btnDoReset").addEventListener("click", () => { errSet.clear(); persist(); renderStart(); });
+
+      // Quiz-Aktionen
+      $("btnCheck").addEventListener("click", () => evaluateCurrent(false));
+      $("btnNext").addEventListener("click", nextTask);
+      $("btnAbort").addEventListener("click", finishSession);
+      $("btnRetryNew").addEventListener("click", () => startSession(false));
+
+      renderStart();
+    })();
+  </script>
+</body>
+</html>

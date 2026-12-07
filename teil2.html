@@ -1,0 +1,2382 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IHK AEVO Prüfungstrainer – Teil 2 von 4 (HF 3A: Didaktik, Methoden &amp; Medien) – Upgrade v2</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-grad: radial-gradient(circle at top right, #1e1b4b 0%, #0b1120 55%);
+      --card: #11192b;
+      --elev: #172236;
+      --hover: #1f2e48;
+      --inset: #090e1a;
+      --border: #263550;
+      --border-s: #3b4f75;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --pri: #6366f1;
+      --pri-h: #4f46e5;
+      --pri-s: rgba(99, 102, 241, 0.16);
+      --acc: #f59e0b;
+      --acc-s: rgba(245, 158, 11, 0.15);
+      --ok: #10b981;
+      --ok-bg: rgba(16, 185, 129, 0.15);
+      --ok-b: #059669;
+      --ok-t: #a7f3d0;
+      --err: #f43f5e;
+      --err-bg: rgba(244, 63, 94, 0.15);
+      --err-b: #e11d48;
+      --err-t: #fecdd3;
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.16);
+      --warn-t: #fde68a;
+      --rad: 14px;
+      --rad-s: 10px;
+      --sh: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+    html[data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-grad: radial-gradient(circle at top right, #e0e7ff 0%, #f1f5f9 55%);
+      --card: #ffffff;
+      --elev: #f8fafc;
+      --hover: #eef2ff;
+      --inset: #f1f5f9;
+      --border: #cbd5e1;
+      --border-s: #94a3b8;
+      --text: #0f172a;
+      --muted: #475569;
+      --pri: #4f46e5;
+      --pri-h: #4338ca;
+      --pri-s: rgba(79, 70, 229, 0.1);
+      --acc: #d97706;
+      --acc-s: rgba(217, 119, 6, 0.12);
+      --ok: #059669;
+      --ok-bg: rgba(5, 150, 105, 0.1);
+      --ok-b: #047857;
+      --ok-t: #064e3b;
+      --err: #e11d48;
+      --err-bg: rgba(225, 29, 72, 0.1);
+      --err-b: #be123c;
+      --err-t: #881337;
+      --warn: #d97706;
+      --warn-bg: rgba(217, 119, 6, 0.14);
+      --warn-t: #78350f;
+      --sh: 0 8px 22px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-grad);
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .shell { max-width: 1050px; margin: 0 auto; padding: 14px 14px 56px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 12px 16px; background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--rad); box-shadow: var(--sh); margin-bottom: 16px;
+    }
+    .top-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .badge {
+      background: linear-gradient(135deg, #6366f1, #4338ca); color: #fff; font-weight: 900;
+      font-size: 0.76rem; padding: 7px 10px; border-radius: 9px; white-space: nowrap;
+    }
+    .b-title { font-size: 1.02rem; font-weight: 800; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .b-sub { font-size: 0.77rem; color: var(--muted); }
+    .tag-v2 {
+      background: var(--ok-bg); color: var(--ok-t); border: 1px solid var(--ok-b);
+      font-size: 0.66rem; font-weight: 800; text-transform: uppercase; padding: 2px 7px; border-radius: 999px;
+    }
+    .hub-link {
+      text-decoration: none; font-size: 0.8rem; font-weight: 700; color: var(--muted);
+      background: var(--elev); border: 1px solid var(--border-s); padding: 6px 10px;
+      border-radius: 8px; transition: border-color 0.14s, color 0.14s;
+    }
+    .hub-link:hover { border-color: var(--pri); color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      border: 1px solid var(--border-s); background: var(--elev); color: var(--text);
+      font-weight: 700; font-size: 0.86rem; padding: 9px 14px; border-radius: var(--rad-s);
+      cursor: pointer; min-height: 42px; text-decoration: none;
+      transition: background 0.14s, border-color 0.14s, transform 0.1s;
+    }
+    .btn:hover:not(:disabled) { background: var(--hover); border-color: var(--pri); }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-pri { background: var(--pri); border-color: var(--pri); color: #fff; }
+    .btn-pri:hover:not(:disabled) { background: var(--pri-h); border-color: var(--pri-h); }
+    .btn-acc { background: linear-gradient(135deg, #f59e0b, #d97706); border-color: #d97706; color: #0f172a; }
+    .btn-acc:hover:not(:disabled) { filter: brightness(1.06); }
+    .btn-err { background: var(--err-bg); border-color: var(--err-b); color: var(--err-t); }
+    .btn-sm { min-height: 35px; padding: 5px 10px; font-size: 0.79rem; }
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.16s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--rad);
+      padding: 18px; box-shadow: var(--sh); margin-bottom: 16px;
+    }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+    .stat { background: var(--elev); border: 1px solid var(--border); border-radius: var(--rad-s); padding: 11px 13px; }
+    .stat-l { font-size: 0.7rem; color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-v { font-size: 1.25rem; font-weight: 900; margin-top: 2px; }
+    .panel {
+      background: var(--elev); border: 1px solid var(--border-s); border-radius: var(--rad);
+      padding: 14px; margin-bottom: 14px;
+    }
+    .panel-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .panel-t { font-size: 0.77rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--pri); }
+    .pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .pill {
+      background: var(--inset); border: 1px solid var(--border-s); color: var(--muted);
+      font-size: 0.78rem; font-weight: 700; padding: 7px 11px; border-radius: 999px; cursor: pointer;
+    }
+    .pill:hover { border-color: var(--pri); color: var(--text); }
+    .pill.active { background: var(--pri); border-color: var(--pri); color: #fff; }
+    .pill.acc-active { background: var(--acc); border-color: var(--acc); color: #0f172a; }
+    .tgl { display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer; user-select: none; }
+    .tgl input { width: 17px; height: 17px; accent-color: var(--pri); }
+    .seg-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .seg-btn {
+      background: var(--inset); border: 1px solid var(--border-s); color: var(--muted);
+      font-size: 0.78rem; font-weight: 700; padding: 9px 8px; border-radius: 9px; cursor: pointer; text-align: center;
+    }
+    .seg-btn:hover { border-color: var(--acc); color: var(--text); }
+    .seg-btn.active { background: var(--acc); border-color: var(--acc); color: #0f172a; font-weight: 800; }
+    .modes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .mode {
+      background: var(--elev); border: 1px solid var(--border); border-radius: var(--rad);
+      padding: 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .mode.feat { background: linear-gradient(135deg, var(--pri-s), var(--elev)); border-color: var(--pri); }
+    .mode.mine-feat { background: linear-gradient(135deg, var(--acc-s), var(--elev)); border-color: var(--acc); }
+    .m-kick { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--acc); margin-bottom: 2px; }
+    .m-tit { font-size: 0.99rem; font-weight: 800; margin-bottom: 3px; }
+    .m-desc { font-size: 0.81rem; color: var(--muted); }
+    .m-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .b-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 9px; margin-top: 12px; }
+    .b-item {
+      display: flex; align-items: flex-start; gap: 9px; background: var(--elev);
+      border: 1px solid var(--border); border-radius: var(--rad-s); padding: 11px; cursor: pointer;
+    }
+    .b-item:hover { border-color: var(--pri); background: var(--hover); }
+    .b-item input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--pri); flex-shrink: 0; }
+    .b-meta { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); font-weight: 700; }
+    .b-name { font-size: 0.84rem; font-weight: 700; line-height: 1.35; margin-top: 2px; }
+    .mbar { height: 5px; background: var(--inset); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .mfill { height: 100%; background: var(--ok); border-radius: 999px; }
+    .b-act { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+
+    /* Quiz View */
+    .q-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .chips { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .chip { font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--elev); border: 1px solid var(--border); color: var(--muted); }
+    .chip.ok { color: var(--ok-t); background: var(--ok-bg); border-color: var(--ok-b); }
+    .chip.err { color: var(--err-t); background: var(--err-bg); border-color: var(--err-b); }
+    .ptrack { width: 100%; height: 7px; background: var(--inset); border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
+    .pfill { height: 100%; background: linear-gradient(90deg, #6366f1, #10b981); width: 0%; transition: width 0.22s ease; }
+
+    /* Stress Timer */
+    .tmr-box { display: none; background: var(--card); border: 1px solid var(--border-s); border-radius: var(--rad-s); padding: 11px 15px; margin-bottom: 12px; }
+    .tmr-box.vis { display: block; }
+    .tmr-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 7px; }
+    .tmr-clk { font-size: 1.3rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .tmr-clk.ok { color: var(--ok); }
+    .tmr-clk.warn { color: var(--warn); }
+    .tmr-clk.crit { color: var(--err); animation: pulse 0.75s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .tmr-info { font-size: 0.77rem; color: var(--muted); font-weight: 600; }
+    .tmr-track { width: 100%; height: 9px; background: var(--inset); border-radius: 999px; overflow: hidden; }
+    .tmr-fill { height: 100%; width: 100%; border-radius: 999px; transition: width 0.25s linear, background-color 0.25s ease; }
+    .to-banner {
+      display: none; background: var(--err-bg); border: 2px solid var(--err-b); color: var(--err-t);
+      border-radius: var(--rad-s); padding: 10px 14px; font-weight: 800; font-size: 0.92rem; margin-bottom: 12px; text-align: center;
+    }
+    .to-banner.vis { display: block; }
+
+    .q-badges { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; }
+    .bhf { font-size: 0.72rem; font-weight: 800; color: var(--pri); background: var(--pri-s); border: 1px solid var(--pri); padding: 3px 9px; border-radius: 999px; }
+    .btrap { font-size: 0.72rem; font-weight: 800; color: var(--acc); background: var(--acc-s); border: 1px solid var(--acc); padding: 3px 9px; border-radius: 999px; }
+    .bstl { font-size: 0.72rem; font-weight: 700; color: var(--muted); background: var(--inset); border: 1px dashed var(--border-s); padding: 3px 9px; border-radius: 999px; }
+    .q-txt { font-size: 1.07rem; font-weight: 800; line-height: 1.44; margin-bottom: 14px; }
+
+    /* Hint Bar (MS & Minefield) */
+    .hint-bar {
+      display: none; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 10px 13px; border-radius: var(--rad-s); background: var(--pri-s); border: 1px solid var(--pri);
+      margin-bottom: 13px; font-weight: 800; font-size: 0.88rem;
+    }
+    .hint-bar.vis { display: flex; }
+    .hint-bar.mine { background: var(--acc-s); border-color: var(--acc); }
+    .cnt-pill { padding: 3px 10px; border-radius: 999px; background: var(--card); border: 1px solid var(--border-s); font-size: 0.8rem; }
+
+    /* Theses Box (Format 5) */
+    .tbox { display: none; background: var(--inset); border: 1px solid var(--border-s); border-radius: var(--rad-s); padding: 11px; margin-bottom: 14px; flex-direction: column; gap: 8px; }
+    .tbox.vis { display: flex; }
+    .trow { display: flex; align-items: flex-start; gap: 10px; padding: 9px 11px; border-radius: 8px; background: var(--elev); border: 1px solid var(--border); font-size: 0.88rem; }
+    .trow.tok { border-color: var(--ok-b); background: var(--ok-bg); }
+    .trow.terr { border-color: var(--err-b); background: var(--err-bg); }
+    .tnum { flex-shrink: 0; min-width: 34px; text-align: center; font-weight: 800; font-size: 0.77rem; padding: 2px 6px; border-radius: 6px; background: var(--inset); border: 1px solid var(--border-s); }
+
+    /* Options */
+    .olist { display: flex; flex-direction: column; gap: 9px; }
+    .obtn {
+      width: 100%; text-align: left; display: flex; align-items: flex-start; gap: 11px;
+      background: var(--elev); border: 2px solid var(--border); border-radius: var(--rad-s);
+      padding: 12px 14px; color: var(--text); font-size: 0.91rem; line-height: 1.46; cursor: pointer;
+    }
+    .obtn:hover:not(:disabled) { background: var(--hover); border-color: var(--pri); }
+    .obtn:disabled { cursor: default; }
+    .obtn.sel { border-color: var(--pri); background: var(--pri-s); }
+    .okey {
+      flex-shrink: 0; width: 26px; height: 26px; border-radius: 7px; background: var(--inset);
+      border: 1px solid var(--border-s); display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.8rem; margin-top: 1px;
+    }
+    .obtn.sel .okey { background: var(--pri); border-color: var(--pri); color: #fff; }
+    .obtn.ok { border-color: var(--ok-b); background: var(--ok-bg); }
+    .obtn.ok .okey { background: var(--ok-b); border-color: var(--ok-b); color: #fff; }
+    .obtn.err { border-color: var(--err-b); background: var(--err-bg); }
+    .obtn.err .okey { background: var(--err-b); border-color: var(--err-b); color: #fff; }
+    .obtn.miss { border-color: var(--warn); background: var(--warn-bg); border-style: dashed; }
+    .obtn.miss .okey { background: var(--warn); border-color: var(--warn); color: #0f172a; }
+    .obtn.dim { opacity: 0.6; }
+    .ms-why { display: block; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); }
+    .law-tag { display: inline-block; font-size: 0.71rem; font-weight: 800; padding: 1px 6px; border-radius: 5px; background: var(--pri-s); color: var(--pri); border: 1px solid var(--pri); margin-right: 6px; }
+
+    /* Text-Minenfeld */
+    .doc-sheet {
+      background: var(--inset); border: 1px solid var(--border-s); border-radius: var(--rad-s);
+      padding: 18px 20px; font-size: 0.96rem; line-height: 1.85;
+    }
+    .doc-head {
+      font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--muted); padding-bottom: 9px; margin-bottom: 12px; border-bottom: 1px dashed var(--border-s);
+    }
+    .slot {
+      display: inline; padding: 2px 6px; border-radius: 6px; border-bottom: 2px dashed var(--pri);
+      background: rgba(99, 102, 241, 0.1); cursor: pointer; font-weight: 600;
+    }
+    .slot:hover { background: rgba(99, 102, 241, 0.24); }
+    .slot.marked { background: rgba(244, 63, 94, 0.22); border-bottom: 2px solid var(--err); color: var(--err-t); }
+    .slot.locked { cursor: default; }
+    .slot.ev-defused { background: var(--ok-bg); border-bottom: 2px solid var(--ok-b); color: var(--ok-t); }
+    .slot.ev-missed { background: var(--warn-bg); border-bottom: 2px solid var(--warn); color: var(--warn-t); animation: pulse 1.2s infinite; }
+    .slot.ev-false { background: var(--err-bg); border-bottom: 2px solid var(--err-b); color: var(--err-t); text-decoration: line-through; }
+    .slot.ev-ok { background: transparent; border-bottom: 1px dotted var(--border-s); font-weight: 400; }
+
+    /* Feedback */
+    .hok { background: var(--ok-bg); color: var(--ok-t); padding: 1px 5px; border-radius: 5px; font-weight: 700; border-bottom: 2px solid var(--ok); }
+    .herr { background: var(--err-bg); color: var(--err-t); padding: 1px 5px; border-radius: 5px; font-weight: 700; border-bottom: 2px solid var(--err); text-decoration: line-through; }
+    .fb { display: none; margin-top: 16px; padding: 15px; border-radius: var(--rad-s); background: var(--inset); border: 1px solid var(--border-s); }
+    .fb.vis { display: block; animation: fadeIn 0.16s ease; }
+    .fb-h { font-weight: 800; font-size: 0.94rem; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .fb-h.ok { color: var(--ok); }
+    .fb-h.err { color: var(--err); }
+    .dgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .dcol { padding: 10px 12px; border-radius: 9px; font-size: 0.83rem; line-height: 1.44; }
+    .dcol.trap { background: var(--err-bg); border: 1px solid var(--err-b); }
+    .dcol.right { background: var(--ok-bg); border: 1px solid var(--ok-b); }
+    .dtit { font-size: 0.71rem; font-weight: 800; text-transform: uppercase; margin-bottom: 5px; }
+    .dcol.trap .dtit { color: var(--err-t); }
+    .dcol.right .dtit { color: var(--ok-t); }
+    .ditem { margin-bottom: 5px; }
+    .dlbl { font-size: 0.71rem; color: var(--muted); display: block; font-weight: 700; }
+    .tip { display: flex; align-items: flex-start; gap: 9px; flex-wrap: wrap; padding-top: 9px; border-top: 1px solid var(--border); font-size: 0.85rem; }
+    .mine-res { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .m-card { padding: 10px 12px; border-radius: 9px; background: var(--elev); border: 1px solid var(--border); font-size: 0.83rem; }
+    .m-card.c-ok { border-left: 4px solid var(--ok-b); }
+    .m-card.c-miss { border-left: 4px solid var(--warn); }
+    .m-card.c-false { border-left: 4px solid var(--err-b); }
+
+    .q-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+    .kbd { font-size: 0.76rem; color: var(--muted); }
+
+    /* Result View */
+    .r-hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 15px; align-items: center; margin-bottom: 16px; }
+    .s-big { font-size: 2.4rem; font-weight: 900; line-height: 1.1; }
+    .gpill { display: inline-block; margin-top: 7px; padding: 6px 12px; border-radius: 999px; font-weight: 800; font-size: 0.87rem; }
+    .gpill.pass { background: var(--ok-bg); color: var(--ok-t); border: 1px solid var(--ok-b); }
+    .gpill.fail { background: var(--err-bg); color: var(--err-t); border: 1px solid var(--err-b); }
+    .r-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .clist { display: flex; flex-direction: column; gap: 8px; }
+    .crow { display: grid; grid-template-columns: 1fr 90px 44px; gap: 8px; align-items: center; font-size: 0.81rem; }
+    .ctrack { height: 9px; background: var(--inset); border-radius: 999px; overflow: hidden; }
+    .cfill { height: 100%; border-radius: 999px; }
+    .cbox { display: none; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: var(--err-bg); border: 1px solid var(--err-b); font-size: 0.8rem; }
+    .cbox.vis { display: flex; }
+
+    @media (max-width: 780px) {
+      .stats, .seg-bar, .modes, .dgrid, .r-hero, .r-grid { grid-template-columns: 1fr; }
+      .crow { grid-template-columns: 1fr 70px 42px; }
+      .kbd { display: none; }
+      .doc-sheet { padding: 13px; font-size: 0.91rem; line-height: 1.72; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="top-left">
+        <a class="hub-link" href="index.html" title="Zurück zum Start-Hub">← Hub</a>
+        <div class="brand" id="btnLogo" title="Startmenü">
+          <div class="badge">AEVO · 2 / 4</div>
+          <div>
+            <div class="b-title">
+              Teil 2 von 4 · HF 3A: Didaktik, Methoden &amp; Medien
+              <span class="tag-v2">Upgrade v2 · 8 Formate</span>
+            </div>
+            <div class="b-sub">120 Wissensfelder · 16 Reihenfolgen · 10 Text-Minenfelder · Mehrfachauswahl &amp; Stress-Timer</div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-sm" id="btnTheme" type="button">☀/☾ Design</button>
+        <button class="btn btn-sm" id="btnHome" type="button" style="display:none;">Startmenü</button>
+      </div>
+    </header>
+
+    <!-- START VIEW -->
+    <section id="vStart" class="view active">
+      <div class="card">
+        <div class="stats">
+          <div class="stat"><div class="stat-l">Gelernt (HF 3A)</div><div class="stat-v" id="stDone">0 / 120</div></div>
+          <div class="stat"><div class="stat-l">Fehlerspeicher</div><div class="stat-v" id="stErr">0</div></div>
+          <div class="stat"><div class="stat-l">Bestnote</div><div class="stat-v" id="stBest">–</div></div>
+          <div class="stat"><div class="stat-l">Zeit-Abläufe</div><div class="stat-v" id="stTo">0</div></div>
+        </div>
+
+        <!-- FRAGESTIL + TARNMODUS -->
+        <div class="panel">
+          <div class="panel-h">
+            <span class="panel-t">1. Fragestil-Auswahl (8-Formate Chaos-Engine)</span>
+            <label class="tgl">
+              <input type="checkbox" id="chkStealth" checked />
+              <span>Tarnmodus (Fallentyp bis nach Antwort verbergen)</span>
+            </label>
+          </div>
+          <div class="pills" id="fmtPills"></div>
+        </div>
+
+        <!-- ZEIT-STRESS-MODUS -->
+        <div class="panel">
+          <div class="panel-h">
+            <span class="panel-t">2. Zeit-Stress-Modus (Countdown nach exakter Wortanzahl · 0 Sek. = 0 Punkte)</span>
+            <span class="chip" id="stressInfoChip">Aus (Kein Zeitdruck)</span>
+          </div>
+          <div class="seg-bar" id="stressSeg">
+            <button type="button" class="seg-btn active" data-st="off">Aus (Kein Countdown)</button>
+            <button type="button" class="seg-btn" data-st="real">Realistisch (~160 W/Min.)</button>
+            <button type="button" class="seg-btn" data-st="straff">Straff (~220 W/Min.)</button>
+            <button type="button" class="seg-btn" data-st="hard">Hardcore (~300 W/Min.)</button>
+          </div>
+        </div>
+
+        <!-- 6 SCHNELLSTART-KARTEN -->
+        <div class="modes">
+          <div class="mode feat">
+            <div>
+              <div class="m-kick">★ Komplett-Modus</div>
+              <div class="m-tit">Komplett-Training Teil 2 (120 Fragen – HF 3A)</div>
+              <div class="m-desc">Alle 8 Themenblöcke zu Lernzielen, Taxonomien, Lerntheorien, Motivation, Methoden, Medien &amp; AEVO-Prüfung.</div>
+            </div>
+            <div class="m-foot">
+              <span class="chip">120 Wissensfelder</span>
+              <button class="btn btn-pri" id="btnAll" type="button">Starten →</button>
+            </div>
+          </div>
+
+          <div class="mode">
+            <div>
+              <div class="m-kick">Prüfungs-Check</div>
+              <div class="m-tit">25er-IHK-Simulation (Chaos-Mix)</div>
+              <div class="m-desc">25 zufällige HF-3A-Fragen inkl. Mehrfachauswahl &amp; eingestreuten Text-Minenfeldern.</div>
+            </div>
+            <div class="m-foot">
+              <label class="tgl" style="font-size:0.79rem;">
+                <input type="checkbox" id="chkSimMine" checked /><span>inkl. Minenfelder</span>
+              </label>
+              <button class="btn btn-acc" id="btnSim" type="button">Simulation starten</button>
+            </div>
+          </div>
+
+          <div class="mode mine-feat">
+            <div>
+              <div class="m-kick">💣 Dynamische Fehler &amp; Zahlen</div>
+              <div class="m-tit">Text-Minenfeld-Spezial (10 Praxistexte)</div>
+              <div class="m-desc">Wähle 2, 3, 4 oder 5 zufällige Dokumente (Unterweisungsentwurf, Leittext, § 60a UrhG, AEVO-Ablauf…) mit wechselnden Fehlern!</div>
+            </div>
+            <div class="m-foot">
+              <div class="pills" id="mineCntPills">
+                <button type="button" class="pill" data-mn="2">2</button>
+                <button type="button" class="pill acc-active" data-mn="3">3</button>
+                <button type="button" class="pill" data-mn="4">4</button>
+                <button type="button" class="pill" data-mn="5">5</button>
+              </div>
+              <button class="btn btn-acc" id="btnMineSpec" type="button">Minenfeld (3 Texte) →</button>
+            </div>
+          </div>
+
+          <div class="mode">
+            <div>
+              <div class="m-kick">☑ X aus 5 / X aus 6</div>
+              <div class="m-tit">Mehrfachauswahl-Drill (20 Aufgaben)</div>
+              <div class="m-desc">20 dynamische Mehrfachauswahl-Aufgaben mit klarem Anzahl-Hinweis („Genau 3 von 5 richtig“) &amp; Einzelauflösung.</div>
+            </div>
+            <div class="m-foot">
+              <span class="chip">20 Aufgaben</span>
+              <button class="btn btn-pri" id="btnMsDrill" type="button">Drill starten</button>
+            </div>
+          </div>
+
+          <div class="mode">
+            <div>
+              <div class="m-kick">Stufen &amp; Modelle</div>
+              <div class="m-tit">Reihenfolge- &amp; Zuordnungs-Drill (16 Aufgaben)</div>
+              <div class="m-desc">Bloom 1–6, Krathwohl, Dave, Vollständige Handlung, Maslow, Herzberg, 4-Stufen, Leittext, Rollenspiel &amp; AEVO.</div>
+            </div>
+            <div class="m-foot">
+              <span class="chip">16 Spezialaufgaben</span>
+              <button class="btn btn-pri" id="btnOrdDrill" type="button">Drill starten</button>
+            </div>
+          </div>
+
+          <div class="mode">
+            <div>
+              <div class="m-kick">Gezieltes Nachlernen</div>
+              <div class="m-tit">Fehlerspeicher-Training (<span id="errLbl">0</span>)</div>
+              <div class="m-desc">Falsch beantwortete oder abgelaufene Aufgaben erscheinen im Chaos-Modus in einem neuen Format!</div>
+            </div>
+            <div class="m-foot">
+              <button class="btn btn-pri" id="btnErr" type="button" disabled>Fehler üben</button>
+              <button class="btn btn-err btn-sm" id="btnAskReset" type="button" disabled>Reset</button>
+            </div>
+            <div class="cbox" id="cboxReset">
+              <span>Fehlerspeicher leeren?</span>
+              <button class="btn btn-err btn-sm" id="btnDoReset" type="button">Ja</button>
+              <button class="btn btn-sm" id="btnNoReset" type="button">Nein</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- THEMENBLÖCKE 1–8 -->
+      <div class="card">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <h2 style="font-size:1.03rem; font-weight:800;">Themenblock-Auswahl (HF 3A · Blöcke 1–8)</h2>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-sm" id="btnSelAll" type="button">Alle</button>
+            <button class="btn btn-sm" id="btnSelNone" type="button">Keine</button>
+          </div>
+        </div>
+        <div class="b-grid" id="blockGrid"></div>
+        <div class="b-act">
+          <span class="chip" id="selInfo">8 Blöcke ausgewählt (120 Fragen)</span>
+          <button class="btn btn-pri" id="btnStartSel" type="button">Ausgewählte Blöcke starten →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="vQuiz" class="view">
+      <div class="q-bar">
+        <div style="font-weight:800; font-size:0.94rem;" id="qProg">Aufgabe 1 von 25</div>
+        <div class="chips">
+          <span class="chip ok" id="okChip">✓ 0</span>
+          <span class="chip err" id="errChip">✕ 0</span>
+        </div>
+      </div>
+      <div class="ptrack"><div class="pfill" id="pFill"></div></div>
+
+      <!-- STRESS TIMER -->
+      <div class="tmr-box" id="tmrBox">
+        <div class="tmr-top">
+          <div class="tmr-clk ok" id="tmrClk">00:45</div>
+          <div class="tmr-info" id="tmrInfo">⏱️ 45 Sek. für 70 Wörter</div>
+        </div>
+        <div class="tmr-track"><div class="tmr-fill" id="tmrFill"></div></div>
+      </div>
+      <div class="to-banner" id="toBanner">⏱️ Zeit abgelaufen – 0 Punkte! Die vollständige Musterlösung ist unten eingeblendet.</div>
+
+      <div class="card">
+        <div class="q-badges">
+          <span class="bhf" id="qBlk">HF 3A · Block 1</span>
+          <span class="btrap" id="qTrap" style="display:none;">Format</span>
+          <span class="bstl" id="qStl" style="display:none;">Tarnmodus aktiv – erkenne die Falle selbst!</span>
+        </div>
+        <div class="q-txt" id="qTxt"></div>
+        <div class="hint-bar" id="hintBar">
+          <span id="hintTxt"></span>
+          <span class="cnt-pill" id="hintCnt"></span>
+        </div>
+        <div class="tbox" id="tBox"></div>
+        <div id="bodyHost"></div>
+
+        <!-- FEEDBACK -->
+        <div class="fb" id="fbBox">
+          <div class="fb-h" id="fbHead"></div>
+          <div id="fbContent"></div>
+        </div>
+
+        <div class="q-foot">
+          <span class="kbd">Tastatur: 1–6 wählen · Enter = Prüfen / Weiter</span>
+          <div style="display:flex; gap:9px; margin-left:auto;">
+            <button class="btn btn-sm" id="btnAbort" type="button">Auswerten</button>
+            <button class="btn btn-acc" id="btnCheck" type="button" style="display:none;">Prüfen</button>
+            <button class="btn btn-pri" id="btnNext" type="button" disabled>Nächste Aufgabe →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULT VIEW -->
+    <section id="vRes" class="view">
+      <div class="card">
+        <div class="r-hero">
+          <div>
+            <div class="m-kick">IHK-Auswertung (Notenschlüssel 1–6)</div>
+            <div class="s-big" id="rPct">0 %</div>
+            <div id="rSub" style="color:var(--muted); margin-top:4px;">0 von 0 Aufgaben richtig</div>
+            <div class="gpill" id="rGrade">Note</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:9px;">
+            <button class="btn btn-acc" id="btnRetryErr" type="button" style="display:none;">Fehler jetzt im neuen Format wiederholen</button>
+            <button class="btn btn-pri" id="btnRetryMix" type="button">Neuer Durchgang (frisch gemischt)</button>
+            <button class="btn" id="btnResHome" type="button">Zurück zum Startmenü</button>
+          </div>
+        </div>
+        <div class="r-grid">
+          <div>
+            <h3 style="font-size:0.97rem; font-weight:800; margin-bottom:10px;">Ergebnis nach Themenblöcken (1–8)</h3>
+            <div class="clist" id="rBlkChart"></div>
+          </div>
+          <div>
+            <h3 style="font-size:0.97rem; font-weight:800; margin-bottom:10px;">Fallen-Radar (alle 8 Formate)</h3>
+            <div class="clist" id="rFmtChart"></div>
+            <div id="rTimeBox" style="margin-top:11px; padding:10px 12px; border-radius:9px; background:var(--elev); border:1px solid var(--border); font-size:0.82rem; color:var(--muted);"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         1. ABSTURZSICHERER STORAGE-WRAPPER (KEY: aevo_4er_teil2_v1)
+         ===================================================================== */
+      const STORE_KEY = "aevo_4er_teil2_v1";
+      let mem = { learned: [], wrong: [], mastered: [], errors: [], bestPct: 0, stats: { timeouts: 0, runs: 0 }, theme: "dark" };
+
+      function loadSt() {
+        try {
+          const raw = window.localStorage.getItem(STORE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(mem));
+          const p = JSON.parse(raw);
+          const learned = Array.isArray(p.learned) ? p.learned : (Array.isArray(p.mastered) ? p.mastered : []);
+          const wrong = Array.isArray(p.wrong) ? p.wrong : (Array.isArray(p.errors) ? p.errors : []);
+          return {
+            learned, mastered: learned, wrong, errors: wrong,
+            bestPct: typeof p.bestPct === "number" ? p.bestPct : 0,
+            stats: Object.assign({ timeouts: 0, runs: 0 }, p.stats || {}),
+            theme: p.theme === "light" ? "light" : "dark"
+          };
+        } catch (e) {
+          return JSON.parse(JSON.stringify(mem));
+        }
+      }
+
+      let st = loadSt();
+      let learnedSet = new Set(st.learned);
+      let wrongSet = new Set(st.wrong);
+
+      function persist() {
+        const lArr = Array.from(learnedSet), wArr = Array.from(wrongSet);
+        st.learned = lArr; st.mastered = lArr;
+        st.wrong = wArr; st.errors = wArr;
+        mem = JSON.parse(JSON.stringify(st));
+        try { window.localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch (e) {}
+      }
+
+      if (st.theme === "light") document.documentElement.setAttribute("data-theme", "light");
+
+      /* =====================================================================
+         2. BLÖCKE, FORMATE & STRESS-PARAMETER
+         ===================================================================== */
+      const BLOCKS = [
+        { id: 1, name: "Lernziele & Operationalisierung (Mager, Kontrolle)", short: "B1 · Lernziele" },
+        { id: 2, name: "Taxonomien (Bloom, Krathwohl, Dave) & Handlungskompetenz", short: "B2 · Taxonomien" },
+        { id: 3, name: "Lerntheorien, Gedächtnis & Lernhemmungen", short: "B3 · Lerntheorien" },
+        { id: 4, name: "Motivation (Maslow, Herzberg, McGregor, Flow) & Kultur", short: "B4 · Motivation" },
+        { id: 5, name: "Klassische Methoden (4-Stufen, Lehrgespräch, Fragen)", short: "B5 · Klass. Meth." },
+        { id: 6, name: "Handlungsorientierte Methoden (Leittext, Projekt, Spiel)", short: "B6 · Handlungsor." },
+        { id: 7, name: "Medien, E-Learning, KI & Medienrecht (§ 60a UrhG/DSGVO)", short: "B7 · Medien/Recht" },
+        { id: 8, name: "Lerntransfer, Gütekriterien & Praktische AEVO-Prüfung", short: "B8 · Transfer/AEVO" }
+      ];
+
+      const FORMATS = [
+        { id: "chaos", label: "🎲 Zufalls-Chaos (Alle 8)", short: "Zufalls-Chaos" },
+        { id: "zm",    label: "1. 2×2-Zwillingsmatrix",    short: "2×2-Zwillingsmatrix" },
+        { id: "neg",   label: "2. Negativ-Frage (NICHT)",  short: "Negativ-Frage (NICHT)" },
+        { id: "quant", label: "3. All-Quantoren-Falle",    short: "All-Quantoren-Falle" },
+        { id: "weil",  label: "4. Weil-Falle",             short: "Weil-Falle" },
+        { id: "grid",  label: "5. Antwort-Raster (I–IV)",  short: "Antwort-Raster I–IV" },
+        { id: "ord",   label: "6. Reihenfolge/Zuordnung",  short: "Reihenfolge/Zuordnung" },
+        { id: "ms",    label: "7. Mehrfachauswahl (X/5–6)",short: "Mehrfachauswahl X/5–6" },
+        { id: "mine",  label: "8. Text-Minenfeld",         short: "Text-Minenfeld" }
+      ];
+
+      // Realistisch ~160 W/Min (0.375 s/W), Straff ~220 W/Min (0.273 s/W), Hardcore ~300 W/Min (0.20 s/W)
+      const STRESS = {
+        off:    { label: "Aus (Kein Countdown)",  base: 0,  perW: 0,     msF: 1,    mineF: 1 },
+        real:   { label: "Realistisch (~160 W/M)",base: 16, perW: 0.375, msF: 1.25, mineF: 1.35 },
+        straff: { label: "Straff (~220 W/M)",     base: 11, perW: 0.273, msF: 1.2,  mineF: 1.3 },
+        hard:   { label: "Hardcore (~300 W/M)",   base: 7,  perW: 0.20,  msF: 1.15, mineF: 1.25 }
+      };
+
+      /* =====================================================================
+         3. EXAKT 120 WISSENSFELDER (HF 3A) ALS KOMPAKTE ARRAY-TUPEL
+            [0:id, 1:bl, 2:topic, 3:ref, 4:stem, 5:tpl({A},{B}),
+             6:aR, 7:aW, 8:bR, 9:bW, 10:qW, 11:rR, 12:rW, 13:tip]
+         ===================================================================== */
+      const Q = [
+        // --- BLOCK 1 (1–15): Lernziele & Operationalisierung ---
+        [1,1,"Richtlernziel","§ 5 BBiG","Verortung und Spielraum von Richtlernzielen:",
+          "Richtlernziele sind stark abstrahiert, stehen im {A} und bieten {B}.",
+          "Ausbildungsberufsbild","Unterweisungsentwurf des Ausbilders","einen sehr großen Interpretationsspielraum","einen exakt messbaren Zeitmaßstab",
+          "Richtlernziele schreiben ausnahmslos jede einzelne Handbewegung minutengenau vor.",
+          "sie lediglich die groben Arbeitsgebiete eines Ausbildungsberufs umreißen","sie jede Unterweisung sekundengenau steuern",
+          "Richtlernziel = Ausbildungsberufsbild (abstrakt, großer Spielraum)."],
+        [2,1,"Groblernziel","Ausbildungsrahmenplan","Funktion von Groblernzielen im dualen System:",
+          "Groblernziele konkretisieren Richtziele, stehen im {A} und legen {B} fest.",
+          "Ausbildungsrahmenplan und betrieblichen Plan","Berufsausbildungsvertrag unter § 17 BBiG","mittelfristige Lerninhalte mit mittlerem Spielraum","die endgültige Prüfungsnote",
+          "Groblernziele ersetzen grundsätzlich jedes operationalisierte Feinlernziel in der Unterweisung.",
+          "sie den Übergang vom abstrakten Berufsbild zur konkreten Unterweisung bilden","sie bereits alle Hilfsmittel und Fehlerquoten einer Einzelunterweisung nennen",
+          "Groblernziel = Ausbildungsrahmenplan / betrieblicher Ausbildungsplan."],
+        [3,1,"Feinlernziel","Operationalisierung","Wesen und Zweck eines Feinlernziels:",
+          "Feinlernziele werden {A} formuliert und ermöglichen {B}.",
+          "vom Ausbilder für eine konkrete Unterweisung","vom Bundesministerium in der Ausbildungsordnung","eine eindeutige, objektive Lernzielkontrolle","einen maximalen Interpretationsspielraum",
+          "Feinlernziele sind ausschließlich für theoretische Berufsschulklausuren gedacht.",
+          "nur präzise beschriebenes Endverhalten objektiv überprüfbar ist","Feinlernziele absichtlich vage bleiben müssen",
+          "Feinlernziel = konkrete Unterweisung, minimaler Spielraum, objektiv prüfbar."],
+        [4,1,"Mager-Kriterien","Robert Mager","Die drei Pflichtbestandteile nach Robert Mager:",
+          "Ein operationalisiertes Feinlernziel nach Mager umfasst {A}, Bedingungen/Hilfsmittel sowie {B}.",
+          "ein beobachtbares Endverhalten (Handlungsverb)","eine innere Einstellung wie „verstehen“","einen messbaren Beurteilungsmaßstab","die Unterschrift des Betriebsrats",
+          "Nach Robert Mager genügt es stets zwingend, allein ein inneres Verb wie „kennen“ zu nennen.",
+          "Verhalten, Rahmenbedingungen und Qualitäts-/Zeitmaßstab gemeinsam jede Mehrdeutigkeit ausschließen","Verben wie „kennen“ am präzisesten messbar sind",
+          "Mager: 1. Endverhalten (beobachtbar) + 2. Bedingungen/Hilfsmittel + 3. Beurteilungsmaßstab."],
+        [5,1,"Beobachtbare Verben","Operationalisierung","Wahl geeigneter Verben bei Feinlernzielen:",
+          "Für ein korrektes Feinlernziel eignet sich das Verb {A}, während {B} ungeeignet ist.",
+          "„fachgerecht montieren“ oder „berechnen“","„verinnerlichen“ oder „wertschätzen“","„kennen“ oder „verstehen“","„zuordnen“ oder „protokollieren“",
+          "Das Verb „verstehen“ ist ausnahmslos das präziseste Verb für jedes Feinlernziel.",
+          "man äußerlich sichtbare Handlungen beobachten, innere Zustände aber nicht direkt messen kann","„verstehen“ immer schneller abgeprüft werden kann als praktisches Handeln",
+          "Keine inneren Verben (wissen, kennen, verstehen) – immer beobachtbare Handlungsverben!"],
+        [6,1,"Bedingungen (Mager)","Robert Mager","Bedeutung der „Bedingungen“ im Feinlernziel:",
+          "Die Bedingung legt fest, {A}, zum Beispiel {B}.",
+          "unter welchen Umständen und mit welchen Hilfsmitteln gehandelt wird","welche Note der Azubi in der Berufsschule hat","„mithilfe des Tabellenbuchs ohne Ausbilderhilfe“","„mit maximal zwei Rechtschreibfehlern“",
+          "Fehlerquoten und Zeitlimits gehören ausnahmslos zu den Bedingungen statt zum Maßstab.",
+          "Hilfsmittel und Ausgangssituation den realen Schwierigkeitsgrad der Aufgabe bestimmen","Zeitlimits niemals Teil des Beurteilungsmaßstabs sind",
+          "Bedingung = Womit/Unter welchen Umständen? Maßstab = Wie gut/Wie schnell?"],
+        [7,1,"Beurteilungsmaßstab","Robert Mager","Abgrenzung des Beurteilungsmaßstabs nach Mager:",
+          "Der Beurteilungsmaßstab definiert {A}, beispielsweise {B}.",
+          "die geforderte Mindestqualität, Genauigkeit oder Zeit","die benötigten Werkzeuge und Unterlagen","„innerhalb von 10 Minuten fehlerfrei nach DIN“","„anhand eines Kundenauftrags am PC“",
+          "Ein Beurteilungsmaßstab ist in der betrieblichen Unterweisung grundsätzlich überflüssig.",
+          "erst ein konkretes Kriterium festlegt, ab wann das Lernziel als erreicht gilt","die Nennung von Werkzeugen bereits die Qualität misst",
+          "Maßstab = Zeit, Fehlerzahl, Toleranz, Norm (Mindeststandard für Zielerreichung)."],
+        [8,1,"Offene vs. geschlossene Ziele","Didaktik","Unterschied zwischen geschlossenen und offenen Lernzielen:",
+          "Geschlossene Lernziele geben {A} exakt vor; offene Lernziele lassen {B} zu.",
+          "einen eindeutigen, standardisierten Lösungsweg","völlige Beliebigkeit ohne Ziel","eigene kreative Lösungswege (z. B. im Projekt)","keinerlei Qualitätsbewertung",
+          "In der beruflichen Bildung sind ausschließlich geschlossene Lernziele zulässig.",
+          "Standardabläufe (z. B. Sicherheit) geschlossene Ziele, komplexe Aufgaben aber offene Ziele erfordern","offene Lernziele überhaupt keine Kriterien kennen",
+          "Geschlossen = 1 exakter Weg (z. B. Sicherheit); Offen = mehrere gute Lösungen möglich (z. B. Projekt)."],
+        [9,1,"Lernziel vs. Lehrziel","Didaktik","Perspektivwechsel vom Lehrziel zum Lernziel:",
+          "Das Lernziel beschreibt das Ergebnis aus Sicht {A}, das Lehrziel die Absicht aus Sicht {B}.",
+          "des Auszubildenden (was er am Ende kann)","des Ausbilders (was er vortragen will)","des Lehrenden / Ausbilders","der zuständigen IHK",
+          "Moderne Berufspädagogik formuliert Ziele grundsätzlich nur aus Sicht des vortragenden Ausbilders.",
+          "kompetenzorientierte Didaktik vom Lernergebnis (Outcome) des Azubis her plant","Lehrziele immer präziser sind als operationalisierte Lernziele",
+          "Lernziel = Azubi-Perspektive („Der Azubi kann…“); Lehrziel = Ausbilder-Perspektive."],
+        [10,1,"Lernzieltransparenz","Unterweisung","Wirkung der Bekanntgabe des Lernziels am Beginn:",
+          "Nennt der Ausbilder das Lernziel zu Beginn, erhöht dies {A} und ermöglicht dem Azubi {B}.",
+          "Orientierung, Sinnstiftung und Motivation","Prüfungsangst und Zeitdruck","gezielte Selbststeuerung und Selbstkontrolle","das Überspringen der Sicherheitsunterweisung",
+          "Das Lernziel darf dem Auszubildenden niemals vor dem Ende der Unterweisung genannt werden.",
+          "Lernende Informationen besser verarbeiten, wenn sie das Ziel und den Nutzen kennen","Überraschungsziele die höchste Behaltensleistung erzeugen",
+          "Lernziel zu Beginn klar nennen = Transparenz + Motivation + bessere Verankerung."],
+        [11,1,"Lernzielkontrolle","Erfolgskontrolle","Hauptfunktion der Lernzielkontrolle in der Unterweisung:",
+          "Die Lernzielkontrolle prüft {A} und dient primär {B}.",
+          "ob das formulierte Feinlernziel tatsächlich erreicht wurde","der Suche nach Gründen für eine Abmahnung","der gezielten Rückmeldung und Steuerung weiterer Lernschritte","dem bloßen Abhaken im Berichtsheft",
+          "Lernzielkontrollen dienen ausschließlich der disziplinarischen Sanktionierung von Fehlern.",
+          "sie sichtbar macht, wo noch Übungsbedarf besteht und Erfolgserlebnisse bewusst macht","Kontrollen erst nach drei Jahren in der Abschlussprüfung sinnvoll sind",
+          "Lernzielkontrolle = direkter Abgleich mit dem Feinlernziel (Feedback & Steuerung)."],
+        [12,1,"Lernziel vs. Ausbildungsziel","§ 1 Abs. 3 BBiG","Abgrenzung Ausbildungsziel (§ 1 BBiG) vs. Feinlernziel:",
+          "Das Ausbildungsziel nach § 1 Abs. 3 BBiG beschreibt {A}, während ein Feinlernziel {B} fokussiert.",
+          "die umfassende berufliche Handlungsfähigkeit am Ende der Ausbildung","eine einzelne 15-minütige Unterweisung","einen kleinen, direkt prüfbaren Lernschritt","den gesamten DQR-Rahmen",
+          "Ausbildungsziel und Feinlernziel sind im BBiG ausnahmslos identisch definiert.",
+          "Feinlernziele kleinteilige Bausteine auf dem Weg zum übergeordneten Ausbildungsziel sind","Feinlernziele direkt im § 1 BBiG aufgelistet stehen",
+          "Ausbildungsziel = großes Gesamtziel am Ende; Feinlernziel = einzelner Unterweisungsschritt."],
+        [13,1,"Unter- & Überforderung Ziele","Passung","Anpassung von Lernzielen an das Leistungsniveau:",
+          "Lernziele müssen sich am {A} orientieren, um weder {B} noch Langeweile zu erzeugen.",
+          "aktuellen Vorwissen und Entwicklungsstand des Azubis","persönlichen Lieblingsthema des Ausbilders","Überforderung (Angst/Resignation)","Sicherheit am Arbeitsplatz",
+          "Lernziele müssen für alle Azubis eines Jahrgangs zwingend identisch hoch angesetzt werden.",
+          "nur erreichbare, leicht fordernde Ziele Kompetenzerleben und Motivation aufbauen","ständige Maximalüberforderung am schnellsten zum Erfolg führt",
+          "Lernziele an Vorwissen & Lehrjahr anpassen (Zone der nächsten Entwicklung)."],
+        [14,1,"Beobachtbarkeit affektiv","Lernzielkontrolle","Überprüfung affektiver Lernziele in der Praxis:",
+          "Affektive Lernziele (Haltungen) sind {A} prüfbar und zeigen sich erst {B}.",
+          "nur indirekt über beobachtbare Verhaltensindikatoren","direkt durch einen 2-Minuten-Multiple-Choice-Test","langfristig im realen Arbeitsalltag (z. B. freiwilliges Tragen von PSA)","sofort durch mündliches Auswendigaufsagen",
+          "Affektive Lernziele lassen sich ausnahmslos in einer 5-minütigen schriftlichen Abfrage sicher nachweisen.",
+          "ein Azubi erwünschte Antworten aufsagen kann, ohne die Haltung wirklich zu leben","Einstellungen im Beruf grundsätzlich nicht relevant sind",
+          "Affektive Ziele sind nur indirekt über nachhaltiges Verhalten im Alltag beobachtbar!"],
+        [15,1,"Teilziele / Sequenzierung","Didaktik","Aufteilung komplexer Lernziele in Teilziele:",
+          "Komplexe Aufgaben werden in {A} zerlegt, sodass {B}.",
+          "logisch aufeinander aufbauende Teilziele","zusammenhanglose Einzelfakten","Zwischenerfolge sichtbar werden und das Arbeitsgedächtnis entlastet bleibt","keine Abschlusskontrolle mehr nötig ist",
+          "Komplexe Lernziele dürfen niemals in kleinere Teilziele zerlegt werden.",
+          "kleine, bewältigbare Schritte Erfolgserlebnisse schaffen und Überlastung verhindern","das Arbeitsgedächtnis unbegrenzt viele neue Schritte gleichzeitig speichert",
+          "Komplexe Ziele in logische Teilziele gliedern → sichtbare Zwischenerfolge!"],
+
+        // --- BLOCK 2 (16–30): Lernbereiche, Taxonomien & Handlungskompetenz ---
+        [16,2,"Kognitiver Lernbereich","Lernbereiche","Einordnung des kognitiven Lernbereichs:",
+          "Der kognitive Lernbereich umfasst {A}, etwa das {B}.",
+          "Wissen, Denken, Verstehen und Problemlösen","manuelle Fingerfertigkeit und Bewegungsabläufe","Kalkulieren eines Angebots nach Schema","wertschätzende Reagieren auf Beschwerden",
+          "Der kognitive Lernbereich betrifft ausschließlich manuelle Bewegungsabläufe.",
+          "kognitive Ziele geistige und intellektuelle Fähigkeiten ansprechen","Motorik den Kern des kognitiven Bereichs bildet",
+          "Kognitiv = Kopf (Wissen, Denken, Analysieren, Problemlösen)."],
+        [17,2,"Psychomotorischer Bereich","Lernbereiche","Einordnung des psychomotorischen Lernbereichs:",
+          "Der psychomotorische Bereich zielt auf {A}, beispielsweise das {B}.",
+          "manuelle Fertigkeiten, Koordination und Bewegungsabläufe","Auswendiglernen von Gesetzesparagraphen","fachgerechte Löten, Sägen oder Filetieren","Entwickeln von Umweltbewusstsein",
+          "Der psychomotorische Bereich kommt ausschließlich im Schulsport vor.",
+          "hier das Zusammenspiel von Wahrnehmung (Psycho) und Bewegung (Motorik) trainiert wird","manuelle Tätigkeiten keinerlei kognitive Wahrnehmung erfordern",
+          "Psychomotorisch = Hand (Fertigkeiten, Bewegungsabläufe, Koordination)."],
+        [18,2,"Affektiver Lernbereich","Lernbereiche","Einordnung des affektiven Lernbereichs:",
+          "Der affektive Bereich betrifft {A}, wie etwa {B}.",
+          "Einstellungen, Werthaltungen, Gefühle und Bereitschaften","reine Rechenverfahren und Fachbegriffe","Sicherheitsbewusstsein, Sorgfalt und Kundenempathie","das präzise Ablesen einer Messuhr",
+          "Der affektive Lernbereich spielt in technischen Ausbildungsberufen grundsätzlich keine Rolle.",
+          "berufliches Handeln neben Wissen und Können auch von inneren Haltungen getragen wird","Sorgfalt und Sicherheitsbewusstsein reine Rechenaufgaben sind",
+          "Affektiv = Herz (Haltungen, Werte, Einstellungen, Verantwortungsbewusstsein)."],
+        [19,2,"Bloom Stufen 1–2","Bloom (1956)","Kognitive Taxonomie nach Bloom (Stufen 1 und 2):",
+          "Stufe 1 ist {A} (reine Reproduktion), Stufe 2 ist {B} (Zusammenhänge in eigenen Worten erklären).",
+          "Wissen (Erinnern)","Anwenden","Verstehen","Analyse",
+          "Reines Auswendiglernen auf Stufe 1 entspricht bereits dem tiefen Verstehen auf Stufe 2.",
+          "Verstehen über bloßes Aufsagen hinausgeht und Sinnzusammenhänge erfasst","Reproduktion bereits die höchste kognitive Stufe darstellt",
+          "Bloom 1–2: Wissen → Verstehen."],
+        [20,2,"Bloom Stufen 3–4","Bloom (1956)","Kognitive Taxonomie nach Bloom (Stufen 3 und 4):",
+          "Auf Stufe 3 ({A}) nutzt der Azubi Regeln in konkreten Fällen; auf Stufe 4 ({B}) zerlegt er komplexe Probleme in Einzelteile.",
+          "Anwenden","Verstehen","Analyse","Bewertung",
+          "Analyse liegt in der Bloom-Taxonomie grundsätzlich unterhalb von Anwenden.",
+          "Analyse das Erkennen von Strukturen, Ursachen und Beziehungen erfordert","Anwenden bereits das Erfinden völlig neuer Theorien bedeutet",
+          "Bloom 3–4: Anwenden → Analyse."],
+        [21,2,"Bloom Stufen 5–6","Bloom (1956)","Höchste kognitive Taxonomiestufen nach Bloom (5 und 6):",
+          "Stufe 5 ist {A} (Neues zusammenfügen/entwickeln), Stufe 6 ist {B} (kriteriengeleitet urteilen; revidiert vertauscht).",
+          "Synthese","Analyse","Bewertung","Anwenden",
+          "In der klassischen Bloom-Taxonomie ist Anwenden die allerhöchste sechste Stufe.",
+          "Synthese Elemente neu kombiniert und Bewertung kritisch anhand von Maßstäben urteilt","Bewertung auf Stufe 2 direkt nach Wissen liegt",
+          "Klassisch Bloom 1–6: Wissen → Verstehen → Anwenden → Analyse → Synthese → Bewertung."],
+        [22,2,"Krathwohl Affektiv 1–2","Krathwohl","Affektive Taxonomie nach Krathwohl (untere Stufen):",
+          "Sie beginnt mit Stufe 1 {A} (Aufmerksamkeit) und führt zu Stufe 2 {B} (aktives Mitmachen).",
+          "Aufnehmen (Wahrnehmen)","Werten","Reagieren","Wertordnung aufbauen",
+          "Auf Stufe 1 nach Krathwohl sind berufliche Werte bereits vollständig verinnerlicht.",
+          "Haltungen zunächst Wahrnehmung und danach erste aktive Beteiligung voraussetzen","Aufnehmen bereits selbstständiges Vertreten von Werten meint",
+          "Krathwohl 1–2: Aufnehmen → Reagieren."],
+        [23,2,"Krathwohl Affektiv 3–5","Krathwohl","Affektive Taxonomie nach Krathwohl (höhere Stufen):",
+          "Über Stufe 3 ({A}) und Stufe 4 (Wertordnung aufbauen) erreicht der Lernende Stufe 5: {B}.",
+          "Werten (Werte akzeptieren/bevorzugen)","Reagieren","Bestimmtsein durch Werte (Verinnerlichung)","bloßes Nachahmen unter Aufsicht",
+          "Stufe 5 nach Krathwohl wird stets schon nach einer einmaligen mündlichen Belehrung erreicht.",
+          "erst auf Stufe 5 Werte das Handeln dauerhaft und selbstverständlich prägen","Werten erst nach dem Aufbau einer kompletten Wertordnung stattfindet",
+          "Krathwohl 1–5: Aufnehmen → Reagieren → Werten → Wertordnung → Bestimmtsein durch Werte."],
+        [24,2,"Dave Psychomotorik 1–2","Dave","Psychomotorische Taxonomie nach Dave (Basisstufen):",
+          "Stufe 1 ist {A} (Bewegung nach Vorbild nachmachen), Stufe 2 ist {B} (Ausführung nach Anleitung ohne Vormachen).",
+          "Imitation (Nachahmung)","Präzision","Manipulation (Ausführung nach Anweisung)","Naturalisierung",
+          "Naturalisierung ist in der Dave-Taxonomie immer die allererste Stufe beim Anfänger.",
+          "der Lernende sich von der direkten optischen Vorlage löst und nach verbaler/schriftlicher Anleitung handelt","Imitation erst nach vollkommener Automatisierung folgt",
+          "Dave 1–2: Imitation → Manipulation."],
+        [25,2,"Dave Psychomotorik 3–5","Dave","Psychomotorische Taxonomie nach Dave (höhere Stufen):",
+          "Auf Stufe 3 ({A}) arbeitet der Azubi genau und selbstständig; Stufe 4 ist {B} und Stufe 5 Naturalisierung (Automatisierung).",
+          "Präzision","Imitation","Handlungsgliederung (Koordination)","Manipulation",
+          "Präzision entsteht grundsätzlich erst nach vollständiger Automatisierung auf Stufe 5.",
+          "komplexe Bewegungen erst nach Einzelpräzision koordiniert und schließlich automatisiert werden","Handlungsgliederung unterhalb von Imitation steht",
+          "Dave 1–5: Imitation → Manipulation → Präzision → Handlungsgliederung → Naturalisierung."],
+        [26,2,"Fach- & Methodenkompetenz","KMK / BBiG","Abgrenzung Fachkompetenz vs. Methodenkompetenz:",
+          "Fachkompetenz meint {A}, während Methodenkompetenz {B} beschreibt.",
+          "berufsspezifisches Wissen und Können sachgerecht anzuwenden","reine soziale Teamfähigkeit","systematisches Planen, Informationsbeschaffung und Problemlösetechniken","das Auswendiglernen einzelner Paragraphen",
+          "Methodenkompetenz ist ausschließlich für Ausbilder, niemals aber für Auszubildende relevant.",
+          "Methodenkompetenz als Schlüsselqualifikation den Transfer auf neue Aufgaben ermöglicht","Fachkompetenz allein ohne Methoden jedes neue Problem löst",
+          "Fachkompetenz = Was (Berufswissen); Methodenkompetenz = Wie (Planen, Lernen, Problemlösen)."],
+        [27,2,"Sozial- & Selbstkompetenz","KMK / BBiG","Abgrenzung Sozialkompetenz vs. Selbstkompetenz:",
+          "Sozialkompetenz zeigt sich in {A}; Selbstkompetenz (Personalkompetenz) in {B}.",
+          "Teamfähigkeit, Kommunikation, Empathie und Konfliktfähigkeit","isoliertem Einzelarbeiten ohne Absprache","Eigenverantwortung, Zuverlässigkeit und Selbstreflexion","schnellem Maschinenschreiben",
+          "Sozialkompetenz und Selbstkompetenz sind ausnahmslos identische Begriffe.",
+          "Sozialkompetenz das Miteinander und Selbstkompetenz den verantwortlichen Umgang mit sich selbst steuert","Selbstkompetenz ausschließlich Fachwissen im Beruf meint",
+          "Sozialkompetenz = Wir (Team/Kunden); Selbstkompetenz = Ich (Zuverlässigkeit/Reflexion)."],
+        [28,2,"Vollständige Handlung (1–3)","Handlungsorientierung","Erste drei Phasen der vollständigen Handlung:",
+          "Die vollständige Handlung beginnt mit 1. {A}, 2. {B} und 3. Entscheiden.",
+          "Informieren (Auftrag erfassen)","Ausführen","Planen (Arbeitsschritte festlegen)","Kontrollieren",
+          "In einer vollständigen Handlung beginnt der Azubi stets direkt mit dem Ausführen ohne Planung.",
+          "vor der Ausführung erst Informationen beschafft, geplant und der Plan abgestimmt werden muss","Entscheiden immer vor dem Informieren erfolgt",
+          "Phasen 1–3: Informieren → Planen → Entscheiden."],
+        [29,2,"Vollständige Handlung (4–6)","Handlungsorientierung","Letzte drei Phasen der vollständigen Handlung:",
+          "Nach dem Entscheiden folgen 4. Ausführen, 5. {A} (Soll-Ist-Abgleich) und 6. {B} (Reflexion für künftige Aufträge).",
+          "Kontrollieren","Planen","Bewerten (Auswerten)","Informieren",
+          "Bewerten findet in der vollständigen Handlung grundsätzlich immer vor dem Kontrollieren statt.",
+          "erst nach objektiver Kontrolle der Ergebnisse eine reflektierte Bewertung und Lernübertragung möglich ist","Kontrollieren und Bewerten aus Zeitgründen weggelassen werden",
+          "Phasen 4–6: Ausführen → Kontrollieren → Bewerten."],
+        [30,2,"Vollständig vs. unvollständig","Didaktik","Bedeutung der vollständigen Handlung für Handlungskompetenz:",
+          "Führt ein Azubi nur fremde Pläne aus, liegt eine {A} vor; erst alle 6 Phasen fördern {B}.",
+          "unvollständige (fremdgesteuerte) Handlung","vollständige Handlung","umfassende berufliche Handlungskompetenz","reines mechanisches Drill-Lernen",
+          "Unvollständige Handlungen fördern grundsätzlich mehr Selbstständigkeit als vollständige Handlungen.",
+          "nur das eigenständige Planen, Entscheiden und Kontrollieren Denken und Handeln dauerhaft verknüpft","Planen und Bewerten ausschließlich Aufgabe von Führungskräften ist",
+          "Alle 6 Phasen selbst durchlaufen = vollständige Handlung = höchste Handlungskompetenz!"],
+
+        // --- BLOCK 3 (31–45): Lerntheorien, Gedächtnis & Lernhemmungen ---
+        [31,3,"Behaviorismus","Lerntheorien","Grundprinzip des Behaviorismus (Black-Box-Modell):",
+          "Der Behaviorismus betrachtet das Gehirn als {A} und erklärt Lernen über {B}.",
+          "nicht beobachtbare „Black Box“","aktiv konstruierendes Netzwerk","Verknüpfungen von Reiz, Reaktion und Konsequenz","rein innere Einsicht ohne Umweltkontakt",
+          "Der Behaviorismus stellt ausschließlich innere Denk- und Bewusstseinsprozesse in den Mittelpunkt.",
+          "Behavioristen nur äußerlich beobachtbares Verhalten und dessen Verstärkung analysieren","Verstärkung im Behaviorismus keine Rolle spielt",
+          "Behaviorismus = Reiz → [Black Box] → Reaktion + Konsequenz."],
+        [32,3,"Klassisches Konditionieren","Iwan Pawlow","Klassisches Konditionieren nach Pawlow:",
+          "Durch wiederholte Kopplung eines {A} mit einem unbedingten Reiz entsteht eine {B}.",
+          "neutralen Reizes","negativen Verstärkers","bedingte (gelernte) Reaktion","bewusste kognitive Problemlösung",
+          "Klassisches Konditionieren funktioniert ausschließlich über finanzielle Belohnungen.",
+          "auch emotionale Reaktionen (z. B. Prüfungsangst beim Betreten eines Raums) so unbewusst gekoppelt werden","Pawlow ausschließlich mit bewusster Einsicht gearbeitet hat",
+          "Pawlow (Klassisch): Neutraler Reiz + Unbedingter Reiz → Bedingte Reaktion."],
+        [33,3,"Operantes Konditionieren","B. F. Skinner","Operantes Konditionieren nach Skinner:",
+          "Erwünschtes Verhalten wird häufiger durch {A} (Angenehmes geben) oder {B} (Unangenehmes wegnehmen).",
+          "positive Verstärkung (z. B. Lob)","Bestrafung Typ I","negative Verstärkung (z. B. Wegfall von Zusatzkontrolle)","Löschung durch Ignorieren",
+          "Negative Verstärkung nach Skinner ist ausnahmslos dasselbe wie eine harte Bestrafung.",
+          "sowohl positive als auch negative Verstärkung die Auftretenswahrscheinlichkeit erwünschten Verhaltens erhöhen","negative Verstärkung ein Verhalten abschwächt",
+          "Falle: Negative Verstärkung ≠ Strafe! Sie BELOHNT durch Wegnahme von etwas Unangenehmem."],
+        [34,3,"Kognitivismus","Jean Piaget","Lernen durch Einsicht im Kognitivismus (u. a. Piaget):",
+          "Der Kognitivismus sieht Lernen als {A}, bei dem vorhandene Schemata durch {B} weiterentwickelt werden.",
+          "aktiven Informationsverarbeitungsprozess im Gehirn","passives Konditionieren von Reflexen","Assimilation und Akkommodation (Einsicht / Aha-Erlebnis)","ständige Bestrafung",
+          "Im Kognitivismus wird das Gehirn grundsätzlich als leere Black Box ignoriert.",
+          "Wissen durch Verstehen von Strukturen und Problemlösen transferfähig wird","Einsicht im Kognitivismus keine Rolle spielt",
+          "Kognitivismus = Informationsverarbeitung, Schemata (Piaget), Einsicht („Aha-Effekt“)."],
+        [35,3,"Konstruktivismus","Lerntheorien","Grundprinzip des Konstruktivismus (situiertes Lernen):",
+          "Wissen lässt sich nicht einfach {A}, sondern wird vom Lernenden {B} selbst konstruiert.",
+          "1:1 vom Ausbilder in den Kopf übertragen","durch aktives Handeln erarbeiten","aktiv auf Basis eigener Vorerfahrungen in realen Situationen","passiv im Frontalvortrag",
+          "Der reine Frontalvortrag ist ausnahmslos die typischste Methode des Konstruktivismus.",
+          "Lernen ein individueller Konstruktionsprozess in authentischen Kontexten ist (Ausbilder = Lernbegleiter)","Wissen wie eine Datei direkt kopiert werden kann",
+          "Konstruktivismus = Wissen wird selbst konstruiert; Ausbilder = Coach/Lernbegleiter."],
+        [36,3,"Modelllernen","Albert Bandura","Sozial-kognitives Lernen am Modell nach Bandura:",
+          "Lernen am Modell verläuft über {A} (Aufmerksamkeit, Behalten) und {B} (Reproduktion, Motivation).",
+          "Aneignungsphase","Verstärkungsphase","Ausführungsphase","Vergessensphase",
+          "Modelllernen funktioniert grundsätzlich völlig unabhängig von der Vorbildfunktion des Ausbilders.",
+          "Beobachter Verhalten nur nachahmen, wenn das Modell glaubwürdig und erfolgreich erlebt wird","Aufmerksamkeit erst nach der Ausführung nötig ist",
+          "Bandura: Aneignung (Aufmerksamkeit, Behalten) → Ausführung (Reproduktion, Motivation) → Vorbild!"],
+        [37,3,"Drei-Speicher-Modell","Gedächtnis","Informationsfluss im Drei-Speicher-Modell:",
+          "Reize gelangen vom {A} (Sekundenbruchteile) über das {B} (begrenzte Kapazität, ca. 7±2) ins Langzeitgedächtnis.",
+          "Ultrakurzzeitgedächtnis (sensorisches Register)","Langzeitgedächtnis","Kurzzeit-/Arbeitsgedächtnis","prozeduralen Gedächtnis",
+          "Das Kurzzeitgedächtnis speichert ausnahmslos unbegrenzt viele neue Einzelfakten gleichzeitig.",
+          "nur aufmerksam gefilterte und aktiv verarbeitete Informationen das Langzeitgedächtnis erreichen","Reize direkt ohne Arbeitsgedächtnis dauerhaft gespeichert werden",
+          "Ultrakurzzeit → Kurzzeit/Arbeitsgedächtnis (Flaschenhals!) → Langzeitgedächtnis."],
+        [38,3,"Chunking","Arbeitsgedächtnis","Entlastung des Kurzzeitgedächtnisses durch Chunking:",
+          "Durch Chunking werden Einzelinformationen {A}, wodurch {B}.",
+          "zu sinnvollen Sinneinheiten (Blöcken) gebündelt","einzeln ohne Zusammenhang auswendig gelernt","die effektive Aufnahmekapazität des Arbeitsgedächtnisses steigt","keine Wiederholung mehr nötig ist",
+          "Chunking verringert grundsätzlich die Merkfähigkeit des menschlichen Arbeitsgedächtnisses.",
+          "das Arbeitsgedächtnis ca. 4–7 Chunks halten kann – egal ob ein Chunk ein Zeichen oder ein ganzer Block ist","Chunking Informationen künstlich verkompliziert",
+          "Chunking = Bündeln zu sinnvollen Einheiten (z. B. Telefonnummern in Blöcken)."],
+        [39,3,"Ebbinghaus-Kurve","Hermann Ebbinghaus","Erkenntnisse der Ebbinghausschen Vergessenskurve:",
+          "Der stärkste Vergessensverlust tritt {A} ein; Gegenmittel ist {B}.",
+          "bereits kurz nach dem Lernen (erste Stunden/Tage)","erst nach mehreren Monaten","verteiltes Wiederholen in wachsenden Abständen","einmaliges nächtliches Durchpauken",
+          "Nach Ebbinghaus bleiben einmalig gehörte Inhalte ausnahmslos zu 90 % dauerhaft gespeichert.",
+          "Wiederholungen nach 1 Tag, 1 Woche und 1 Monat die Gedächtnisspur dauerhaft festigen","einmaliges Lesen die stabilste Gedächtnisspur erzeugt",
+          "Ebbinghaus: Steiler Abfall am Anfang → verteiltes Wiederholen + Anwenden flacht die Kurve ab."],
+        [40,3,"Proaktive Hemmung","Lernhemmungen","Wirkungsrichtung der proaktiven Hemmung:",
+          "Bei der proaktiven Hemmung stört {A} das Behalten von {B}.",
+          "bereits früher Gelerntes","später neu Gelerntes","neu hinzukommendem Stoff","altem Vorwissen",
+          "Proaktive Hemmung wirkt grundsätzlich immer rückwärts vom Neuen auf das Alte.",
+          "„pro“ (vorwärtswirkend) bedeutet, dass alte Gedächtnisinhalte neue überlagern","altes Wissen neues Lernen niemals stören kann",
+          "Proaktiv = VORWÄRTS (Altes hemmt Neues)."],
+        [41,3,"Retroaktive Hemmung","Lernhemmungen","Wirkungsrichtung der retroaktiven Hemmung:",
+          "Bei der retroaktiven Hemmung überlagert {A} das Behalten von {B}.",
+          "später neu Gelerntes","früher Gelerntes","kurz zuvor Gelerntem","erst morgen Gelerntem",
+          "Lernpausen und Schlaf verstärken die retroaktive Hemmung grundsätzlich erheblich.",
+          "„retro“ (rückwärtswirkend) bedeutet, dass neue Inhalte frische, noch nicht gefestigte Spuren stören","sofortiges Weiterpauken ohne Pause retroaktive Hemmung verhindert",
+          "Retroaktiv = RÜCKWÄRTS (Neues hemmt kurz zuvor Gelerntes) → Pausen & Schlaf helfen!"],
+        [42,3,"Ranschburgsche Hemmung","Ähnlichkeitshemmung","Ähnlichkeitshemmung (Ranschburgsche Hemmung):",
+          "Werden {A} direkt hintereinander unterwiesen, kommt es zu Verwechslungen; Gegenmittel ist {B}.",
+          "sehr ähnliche Inhalte (z. B. ähnliche Fachbegriffe/Formeln)","völlig unterschiedliche Themen","zeitliche Trennung und deutliche Kontrastierung","noch schnelleres Hintereinander-Abfragen",
+          "Sehr ähnliche Fachbegriffe sollten stets zwingend unmittelbar in derselben Minute gelehrt werden.",
+          "ähnliche Gedächtnisspuren im Arbeitsgedächtnis miteinander verschmelzen","Kontrastierung die Verwechslungsgefahr erhöht",
+          "Ranschburgsche Hemmung: Ähnliches zeitlich trennen oder klar kontrastieren!"],
+        [43,3,"Ekphorische Hemmung","Lernhemmungen","Wesen der ekphorischen Hemmung (Abrufhemmung):",
+          "Bei der ekphorischen Hemmung ist der Stoff {A}, aber {B} (z. B. durch Stress/Blackout).",
+          "eigentlich im Langzeitgedächtnis gespeichert","überhaupt nicht gelernt worden","der momentane Abruf ist blockiert","das Langzeitgedächtnis dauerhaft gelöscht",
+          "Bei einer ekphorischen Hemmung ist das gelernte Wissen ausnahmslos unwiderruflich gelöscht.",
+          "„Ekphorie“ den Abruf bezeichnet, der durch Stress oder Angst (Affekthemmung) kurzzeitig blockiert wird","Blackouts nur bei fehlendem Lernen auftreten",
+          "Ekphorische Hemmung = Abrufblockade (Wissen ist da, aber kurzzeitig nicht abrufbar)."],
+        [44,3,"Assoziative Hemmung","Lernhemmungen","Wesen der assoziativen (reproduktiven) Hemmung:",
+          "Ist ein Begriff bereits fest mit {A} verknüpft, erschwert dies {B} mit demselben Reiz.",
+          "einer alten Bedeutung oder Handlung","völlig neuen Themen","das Neulernen einer zweiten, anderen Verknüpfung","das Vergessen",
+          "Bestehende feste Verknüpfungen erleichtern das Umlernen gegensätzlicher Abläufe grundsätzlich immer.",
+          "die alte, starke Assoziation beim Abruf immer wieder dazwischenfunkt","Umlernen genauso schnell geht wie Neulernen",
+          "Assoziative Hemmung: Alte feste Verknüpfung stört neue Verknüpfung zum selben Reiz."],
+        [45,3,"Lernkanäle (Vester)","Frederic Vester","Lernkanäle nach Vester und Mehrkanallernen:",
+          "Vester unterscheidet visuell, auditiv, {A} und {B}; am wirksamsten ist das Mehrkanallernen.",
+          "haptisch / kinästhetisch","kognitiv","kommunikativ (intellektuell)","affektiv",
+          "Reines passives Zuhören im Vortrag erzielt nach Vester ausnahmslos die höchste Behaltensquote.",
+          "die Aktivierung mehrerer Sinneskanäle (Sehen + Hören + Selbst tun + Erklären) dichtere Gedächtnisspuren bildet","jeder Mensch biologisch nur einen einzigen Sinn nutzen kann",
+          "Vester: Visuell, auditiv, haptisch, kommunikativ → Mehrkanallernen (selbst tun & erklären) wirkt am stärksten!"],
+
+        // --- BLOCK 4 (46–60): Motivation, Lernkultur & Lernpsychologie ---
+        [46,4,"Intrinsisch vs. Extrinsisch","Motivationspsychologie","Unterscheidung intrinsischer und extrinsischer Motivation:",
+          "Intrinsische Motivation entsteht {A}, extrinsische Motivation durch {B}.",
+          "aus der Aufgabe selbst (Interesse, Sinn, Freude)","ausschließlich durch Geldprämien","äußere Anreize (Lob, Noten, Geld, Vermeidung von Strafe)","innere Neugier an der Sache",
+          "Extrinsische Anreize wie ehrliches Lob sind in der Ausbildung grundsätzlich schädlich.",
+          "intrinsische Motivation nachhaltiger wirkt, aber ehrliches Feedback als äußerer Impuls sinnvoll unterstützt","nur Geldprämien echte Lernfreude erzeugen",
+          "Intrinsisch = von innen (Sache selbst); extrinsisch = von außen (Belohnung/Druck)."],
+        [47,4,"Korrumpierungseffekt","Motivationspsychologie","Korrumpierungseffekt (Verdrängung innerer Motivation):",
+          "Wird eine ohnehin {A} Tätigkeit zusätzlich mit {B} belohnt, kann die innere Motivation danach sinken.",
+          "intrinsisch motivierte","völlig uninteressante","erwarteten materiellen Belohnungen (Geld/Prämien)","ehrlichem, informativem Feedback",
+          "Materielle Belohnungen steigern bereits vorhandene intrinsische Motivation ausnahmslos dauerhaft.",
+          "der Lernende die Aufgabe dann als fremdgesteuertes Mittel zum Zweck wahrnimmt","informatives Feedback die Motivation zerstört",
+          "Korrumpierungseffekt: Materielle Belohnungen können bestehende intrinsische Motivation verdrängen!"],
+        [48,4,"Maslow Defizitbedürfnisse","Abraham Maslow","Defizitbedürfnisse in der Maslow-Pyramide (Stufen 1–4):",
+          "Physiologie, {A}, soziale Bedürfnisse und {B} sind Defizitbedürfnisse, die bei Erfüllung gesättigt sind.",
+          "Sicherheit","Selbstverwirklichung","Wertschätzung (Anerkennung)","Macht",
+          "Selbstverwirklichung ist nach Maslow ein sättigbares Defizitbedürfnis auf Stufe 2.",
+          "Maslow zwischen sättigbaren Mangelbedürfnissen (1–4) und unbegrenztem Wachstum (5) unterscheidet","Defizitbedürfnisse erst nach Selbstverwirklichung entstehen",
+          "Maslow 1–4 = Defizitbedürfnisse (sättigbar); Stufe 5 = Wachstumsbedürfnis (Selbstverwirklichung)."],
+        [49,4,"Maslow Praxis","Abraham Maslow","Konsequenz der Maslow-Pyramide für die Ausbildung:",
+          "Erst wenn {A} (sichere Lernatmosphäre, Zugehörigkeit im Team) erfüllt sind, entfaltet der Azubi {B}.",
+          "Sicherheits- und soziale Bedürfnisse","die höchste Tarifgruppe","Eigeninitiative, Kreativität und Selbstverwirklichung","reine körperliche Grundbedürfnisse",
+          "Bei akuter Ausgrenzung im Team erreichen Auszubildende grundsätzlich ihre höchste Kreativität.",
+          "Angst vor Fehlern oder fehlende Zugehörigkeit höhere Lern- und Wachstumsbedürfnisse blockiert","Sicherheit im Betrieb für Motivation unerheblich ist",
+          "Erst Sicherheit & Zugehörigkeit schaffen → dann wachsen Anerkennung & Eigeninitiative."],
+        [50,4,"Herzberg Hygienefaktoren","Frederick Herzberg","Hygienefaktoren in der Zwei-Faktoren-Theorie:",
+          "Hygienefaktoren (z. B. {A}) verhindern bei guter Ausprägung {B}, erzeugen aber allein keine echte Motivation.",
+          "Vergütung, Arbeitsbedingungen, Führungsstil","Verantwortung und interessante Arbeitsinhalte","Unzufriedenheit (neutraler Zustand)","hohe nachhaltige Arbeitsmotivation",
+          "Eine gute Vergütung allein garantiert nach Herzberg ausnahmslos maximale intrinsische Motivation.",
+          "Herzberg Zufriedenheit und Unzufriedenheit als zwei getrennte Dimensionen versteht","Hygienefaktoren bei Mängeln völlig egal sind",
+          "Herzberg Hygienefaktoren = Umfeld (verhindern Unzufriedenheit, motivieren aber nicht allein)."],
+        [51,4,"Herzberg Motivatoren","Frederick Herzberg","Motivatoren in der Zwei-Faktoren-Theorie:",
+          "Echte Motivatoren liegen {A}, wie beispielsweise {B}.",
+          "in der Arbeitsaufgabe selbst (intrinsisch)","im äußeren Arbeitsumfeld (extrinsisch)","Verantwortung, Anerkennung, Leistungserfolg und Entwicklung","Pausenraum, Parkplatz und Gehaltshöhe",
+          "Pausenraum und Parkplatz zählen nach Herzberg grundsätzlich zu den stärksten Motivatoren.",
+          "nur Motivatoren echte Arbeitszufriedenheit und nachhaltige Leistungsbereitschaft aufbauen","Verantwortung ein reiner Hygienefaktor ist",
+          "Herzberg Motivatoren = Inhalt der Arbeit (Sinn, Verantwortung, Anerkennung, Wachstum)."],
+        [52,4,"McGregor Theorie X","Douglas McGregor","Menschenbild der Theorie X nach McGregor:",
+          "Theorie X unterstellt dem Menschen {A} und führt daher zu {B}.",
+          "Arbeitsunlust, Vermeidung von Verantwortung und Drang nach Sicherheit","hohe Eigenmotivation und Kreativität","engmaschiger Kontrolle, Druck und autoritärer Führung","delegativer, vertrauensvoller Führung",
+          "Theorie X nach McGregor geht ausnahmslos von hochmotivierten, selbstständigen Mitarbeitern aus.",
+          "ein negatives Menschenbild Kontrollzwang erzeugt, der wiederum Passivität beim Azubi verstärkt","Theorie X kooperative Führung empfiehlt",
+          "McGregor X = negatives Menschenbild (faul → Kontrolle/Druck)."],
+        [53,4,"McGregor Theorie Y","Douglas McGregor","Menschenbild der Theorie Y nach McGregor:",
+          "Theorie Y geht davon aus, dass Menschen {A}, und fördert {B}.",
+          "leistungsbereit sind, Verantwortung suchen und sich selbst steuern können","nur durch Drohung und Strafe arbeiten","kooperative Führung, Vertrauen und Handlungsspielräume","lückenlose Mikrokontrolle",
+          "Theorie Y nach McGregor schließt klare Ziele und Feedback grundsätzlich aus.",
+          "ein positives Menschenbild Eigenverantwortung und Engagement freisetzt (Pygmalion-Effekt)","Vertrauen in der Ausbildung immer ausgenutzt wird",
+          "McGregor Y = positives Menschenbild (leistungsbereit → Kooperation & Vertrauen)."],
+        [54,4,"Flow-Theorie","Csikszentmihalyi","Entstehung von „Flow“ beim Lernen:",
+          "Flow entsteht im optimalen Gleichgewicht zwischen {A} und {B}.",
+          "Anforderungsniveau der Aufgabe","Höhe der Ausbildungsvergütung","aktueller Leistungsfähigkeit des Auszubildenden","Dauer des Berufsschultags",
+          "Flow entsteht grundsätzlich immer dann, wenn Aufgaben extrem leicht und unterfordernd sind.",
+          "Überforderung zu Angst/Stress und Unterforderung zu Langeweile führt","Flow nur bei totaler Überforderung auftritt",
+          "Flow = genau passende Herausforderung (weder Überforderung/Angst noch Unterforderung/Langeweile)."],
+        [55,4,"Lernkurve & Lernplateau","Lernpsychologie","Deutung eines Lernplateaus in der Lernkurve:",
+          "Ein Lernplateau ist eine {A} (Verarbeitungsphase), auf der {B} pädagogisch am besten hilft.",
+          "normale vorübergehende Phase scheinbaren Stillstands","dauerhafte Unfähigkeit zum Weiterlernen","Geduld, Ermutigung und Methodenwechsel","sofortige Abmahnung und Druck",
+          "Ein Lernplateau beweist ausnahmslos, dass der Azubi für den Beruf ungeeignet ist.",
+          "das Gehirn während eines Plateaus komplexe Strukturen im Hintergrund neu vernetzt","Druck und Strafe ein Lernplateau sofort auflösen",
+          "Lernplateau = normale Konsolidierungsphase → Ermutigung & Methodenwechsel statt Druck!"],
+        [56,4,"Verstärkung vs. Bestrafung","B. F. Skinner","Wirkung operanter Verstärkung gegenüber Bestrafung:",
+          "Positive Verstärkung (Lob) baut {A} gezielt auf; Bestrafung unterdrückt meist nur {B}, ohne Neues zu lehren.",
+          "erwünschtes Zielverhalten","Angst und Vermeidung","unerwünschtes Verhalten kurzfristig","die Lernfreude dauerhaft",
+          "Bestrafung ist pädagogisch grundsätzlich wirksamer als positive Verstärkung.",
+          "Bestrafung zwar sagt, was falsch war, aber nicht zeigt, wie es richtig geht, und Angst erzeugt","Lob in der Ausbildung den Leistungsstandard senkt",
+          "Verstärkung baut erwünschtes Verhalten auf; Bestrafung erzeugt oft nur Angst/Ausweichen."],
+        [57,4,"Verstärkerpläne","B. F. Skinner","Kontinuierliche vs. intermittierende Verstärkung:",
+          "Beim Neulernen wirkt {A} am schnellsten; für dauerhaft stabiles Verhalten wirkt {B} am stärksten.",
+          "kontinuierliche Verstärkung (jedes Mal loben)","seltene Bestrafung","intermittierende (unregelmäßige) Verstärkung","gar keine Rückmeldung",
+          "Dauerhaftes Loben jeder kleinsten Routinehandlung wirkt langfristig am löschungsresistentesten.",
+          "anfangs schnelle Sicherheit nötig ist, später aber gelegentliches Lob das Verhalten stabil hält","beim Neulernen jegliches Lob schadet",
+          "Neu lernen = kontinuierlich verstärken; stabil halten = intermittierend (gelegentlich) verstärken."],
+        [58,4,"Selbstwirksamkeit","Albert Bandura","Bedeutung der Selbstwirksamkeitserwartung:",
+          "Selbstwirksamkeit ist die Überzeugung, {A}; sie wächst am stärksten durch {B}.",
+          "schwierige Aufgaben aus eigener Kraft meistern zu können","dass Erfolg allein vom Zufall abhängt","eigene bewältigte Erfolgserlebnisse","ständige Übernahme der Aufgabe durch den Ausbilder",
+          "Wenn der Ausbilder schwierige Aufgaben stets selbst übernimmt, steigt die Selbstwirksamkeit des Azubis.",
+          "eigene Meisterschaftserfahrungen das Vertrauen in die eigene Handlungsfähigkeit nachhaltig stärken","Selbstwirksamkeit angeboren und unveränderbar ist",
+          "Selbstwirksamkeit = „Ich schaffe das!“ → wächst durch eigene Erfolgserlebnisse!"],
+        [59,4,"Konstruktive Fehlerkultur","Lernkultur","Umgang mit Fehlern in einer lernförderlichen Kultur:",
+          "Eine konstruktive Fehlerkultur trennt {A} und nutzt Fehler als {B}.",
+          "Sachebene (Fehler) von der Person des Azubis","Theorie von der Praxis","Lernchance zur gemeinsamen Ursachenanalyse","Anlass für öffentliche Bloßstellung",
+          "In einer guten Ausbildungskultur dürfen Fehler grundsätzlich niemals vorkommen.",
+          "Angst vor Bloßstellung zum Vertuschen von Fehlern führt und die Arbeitssicherheit gefährdet","öffentliche Kritik vor dem Team die Lernkurve verdoppelt",
+          "Fehlerkultur: Fehler offen analysieren, abstellen – niemals die Person abwerten!"],
+        [60,4,"Yerkes-Dodson / Eustress","Lernpsychologie","Zusammenhang zwischen Stress (Aktivierung) und Leistung:",
+          "Nach dem Yerkes-Dodson-Gesetz entsteht optimale Leistung bei {A}, während {B} zu Leistungsabfall führt.",
+          "mittlerer, gesunder Aktivierung (Eustress)","maximaler Panik (Distress)","Übererregung (Panik) oder Unterforderung (Müdigkeit)","klarer Strukturierung",
+          "Extremer Zeitdruck und Panik führen bei komplexen Aufgaben ausnahmslos zu Bestleistungen.",
+          "die Leistungskurve umgekehrt U-förmig verläuft und Distress das Denken blockiert","Eustress und Distress dieselbe negative Wirkung haben",
+          "Yerkes-Dodson: Mittlere Aktivierung (Eustress) = Leistungsoptimum!"],
+
+        // --- BLOCK 5 (61–75): Klassische Ausbildungsmethoden ---
+        [61,5,"4-Stufen Einsatz","4-Stufen-Methode","Einsatzgebiet und Grenze der 4-Stufen-Methode:",
+          "Die 4-Stufen-Methode eignet sich ideal für {A}, stößt aber bei {B} an Grenzen.",
+          "psychomotorische, klar strukturierte Handfertigkeiten","komplexe strategische Unternehmensplanung","hoher Selbstständigkeit und kreativem Problemlösen","sicherheitskritischen Standardabläufen",
+          "Die 4-Stufen-Methode ist ausnahmslos für jedes kognitive und kreative Lernziel die beste Methode.",
+          "sie auf Vormachen und Nachahmen basiert und wenig Raum für eigene Planung lässt","sie für manuelle Grundfertigkeiten ungeeignet ist",
+          "4-Stufen = perfekt für manuelle Grundfertigkeiten & Sicherheit; schwach bei Kreativität/Problemlösen."],
+        [62,5,"4-Stufen: Stufe 1","Vorbereiten","Aufgaben in Stufe 1 der 4-Stufen-Methode:",
+          "In Stufe 1 schafft der Ausbilder {A}, klärt das Vorwissen und {B}.",
+          "eine entspannte Atmosphäre und nennt Lernziel sowie Nutzen","eine strenge Prüfungssituation","erklärt Arbeitsplatz, Werkzeuge und Sicherheitsregeln","lässt den Azubi sofort ohne Erklärung starten",
+          "In Stufe 1 der 4-Stufen-Methode führt der Azubi bereits selbstständig die Übungsreihe durch.",
+          "Motivation, Anknüpfung ans Vorwissen und Sicherheit die Basis für erfolgreiches Nachmachen sind","Sicherheitsregeln erst in Stufe 4 genannt werden",
+          "Stufe 1 (Vorbereiten): Begrüßen, entspannen, Vorwissen, Lernziel/Nutzen, Sicherheit."],
+        [63,5,"4-Stufen: Stufe 2","Vormachen & Erklären","Durchführung von Stufe 2 (Vormachen und Erklären):",
+          "Der Ausbilder demonstriert {A} (Was, Wie, Warum) und achtet auf {B}.",
+          "ruhig, sauber und aus Blickrichtung des Azubis","möglichst schnell und spiegelverkehrt gegenüber","verständliche Einzelschritte mit Hervorhebung der Kernpunkte","möglichst viele unkommentierte Fachfremdwörter",
+          "Beim Vormachen sollte der Ausbilder dem Azubi grundsätzlich direkt spiegelverkehrt gegenübersitzen.",
+          "gleiche Blickrichtung seitenverkehrtes Lernen verhindert und das „Warum“ Verständnis schafft","spiegelverkehrtes Vormachen leichter nachzumachen ist",
+          "Stufe 2: Gleiche Blickrichtung (nicht spiegelverkehrt!), Was + Wie + Warum erklären."],
+        [64,5,"4-Stufen: Stufe 3","Nachmachen & Erklären","Durchführung von Stufe 3 (Nachmachen und Erklären lassen):",
+          "Der Azubi führt die Tätigkeit aus und {A}; bei Fehlern greift der Ausbilder {B} ein.",
+          "erklärt dabei laut, Was, Wie und Warum er es tut","schweigt dabei vollständig","sofort, freundlich und korrigierend","erst am nächsten Tag schriftlich",
+          "Fehler in Stufe 3 sollten grundsätzlich erst nach zehn Wiederholungen korrigiert werden.",
+          "das laute Erklären Verständnis prüft und sofortige Korrektur Falscheinschleifen verhindert","stummes Nachmachen bereits tiefes Verständnis beweist",
+          "Stufe 3: Azubi macht nach UND erklärt! Fehler sofort freundlich korrigieren."],
+        [65,5,"4-Stufen: Stufe 4","Üben & Festigen","Durchführung von Stufe 4 (Üben und Festigen):",
+          "In Stufe 4 übt der Azubi {A}, während der Ausbilder {B}.",
+          "zunehmend selbstständig bis zur sicheren Beherrschung","weiterhin bei jedem Handgriff geführt","in Abständen kontrolliert, lobt und Abschlussfeedback gibt","den Arbeitsplatz dauerhaft ohne jede Kontrolle verlässt",
+          "Nach einmaligem Nachmachen in Stufe 3 ist Stufe 4 (Üben) grundsätzlich überflüssig.",
+          "Wiederholung Bewegungsabläufe automatisiert und Lob das Selbstvertrauen festigt","einmaliges Nachmachen bereits dauerhafte Routine erzeugt",
+          "Stufe 4: Selbstständig üben, Kontrolle schrittweise abbauen, loben & Zielerreichung prüfen."],
+        [66,5,"Lehrgespräch Voraussetzung","Lehrgespräch","Zwingende Voraussetzung für ein fragend-entwickelndes Lehrgespräch:",
+          "Ein Lehrgespräch funktioniert nur, wenn der Azubi {A}; fehlt es, wird das Gespräch {B}.",
+          "über anknüpfungsfähiges Vorwissen oder Erfahrungen verfügt","bereits alle Lösungen auswendig kennt","zu einem frustrierenden Ratespiel","besonders kreativ und ergiebig",
+          "Ein Lehrgespräch eignet sich ausnahmslos hervorragend für völlig unbekannte neue Themen ohne Vorwissen.",
+          "man Zusammenhänge nur durch Fragen erschließen kann, wenn gedankliche Anknüpfungspunkte da sind","Raten die effektivste kognitive Lernstrategie ist",
+          "Lehrgespräch braucht zwingend Vorwissen! Ohne Vorwissen = frustrierendes Ratespiel."],
+        [67,5,"Lehrgespräch Durchführung","Lehrgespräch","Gesprächsführung und Redeanteil im Lehrgespräch:",
+          "Im Lehrgespräch hält der Ausbilder {A} und arbeitet gezielt mit {B}.",
+          "seinen eigenen Redeanteil gering und gewährt Denkpausen","einen ununterbrochenen Monolog","offenen W-Fragen und didaktischen Impulsen","geschlossenen Suggestivfragen",
+          "Im Lehrgespräch sollte der Ausbilder jede Frage nach 1 Sekunde sofort selbst beantworten.",
+          "Denkpausen von 3–5 Sekunden echtes Nachdenken ermöglichen und Impulse das Verhör-Gefühl vermeiden","ein hoher Ausbilder-Redeanteil die Aktivität des Azubis steigert",
+          "Lehrgespräch: Wenig selbst reden, Denkpausen aushalten, offene W-Fragen & Impulse!"],
+        [68,5,"Kurzvortrag / Referat","Kurzvortrag","Einsatz und optimale Dauer eines Kurzvortrags:",
+          "Ein Kurzvortrag eignet sich zur {A}, sollte aber maximal {B} dauern (mit Visualisierung).",
+          "kompakten Vermittlung neuer Grundlagen ohne Vorwissen","Einübung komplexer manueller Fertigkeiten","ca. 10 bis 15 Minuten","60 bis 90 Minuten ohne Pause",
+          "Der ununterbrochene 90-Minuten-Vortrag erzielt grundsätzlich die höchste Behaltensquote.",
+          "Lernende im reinen Vortrag passiv bleiben und die Aufmerksamkeit nach ca. 15 Min. stark abfällt","Visualisierungen im Vortrag nur ablenken",
+          "Kurzvortrag: Für neue Fakten/Grundlagen, max. 10–15 Min., gut visualisieren & aktivieren!"],
+        [69,5,"Demonstration","Vorführung","Abgrenzung der Demonstration von der 4-Stufen-Methode:",
+          "Bei der Demonstration zeigt der Ausbilder {A}, oft weil {B}.",
+          "einen Ablauf vor, ohne dass der Azubi sofort selbst nachmacht","nur ein gedrucktes Handout","die Tätigkeit zu gefährlich, teuer oder für eine große Gruppe gedacht ist","der Azubi das Nachmachen verweigert",
+          "Demonstration und 4-Stufen-Methode sind in ihrem Ablauf ausnahmslos identisch.",
+          "bei der Demonstration die Stufen 3 und 4 (sofortiges Nachmachen/Üben durch alle) entfallen","Demonstrationen nur in der Einzelunterweisung erlaubt sind",
+          "Demonstration = Vorführen & Erklären (ohne sofortiges Nachmachen durch alle)."],
+        [70,5,"Arbeitsplatz vs. Lehrwerkstatt","Lernorte","Unterweisung am Arbeitsplatz vs. in der Lehrwerkstatt:",
+          "Am Arbeitsplatz ist {A} maximal; die Lehrwerkstatt bietet {B}.",
+          "die Realitätsnähe und der direkte Praxistransfer","die völlige Freiheit von Zeitdruck","geschütztes, systematisches Üben ohne Produktionsdruck und Kundenrisiko","sofortige produktive Kundenaufträge",
+          "Die Unterweisung am realen Arbeitsplatz bietet grundsätzlich weniger Störfaktoren als eine Lehrwerkstatt.",
+          "beide Lernorte unterschiedliche Stärken haben (Praxisnähe vs. geschützter Lernraum)","eine Lehrwerkstatt für den Lerntransfer immer überlegen ist",
+          "Arbeitsplatz = maximale Praxisnähe; Lehrwerkstatt = geschützt, systematisch, ohne Kundenrisiko."],
+        [71,5,"Offene W-Fragen","Fragearten","Wirkung und Einsatz offener W-Fragen:",
+          "Offene Fragen („Wie…“, „Warum…“, „Welche…“) {A} und eignen sich ideal für {B}.",
+          "regen zum Erzählen, Begründen und eigenen Nachdenken an","zwingen zu knappen Ja/Nein-Antworten","Lehrgespräche, Ursachenklärung und Reflexion","schnelle Abstimmungen am Ende",
+          "Offene W-Fragen lassen sich grundsätzlich mit einem bloßen „Ja“ oder „Nein“ beantworten.",
+          "sie den Gesprächsanteil des Azubis erhöhen und tiefere kognitive Verarbeitung anstoßen","W-Fragen das Gespräch sofort beenden",
+          "Offene W-Fragen = Denken anregen, Informationen gewinnen, Gespräch öffnen."],
+        [72,5,"Geschlossene Fragen","Fragearten","Wirkung und sinnvoller Einsatz geschlossener Fragen:",
+          "Geschlossene Fragen erlauben nur {A} und eignen sich gezielt für {B}.",
+          "knappe Antworten wie „Ja“, „Nein“ oder einen Einzelwert","ausführliche eigene Erklärungen","klare Verbindlichkeit, Entscheidungen und kurze Verständnis-Checks","offene Brainstormings",
+          "Geschlossene Fragen sind in der gesamten Berufsausbildung grundsätzlich verboten.",
+          "sie am Gesprächsende klare Zusagen sichern, aber als Dauerform ein Gespräch abwürgen","geschlossene Fragen am besten zum freien Erzählen anregen",
+          "Geschlossene Fragen = gezielt für Klarheit & Verbindlichkeit (nicht als Verhör!)."],
+        [73,5,"Suggestivfragen","Fragearten","Problem von Suggestivfragen in der Unterweisung:",
+          "Suggestivfragen („Das ist doch klar, oder?“) {A} und sind im Lehrgespräch {B}.",
+          "legen die gewünschte Antwort manipulativ in den Mund","fördern eigenständiges kritisches Denken","ungeeignet, da sie echte Verständnislücken verdecken","die beste Technik für Lernzielkontrollen",
+          "Suggestivfragen sind ausnahmslos das fairste Instrument zur objektiven Lernzielkontrolle.",
+          "Azubis aus Unsicherheit einfach zustimmen, obwohl sie den Sachverhalt nicht verstanden haben","Suggestivfragen offene Begründungen erzwingen",
+          "Suggestivfragen vermeiden – sie manipulieren und verschleiern Verständnislücken!"],
+        [74,5,"Alternativfragen","Fragearten","Funktion von Alternativfragen („A oder B?“):",
+          "Alternativfragen bieten {A} und helfen besonders, um {B}.",
+          "zwei oder mehr konkrete Wahlmöglichkeiten","völlig freie Antwortspielräume","Entscheidungen vorzubereiten oder Termine verbindlich festzulegen","komplexe Ursachen offen zu erforschen",
+          "Alternativfragen lassen dem Befragten grundsätzlich unbegrenzte freie Antwortoptionen.",
+          "sie die Auswahl gezielt eingrenzen (z. B. „Üben wir heute um 10 oder um 14 Uhr?“)","Alternativfragen immer manipulativ wie Suggestivfragen sind",
+          "Alternativfrage = gezielte Wahl zwischen konkreten Optionen (ideal für Entscheidungen/Termine)."],
+        [75,5,"Sozialformen","Didaktik","Abgrenzung Methode, Sozialform und Medium:",
+          "Die Methode regelt das {A}, die Sozialform (Einzel-/Partner-/Gruppenarbeit) das {B} und das Medium das „Womit“.",
+          "„Wie“ (planmäßiges Lehr-Lern-Verfahren)","„Womit“ (Flipchart, Video)","„Mit wem“ (Arbeits- und Kommunikationsstruktur)","„Wann“ (Uhrzeit)",
+          "Gruppenarbeit ist grundsätzlich eine eigenständige Ausbildungsmethode wie die Leittextmethode.",
+          "eine Methode flexibel in verschiedenen Sozialformen durchgeführt werden kann","Medium und Sozialform exakt dasselbe bedeuten",
+          "Methode = Wie? · Sozialform = Mit wem? · Medium = Womit?"],
+
+        // --- BLOCK 6 (76–90): Handlungsorientierte & aktivierende Methoden ---
+        [76,6,"Leittextmethode Kern","Leittextmethode","Grundprinzip der Leittextmethode:",
+          "Bei der Leittextmethode erarbeitet der Azubi Aufgaben selbstständig anhand von {A} und durchläuft {B}.",
+          "schriftlichen Leitfragen, Leitsätzen und Fachunterlagen","lückenlosen Befehlen ohne eigenes Nachdenken","alle sechs Phasen der vollständigen Handlung","nur die Phasen Ausführen und Bewerten",
+          "Die Leittextmethode erfordert vom Ausbilder grundsätzlich keinerlei Vorbereitungszeit.",
+          "Leitfragen zum eigenständigen Informieren und Planen anregen (hohe Vorbereitung, hohe Selbstständigkeit)","der Azubi bei der Leittextmethode ohne Unterlagen raten muss",
+          "Leittextmethode = Leitfragen/Leitsätze + alle 6 Phasen der vollständigen Handlung."],
+        [77,6,"Leittext: Phase 3","Entscheiden","Bedeutung von Phase 3 (Entscheiden) in der Leittextmethode:",
+          "In Phase 3 besprechen Azubi und Ausbilder {A}; erst nach {B} darf ausgeführt werden.",
+          "den selbst erstellten Arbeitsplan des Azubis","das fertige Endprodukt","fachlicher und sicherheitstechnischer Planfreigabe","einer schriftlichen Klausur",
+          "In der Leittextmethode darf der Ausbilder vor der Ausführung niemals kontrollierend eingreifen.",
+          "Phase 3 als Sicherheitsnetz grobe Planungsfehler, Materialschäden und Unfälle verhindert","Planfreigabe erst nach dem Ausführen sinnvoll ist",
+          "Phase 3 (Entscheiden) = Sicherheitsnetz! Erst Planfreigabe im Fachgespräch, dann Ausführen."],
+        [78,6,"Leittext: Phase 5 & 6","Kontrollieren & Bewerten","Kontrolle und Bewertung in der Leittextmethode:",
+          "In Phase 5 (Kontrollieren) prüft zuerst {A} per Kontrollbogen; in Phase 6 (Bewerten) erfolgt {B}.",
+          "der Azubi selbst (Selbstkontrolle vor Fremdkontrolle)","ausschließlich der Ausbilder heimlich","das gemeinsame Reflexionsgespräch zur Prozessverbesserung","nur das Eintragen einer Schulnote",
+          "Selbstkontrolle entbindet den Ausbilder grundsätzlich von jeder abschließenden Qualitätsprüfung.",
+          "Selbstkontrolle das Qualitätsbewusstsein schult und die Bewertung den Lerntransfer sichert","Bewerten immer ohne den Azubi stattfindet",
+          "Phase 5 = Selbst- vor Fremdkontrolle; Phase 6 = gemeinsames Reflexionsgespräch."],
+        [79,6,"Rolle Ausbilder Leittext","Lernbegleitung","Veränderte Ausbilderrolle in der Leittextmethode:",
+          "Der Ausbilder wandelt sich vom {A} zum {B}.",
+          "alleinigen Wissensvermittler und Vormacher","strengen Prüfer ohne Hilfestellung","Lernprozessbegleiter, Berater und Coach","passiven Zuschauer ohne Verantwortung",
+          "Als Lernbegleiter trägt der Ausbilder in der Leittextmethode keinerlei Verantwortung mehr.",
+          "er die Lernumgebung vorbereitet und gezielt bei Fragen sowie in Phase 3 und 6 unterstützt","Coach-Sein völliges Gewährenlassen bedeutet",
+          "Leittext-Ausbilder = Lernbegleiter/Coach (hohe Vorbereitung, gezielte Begleitung)."],
+        [80,6,"Projektmethode","Projektmethode","Kernmerkmale der echten Projektmethode:",
+          "Ein Projekt ist {A}, zeitlich begrenzt, komplex und mündet in {B}.",
+          "einmalig, praxisnah und meist teamorientiert","eine 10-minütige tägliche Routineübung","ein konkretes, reales Produkt oder eine Dienstleistung","eine rein theoretische Papierlösung ohne Umsetzung",
+          "Jedes einfache 15-minütige Arbeitsblatt erfüllt grundsätzlich die Kriterien eines Projekts.",
+          "Projekte reale betriebliche Aufgaben ganzheitlich, eigenverantwortlich und ergebnisorientiert lösen","Projekte niemals in einem echten Betrieb umgesetzt werden",
+          "Projekt = komplex, einmalig, zeitlich begrenzt, Team, reales Ergebnis im Betrieb!"],
+        [81,6,"Fallstudie (Case Method)","Fallstudie","Abgrenzung Fallstudie vs. Projektmethode:",
+          "Die Fallstudie bearbeitet {A} risikofrei am Schreibtisch, während das Projekt {B} einschließt.",
+          "einen realitätsnahen Problemfall theoretisch bis zur Entscheidung","einen rein motorischen Handgriff","die tatsächliche praktische Umsetzung im Echtbetrieb","nur das Sammeln von Ideen ohne Entscheidung",
+          "Fallstudien verursachen grundsätzlich höhere Betriebskosten und Kundenrisiken als reale Projekte.",
+          "Fallstudien Entscheidungskompetenz ohne finanzielles oder sicherheitstechnisches Risiko trainieren","Fallstudien immer mit echten Kunden umgesetzt werden müssen",
+          "Fallstudie = risikofrei auf Papier/PC (Entscheidungstraining); Projekt = reale Umsetzung."],
+        [82,6,"Rollenspiel Einsatz","Rollenspiel","Einsatzgebiet und Lernziel des Rollenspiels:",
+          "Das Rollenspiel trainiert primär {A}, beispielsweise {B}.",
+          "Sozial-, Kommunikations- und Konfliktkompetenz","manuelle Maschinenbedienung","Reklamations-, Verkaufs- oder Kritikgespräche","das Auswendiglernen von Tabellen",
+          "Das Rollenspiel eignet sich ausnahmslos am besten für reine Rechen- und Formelübungen.",
+          "Azubis Perspektivwechsel erleben und Gesprächsverhalten im geschützten Raum erproben können","Rollenspiele keine Beobachtungsaufträge benötigen",
+          "Rollenspiel = Perspektivwechsel + Kommunikationstraining im geschützten Raum."],
+        [83,6,"Rollenspiel Entrollen & Feedback","Rollenspiel","Zwingende Auswertungsreihenfolge nach dem Rollenspiel:",
+          "Nach dem Ende erfolgt zwingend das {A}, danach Feedback in der Folge: {B}.",
+          "Entrollen (bewusstes Ablegen der Rolle)","sofortige Benoten durch den Ausbilder","1. Spieler (Selbstbild) → 2. Beobachter → 3. Ausbilder","1. Ausbilder → 2. Beobachter → 3. Spieler",
+          "Nach einem Rollenspiel muss grundsätzlich der Ausbilder als Erster seine Kritik äußern.",
+          "Entrollen persönliche Verletzungen verhindert und das Selbstfeedback den Spieler schützt","Beobachter ohne vorherigen Auftrag am objektivsten beobachten",
+          "Rollenspiel-Regel: Entrollen → 1. Spieler → 2. Beobachter → 3. Ausbilder."],
+        [84,6,"Planspiel","Planspiel","Merkmale der Planspielmethode (Simulation):",
+          "Im Planspiel treffen Teams {A} in einem simulierten Modell und erleben {B}.",
+          "mehrere aufeinanderfolgende vernetzte Entscheidungen (Runden)","eine einzelne statische Entscheidung ohne Rückkopplung","dynamische Auswirkungen auf Markt, Kosten und Konkurrenz","keinerlei Rückmeldung zu ihren Entscheidungen",
+          "Planspiel und Rollenspiel sind didaktisch ausnahmslos exakt dieselbe Methode.",
+          "Planspiele vernetztes Systemdenken und betriebswirtschaftliche Zusammenhänge risikofrei erlebbar machen","Planspiele immer ohne zeitliche Runden ablaufen",
+          "Planspiel = dynamische Runden-Simulation vernetzter Entscheidungen (oft IT-gestützt)."],
+        [85,6,"Lerninsel","Lerninsel","Konzept der betrieblichen Lerninsel:",
+          "Eine Lerninsel ist ein {A} im realen Arbeitsprozess, der {B} verbindet.",
+          "speziell eingerichteter Arbeits- und Lernbereich (mit Besprechungsecke)","vom Betrieb völlig abgetrennter Schulungsraum","reale Kunden-/Produktionsaufträge mit reflektiertem Teamlernen","reinen Frontalunterricht mit Pausen",
+          "Lerninseln existieren grundsätzlich nur in überbetrieblichen Berufsbildungsstätten.",
+          "Azubis reale Aufträge im Team vollständig planen, ausführen und direkt vor Ort reflektieren","auf einer Lerninsel keine echten Aufträge bearbeitet werden",
+          "Lerninsel = reale Arbeit + integrierter Lern- und Reflexionsbereich."],
+        [86,6,"Juniorenfirma","Juniorenfirma","Merkmale einer Juniorenfirma (Azubifirma):",
+          "In einer Juniorenfirma führen Auszubildende {A} und übernehmen dabei {B}.",
+          "ein reales Teilunternehmen im Betrieb (echte Aufträge/Budgets)","eine rein fiktive Spielgeld-Simulation ohne Kunden","echte kaufmännische und/oder gewerbliche Verantwortung","die alleinige Geschäftsführung des Gesamtkonzerns",
+          "Auszubildende in einer Juniorenfirma benötigen grundsätzlich keinen bestellten Ausbilder mehr.",
+          "reale wirtschaftliche Verantwortung unternehmerisches Denken und alle Kompetenzbereiche stärkt","Juniorenfirmen rechtlich außerhalb des BBiG laufen",
+          "Juniorenfirma = reale Aufträge, reales Geld, eigene Abteilungen → unternehmerisches Handeln!"],
+        [87,6,"Moderation / Kartenabfrage","Moderation","Vorteil der Moderationsmethode (Kartenabfrage):",
+          "Da alle Teilnehmer Ideen {A} notieren, werden {B} vermieden und Ergebnisse flexibel geclustert.",
+          "gleichzeitig und still auf Moderationskarten","nacheinander laut ins Plenum","Dominanz einzelner Vielredner und Gruppendruck","schriftliche Dokumentationen",
+          "Die Kartenabfrage eignet sich ausschließlich für Einzelunterweisungen mit einer Person.",
+          "Karten an der Pinnwand gleichberechtigt gesammelt, strukturiert und bepunktet werden können","lautes Zurufen immer mehr ruhige Teilnehmer aktiviert",
+          "Moderation / Kartenabfrage = stille Sammlung → alle kommen zu Wort → flexibles Clustern."],
+        [88,6,"Brainstorming","Kreativitätstechnik","Grundregeln der Sammelphase beim Brainstorming:",
+          "In Phase 1 gelten {A} sowie das Prinzip {B}; erst in Phase 2 wird bewertet.",
+          "striktes Kritikverbot (verbal und nonverbal)","sofortiges Aussortieren unrealistischer Ideen","„Quantität vor Qualität“ inkl. Weiterspinnen","„Qualität vor Quantität“ ohne fremde Ideen",
+          "Beim Brainstorming müssen unrealistische Ideen ausnahmslos sofort kritisch gestrichen werden.",
+          "frühe Kritik kreative Assoziationen sofort abwürgt und Bewertung streng getrennt folgt","nur perfekte Ideen aufgeschrieben werden dürfen",
+          "Brainstorming: Phase 1 = kritikfrei sammeln (Quantität!); Phase 2 = clustern & bewerten."],
+        [89,6,"Methode 635","Kreativitätstechnik","Systematik der Methode 635 (Brainwriting):",
+          "Bei der Methode 635 notieren {A} je {B} Ideen und reichen das Blatt 5× weiter (bis zu 108 Ideen).",
+          "6 Teilnehmer","3 Teilnehmer","3","6",
+          "Die Methode 635 besteht aus 6 Runden à 35 Minuten lautem Streitgespräch.",
+          "stilles schriftliches Weiterentwickeln Dominanz einzelner Wortführer verhindert und Ideen systematisch anreichert","635 für 635 Teilnehmer gleichzeitig steht",
+          "Methode 635: 6 Teilnehmer × 3 Ideen × 5× Weiterreichen = bis zu 108 Ideen (still & schriftlich)!"],
+        [90,6,"Mindmapping","Visualisierung","Funktion und Struktur des Mindmappings (Tony Buzan):",
+          "Eine Mindmap startet mit {A} und verzweigt sich {B} in Haupt- und Unteräste.",
+          "dem zentralen Thema in der Mitte","einer langen fortlaufenden Textliste","assoziativ-strahlförmig (mit Schlüsselwörtern/Farben)","streng alphabetisch ohne Verbindung",
+          "Mindmaps eignen sich grundsätzlich nur für künstlerische Berufe, niemals für Prüfungsvorbereitung.",
+          "die strahlförmige Struktur dem assoziativen Arbeiten des Gehirns entspricht und Überblick schafft","lange Fließtextsätze auf Ästen die Übersicht verbessern",
+          "Mindmap = Thema in der Mitte → Hauptäste → Unteräste (Schlüsselwörter, Farben, Symbole)."],
+
+        // --- BLOCK 7 (91–105): Ausbildungsmedien, E-Learning & Medienrecht ---
+        [91,7,"Analoge vs. digitale Medien","Medienkunde","Einsatz analoger vs. digitaler Ausbildungsmedien:",
+          "Analoge Medien (z. B. {A}) sind technikunabhängig; digitale Medien (z. B. {B}) ermöglichen Interaktivität und Ortsunabhängigkeit.",
+          "Flipchart, Pinnwand, Originalwerkstück","WBT und VR-Brille","LMS, Erklärvideo, Simulation, App","Kreidetafel und gedruckte Mappe",
+          "Digitale Medien sind analogen Originalwerkstücken in jeder Unterweisung ausnahmslos überlegen.",
+          "nicht die Technik, sondern die Passung zu Lernziel, Zielgruppe und Praxisbezug entscheidet","analoge Medien in modernen Betrieben verboten sind",
+          "Medienwahl: Kein Selbstzweck – sinnvolle Kombination aus analog & digital je nach Lernziel!"],
+        [92,7,"Visuell, auditiv, audiovisuell","Medienarten","Einteilung von Medien nach angesprochenen Sinneskanälen:",
+          "Flipchart/Grafik sind {A}, Podcasts sind {B} und Lernvideos mit Ton sind audiovisuelle Medien.",
+          "visuelle Medien","auditive Medien","auditive Medien","haptische Medien",
+          "Ein reines Hörbuch (Podcast) zählt grundsätzlich zu den audiovisuellen Medien.",
+          "audiovisuelle Medien Sehen und Hören gleichzeitig kombinieren und damit die Behaltensquote erhöhen","Flipcharts automatisch auch den Hörsinn ansprechen",
+          "Visuell = Sehen · Auditiv = Hören · Audiovisuell = Sehen + Hören (z. B. Video)."],
+        [93,7,"Didaktisches Dreieck","Didaktik","Bezugspunkte im klassischen didaktischen Dreieck:",
+          "Das didaktische Dreieck verbindet {A}, {B} und den Lerngegenstand (Inhalt); Medien vermitteln dazwischen.",
+          "Ausbilder (Lehrender)","IHK-Prüfungsausschuss","Auszubildenden (Lernender)","Tarifvertrag",
+          "Im didaktischen Dreieck stehen ausschließlich Medium, Budget und Zeitplan im Mittelpunkt.",
+          "jede Unterweisung im Spannungsfeld von Lehrendem, Lernendem und Lerninhalt geplant wird","Medien das didaktische Dreieck ersetzen",
+          "Didaktisches Dreieck: Ausbilder ↔ Auszubildender ↔ Lerninhalt (Medien als Brücke)."],
+        [94,7,"Medienauswahlkriterien","Mediendidaktik","Kriterien für eine professionelle Medienauswahl:",
+          "Die Medienauswahl richtet sich primär nach {A}, Zielgruppe sowie {B}.",
+          "Lernziel, Inhalt und gewählter Methode","persönlichem Spieltrieb des Ausbilders","Verfügbarkeit, Kosten, Raum und Arbeitssicherheit","möglichst vielen blinkenden Effekten",
+          "Je mehr unterschiedliche Medien in 15 Minuten gewechselt werden, desto höher ist immer der Lernerfolg.",
+          "ein unruhiger Medienwechsel ablenkt und das Arbeitsgedächtnis überlastet (Cognitive Overload)","Kosten und Verfügbarkeit bei der Planung irrelevant sind",
+          "Medienauswahl: Lernziel + Methode + Zielgruppe + Rahmenbedingungen (weniger ist oft mehr!)."],
+        [95,7,"Original vs. Modell","Anschauungsmedien","Einsatz von Originalgegenständen vs. Modellen:",
+          "Der Originalgegenstand bietet {A}; ein Modell (z. B. Schnittmodell) ist besser, wenn das Original {B}.",
+          "höchste Realitätsnähe und unmittelbaren Transfer","die beste Sicht ins geschlossene Innere","zu groß, zu klein, zu teuer, zu gefährlich oder im Inneren unsichtbar ist","direkt griffbereit auf dem Tisch liegt",
+          "Modelle sind Originalwerkstücken grundsätzlich in jeder Praxissituation überlegen.",
+          "Modelle komplexe oder verdeckte Funktionen didaktisch reduziert sichtbar machen","Originale niemals für Unterweisungen genutzt werden sollten",
+          "Original = maximale Realität; Modell = ideal bei Gefahr, Größe, Kosten oder Innenansicht."],
+        [96,7,"CBT vs. WBT","E-Learning","Unterschied Computer Based Training (CBT) vs. Web Based Training (WBT):",
+          "CBT läuft {A} (lokal/offline), während WBT {B} nutzt und zentral aktualisierbar ist.",
+          "lokal auf einem Rechner ohne Internet","ausschließlich per Live-Videokonferenz","das Internet/Intranet (Browser) inkl. Vernetzung","gedruckte Karteikarten",
+          "CBT ist heute grundsätzlich vernetzter und leichter zentral aktualisierbar als WBT.",
+          "WBT ortsunabhängiges Lernen, zentrale Updates und Kommunikation über das Netz ermöglicht","WBT nur auf lokalen CD-ROMs funktioniert",
+          "CBT = lokal/offline; WBT = webbasiert, zentral aktuell, vernetzt."],
+        [97,7,"Blended Learning","E-Learning","Konzept des Blended Learning (integriertes Lernen):",
+          "Blended Learning verzahnt {A} didaktisch sinnvoll mit {B}.",
+          "Präsenzphasen (Praxis, persönlicher Austausch)","reinem Lesen gedruckter Bücher","Online-/E-Learning-Phasen (flexibles Selbstlernen)","unbegleiteten Privatvideos",
+          "Blended Learning bedeutet lediglich, im Seminarraum eine PowerPoint-Folie an die Wand zu werfen.",
+          "es zeitliche Flexibilität digitaler Medien mit sozialer Bindung und Praxisnähe der Präsenz verbindet","Blended Learning jegliche Präsenz abschafft",
+          "Blended Learning = gezielte didaktische Verzahnung von Präsenz + Online!"],
+        [98,7,"LMS","E-Learning","Funktion eines Learning Management Systems (LMS):",
+          "Ein LMS (z. B. Moodle, ILIAS) verwaltet {A} und ermöglicht {B}.",
+          "Kurse, Lerninhalte, Nutzer und Lernfortschritte zentral","nur die Lohnabrechnung des Betriebs","Tests, Abgaben, Foren und dokumentierte Lernpfade","den kompletten Verzicht auf einen Ausbilder",
+          "Ein LMS ersetzt nach § 28 BBiG rechtlich den persönlich bestellten Ausbilder.",
+          "digitale Plattformen strukturiertes Selbstlernen organisieren und Fortschritte transparent machen","LMS nur an Universitäten genutzt werden dürfen",
+          "LMS = zentrale Plattform für Kurse, Aufgaben, Tests, Kommunikation & Lernstand."],
+        [99,7,"Microlearning","E-Learning","Merkmale und Einsatz von Microlearning:",
+          "Microlearning zerlegt Stoff in {A} (oft 3–5 Min.) und eignet sich ideal für {B}.",
+          "kleine, in sich geschlossene Lerneinheiten („Nuggets“)","mehrstündige Fachvorträge","mobiles Lernen zwischendurch, Wiederholung und Just-in-time-Hilfe","die alleinige Vermittlung sehr komplexer Gesamtprojekte",
+          "Microlearning ersetzt ausnahmslos jede tiefgehende praktische Projektarbeit.",
+          "kurze Häppchen das Arbeitsgedächtnis nicht überlasten und direkt bei Bedarf abrufbar sind","Lerneinheiten beim Microlearning mindestens 60 Minuten dauern",
+          "Microlearning = kurze 3–5-Min.-Nuggets für Wiederholung & Just-in-time-Hilfe."],
+        [100,7,"VR vs. AR","Digitale Medien","Unterschied Virtual Reality (VR) vs. Augmented Reality (AR):",
+          "VR erzeugt {A}, während AR {B} einblendet.",
+          "eine vollständig künstliche digitale Umgebung (VR-Brille)","gedruckte 2D-Poster","digitale Zusatzinfos in die reale Umgebung (Datenbrille/Tablet)","nur reine Audiodateien",
+          "VR und AR bezeichnen technisch ausnahmslos exakt dieselbe Technologie.",
+          "VR gefahrlose Simulationen (z. B. Schweißen) erlaubt und AR direkt am realen Arbeitsplatz anleitet","AR die reale Umgebung komplett ausblendet",
+          "VR = komplett virtuell (risikofrei üben); AR = reale Welt + digitale Einblendungen."],
+        [101,7,"KI im Ausbildungsalltag","Digitalisierung","Chancen und Grenzen von KI-Tools (z. B. Chatbots) in der Ausbildung:",
+          "KI unterstützt als {A}, erfordert jedoch zwingend {B} durch den Auszubildenden und Ausbilder.",
+          "Lernassistent, Ideen- und Übungspartner","unfehlbare Rechtsquelle ohne Prüfung","kritische Faktenprüfung (Halluzinationen) und Datenschutzbeachtung","das ungeprüfte Kopieren von Betriebsgeheimnissen in öffentliche Chats",
+          "Antworten von KI-Systemen sind im Prüfungsrecht grundsätzlich zu 100 % fehlerfrei.",
+          "KI-Modelle plausibel klingende Fehler erzeugen können und keine internen Daten in offene Tools gehören","KI in der Ausbildung generell gesetzlich verboten ist",
+          "KI = starker Lernhelfer, aber immer Fakten prüfen & Datenschutz/Betriebsgeheimnisse wahren!"],
+        [102,7,"Urheberrecht § 60a UrhG","§ 60a UrhG","Die 15-%-Regel des § 60a UrhG und ihre Grenze für Betriebe:",
+          "§ 60a UrhG erlaubt bis zu {A} eines veröffentlichten Werkes für Unterricht/Lehre – jedoch nur für {B}.",
+          "15 Prozent (kleine Werke/Artikel ganz)","50 Prozent","nicht-kommerzielle Bildungseinrichtungen (Schulen/Hochschulen)","alle gewerblichen Ausbildungsbetriebe uneingeschränkt",
+          "Private gewerbliche Ausbildungsbetriebe dürfen sich pauschal immer auf § 60a UrhG berufen.",
+          "§ 60a UrhG ausdrücklich nicht-kommerzielle Zwecke privilegiert; Betriebe brauchen Lizenzen oder OER/CC","Urheberrecht bei internen Schulungen nicht gilt",
+          "TOP-FALLE: § 60a UrhG (15-%-Regel) gilt für Schulen/Hochschulen – gewerbliche Betriebe brauchen Lizenzen oder OER!"],
+        [103,7,"OER & Creative Commons","Urheberrecht","Nutzung freier Bildungsmaterialien (OER / Creative Commons):",
+          "Mit {A} (z. B. CC0 oder CC BY) dürfen Materialien legal genutzt werden, wobei bei CC BY {B} Pflicht ist.",
+          "Open Educational Resources / Creative-Commons-Lizenzen","beliebigen Google-Bildern ohne Lizenz","die korrekte Namensnennung des Urhebers","eine monatliche Lizenzgebühr an die IHK",
+          "Jedes frei im Internet sichtbare Bild darf grundsätzlich ohne Lizenz in Schulungsunterlagen kopiert werden.",
+          "CC-Lizenzen klare Nutzungsbedingungen definieren und Rechtssicherheit im Betrieb schaffen","CC BY jede Namensnennung verbietet",
+          "Sicher im Betrieb: Eigene Werke, gekaufte Lizenzen oder OER/Creative Commons (Lizenzbedingungen beachten!)."],
+        [104,7,"DSGVO digitale Lerntools","Art. 6 DSGVO / § 26 BDSG","Datenschutz beim Einsatz digitaler Lerntools & Videos:",
+          "Bei digitalen Lernplattformen gelten {A} (inkl. AV-Vertrag); für Fotos/Videos mit Azubis ist {B} erforderlich.",
+          "Datensparsamkeit, Zweckbindung und IT-Sicherheit","völlige Datenfreiheit ohne Regeln","eine freiwillige, widerrufliche Einwilligung (bei Minderjährigen + Eltern)","keine Zustimmung wegen des Ausbildungsvertrags",
+          "Azubis müssen der Veröffentlichung eigener Lernvideos im Internet grundsätzlich immer zustimmen.",
+          "das Recht am eigenen Bild und die DSGVO im Beschäftigungskontext streng geschützt sind","die DSGVO für Azubis unter 18 Jahren nicht gilt",
+          "DSGVO: Datensparsamkeit + AV-Vertrag bei Tools; Fotos/Videos nur mit freiwilliger Einwilligung (+ Eltern)!"],
+        [105,7,"Flipchart & Cognitive Load","Medienpraxis","Professionelle Visualisierung ohne Cognitive Overload:",
+          "Gute Visualisierungen nutzen {A}, um {B} im Arbeitsgedächtnis zu vermeiden.",
+          "Stichworte, klare Struktur, max. 3–4 Farben und passende Bilder","vollgeschriebene Textwände mit gleichzeitiger Animation","kognitive Überlastung (Cognitive Overload)","jegliche Aktivierung des Azubis",
+          "Möglichst viel Fließtext pro Folie erleichtert dem Arbeitsgedächtnis grundsätzlich das Verstehen.",
+          "das Arbeitsgedächtnis nur begrenzt parallele Reize verarbeitet (weniger ist mehr)","Farben und Strukturierung die Merkfähigkeit senken",
+          "Flipchart/Folie: Stichworte, Struktur, max. 3–4 Farben → kein Cognitive Overload!"],
+
+        // --- BLOCK 8 (106–120): Lerntransfer, Erfolgskontrolle & Praktische AEVO-Prüfung ---
+        [106,8,"Positiver vs. negativer Transfer","Lerntransfer","Unterscheidung positiver und negativer Lerntransfer:",
+          "Positiver Transfer liegt vor, wenn Vorwissen {A}; negativer Transfer tritt auf, wenn alte Routinen {B}.",
+          "das Erlernen neuer Aufgaben erleichtert","das neue Lernen blockiert","in neuen Situationen zu Fehlern führen (z. B. falsches Bedienmuster)","zu schnellerem Erfolg führen",
+          "Lerntransfer verläuft in der beruflichen Praxis grundsätzlich immer positiv.",
+          "übertragene Gewohnheiten hilfreich (positiv) oder störend (negativ) wirken können","negativer Transfer bedeutet, dass überhaupt nichts gelernt wurde",
+          "Positiver Transfer = Vorwissen hilft; negativer Transfer = alte Routine stört Neues."],
+        [107,8,"Lernfeld- & Arbeitsplatztransfer","Transfersicherung","Sicherung des Transfers vom Lernort in den Arbeitsalltag:",
+          "Arbeitsplatztransfer gelingt am besten, wenn Gelerntes {A} und {B} wird.",
+          "zeitnah an realen Arbeitsaufgaben angewendet","erst nach sechs Monaten wieder aufgegriffen","durch Reflexion, Feedback und Variation gefestigt","nur einmalig theoretisch abgefragt",
+          "Theoretisch verstandenes Wissen überträgt sich grundsätzlich automatisch ohne Übung auf den Arbeitsplatz.",
+          "ohne zeitnahe Anwendung im realen Arbeitsfeld selbst gut verstandenes Wissen rasch verblasst","Theorie und Praxis bewusst über Monate getrennt bleiben sollten",
+          "Transfersicherung: Zeitnah real anwenden + variieren + reflektieren + Feedback!"],
+        [108,8,"Mündliche Lernzielkontrolle","Kontrollformen","Stärken und Grenzen der mündlichen Lernzielkontrolle:",
+          "Mündliche Kontrollen (z. B. Fachgespräch) ermöglichen {A}, bergen aber das Risiko {B}.",
+          "sofortiges Nachfragen und Prüfen von Verständnis/Begründungen","völlig anonymer Massenauswertung","subjektiver Wahrnehmungsfehler und Prüfungsangst","fehlender Kommunikation",
+          "Mündliche Lernzielkontrollen besitzen grundsätzlich eine höhere Auswertungsobjektivität als standardisierte Tests.",
+          "der direkte Dialog tiefes Verständnis zeigt, aber klare Bewertungskriterien gegen Subjektivität braucht","mündliche Fragen nur reines Auswendiglernen prüfen",
+          "Mündlich = flexibles Nachfragen (Verständnis!), aber Kriterien gegen Subjektivität nutzen."],
+        [109,8,"Schriftliche Lernzielkontrolle","Kontrollformen","Einsatz schriftlicher Lernzielkontrollen:",
+          "Schriftliche Kontrollen (z. B. gebundene/offene Aufgaben) bieten {A}, prüfen jedoch kaum {B}.",
+          "hohe Vergleichbarkeit, Dokumentation und Objektivität","manuelle Fingerfertigkeit direkt an der Maschine","psychomotorische Fertigkeiten und direkte Kundeninteraktion","kognitives Fachwissen",
+          "Schriftliche Tests können manuelle Fertigkeiten im Handwerk ausnahmslos vollständig ersetzen.",
+          "sie ideal für Fachwissen und Rechenverfahren sind, praktische Motorik aber praktisch geprüft werden muss","schriftliche Kontrollen überhaupt nicht dokumentierbar sind",
+          "Schriftlich = hohe Objektivität & Doku (kognitiv), aber kein Ersatz für praktische Prüfung!"],
+        [110,8,"Praktische Lernzielkontrolle","Kontrollformen","Bedeutung der praktischen Lernzielkontrolle (Arbeitsprobe):",
+          "Die praktische Kontrolle prüft {A} und bewertet sowohl {B} als auch das Arbeitsergebnis.",
+          "reale berufliche Handlungsfähigkeit direkt im Tun","nur das Auswendiglernen von Definitionen","den Arbeitsprozess (Sicherheit, Methodik, Zeit)","die Handschrift des Azubis",
+          "Bei einer praktischen Lernzielkontrolle zählt ausschließlich das Endprodukt, niemals die Arbeitssicherheit.",
+          "auch ein gutes Endprodukt mangelhaft ist, wenn es unter Verstoß gegen Sicherheitsregeln entstand","Arbeitsproben nur in kaufmännischen Berufen sinnvoll sind",
+          "Praktische Kontrolle = Prozess (Sicherheit, Vorgehen) + Ergebnis anhand Checkliste prüfen!"],
+        [111,8,"Objektivität","Gütekriterien","Gütekriterium Objektivität bei Kontrollen und Tests:",
+          "Objektivität liegt vor, wenn das Ergebnis {A} ist (Durchführungs-, Auswertungs- und {B}).",
+          "unabhängig von der Person des jeweiligen Prüfers","abhängig von der Tagesform des Ausbilders","Interpretationsobjektivität","Subjektivität",
+          "Objektivität bedeutet, dass jeder Prüfer nach seinem eigenen Bauchgefühl benoten darf.",
+          "verschiedene Prüfer bei derselben Leistung mithilfe fester Kriterien zum selben Ergebnis kommen müssen","Objektivität nur bei mündlichen Gesprächen gilt",
+          "Objektivität = unabhängig vom Prüfer (Durchführung, Auswertung, Interpretation)."],
+        [112,8,"Reliabilität","Gütekriterien","Gütekriterium Reliabilität (Zuverlässigkeit):",
+          "Reliabilität beschreibt die {A}, also ob bei wiederholter Messung unter gleichen Bedingungen {B} herauskommt.",
+          "Messgenauigkeit und Zuverlässigkeit eines Verfahrens","inhaltliche Gültigkeit der Aufgabe","dasselbe Ergebnis","immer eine bessere Note",
+          "Ein unzuverlässiger Test mit starken Zufallsschwankungen besitzt grundsätzlich hohe Reliabilität.",
+          "Reliabilität die formale Stabilität der Messung prüft (Voraussetzung für Validität!)","Reliabilität und Validität exakt dasselbe bedeuten",
+          "Reliabilität = Zuverlässigkeit / Messgenauigkeit (wiederholbar stabiles Ergebnis)."],
+        [113,8,"Validität","Gütekriterien","Gütekriterium Validität (Gültigkeit – wichtigstes Kriterium):",
+          "Validität bedeutet, dass ein Test {A} – z. B. misst ein Rechtschreibtest für einen Schweißer {B}.",
+          "tatsächlich das misst, was er messen soll (berufliche Zielkompetenz)","möglichst schnell ausgewertet werden kann","nicht valide die eigentliche Schweißkompetenz","vollständig valide die Fachkompetenz",
+          "Ein Test kann grundsätzlich valide sein, selbst wenn er völlig unzuverlässig (nicht reliabel) misst.",
+          "Validität das wichtigste Gütekriterium ist und Objektivität sowie Reliabilität voraussetzt","Validität nur die Bearbeitungszeit einer Prüfung beschreibt",
+          "Validität = Gültigkeit (misst wirklich das Gesuchte!) – setzt Objektivität & Reliabilität voraus!"],
+        [114,8,"AEVO Wahlrecht","§ 4 Abs. 3 AEVO","Wahlmöglichkeit in der praktischen AEVO-Prüfung:",
+          "Der Prüfling wählt frei zwischen der {A} und der {B} einer selbst gewählten Ausbildungssituation.",
+          "praktischen Durchführung (reale Unterweisung)","schriftlichen Klausur über 180 Minuten","Präsentation (Vorstellung eines Konzepts vor dem Ausschuss)","reinen mündlichen Gesetzabfrage",
+          "Die IHK schreibt allen Prüflingen grundsätzlich zwingend eine Präsentation ohne Wahlrecht vor.",
+          "§ 4 Abs. 3 AEVO beide Formate gleichberechtigt zulässt, um unterschiedliche Berufe und Methoden abzudecken","Prüflinge in der AEVO-Prüfung immer beides hintereinander halten müssen",
+          "§ 4 Abs. 3 AEVO: Freies Wahlrecht zwischen Durchführung ODER Präsentation!"],
+        [115,8,"AEVO Zeitrahmen","§ 4 Abs. 3 AEVO","Zeitlicher Rahmen der praktischen AEVO-Prüfung:",
+          "Die praktische AEVO-Prüfung dauert insgesamt maximal {A}: höchstens {B} für Präsentation/Durchführung plus Fachgespräch.",
+          "30 Minuten","45 Minuten","15 Minuten","30 Minuten",
+          "Für die praktische Durchführung allein stehen in der AEVO-Prüfung grundsätzlich 30 Minuten plus 30 Minuten Fachgespräch zu.",
+          "§ 4 Abs. 3 AEVO die Gesamtdauer klar auf max. 30 Min. (davon max. 15 Min. Praxis/Präsentation) begrenzt","das Fachgespräch erst an einem anderen Tag stattfindet",
+          "§ 4 Abs. 3 AEVO: Max. 15 Min. Durchführung/Präsentation + max. 15 Min. Fachgespräch = max. 30 Min. gesamt!"],
+        [116,8,"AEVO Konzept / Entwurf","AEVO Praxis","Bedeutung des schriftlichen Unterweisungskonzepts:",
+          "Das eingereichte Konzept wird {A}, dient dem Prüfungsausschuss aber als {B}.",
+          "nicht eigenständig benotet","zu 50 % separat benotet","Leitfaden und Grundlage für kritische Fragen im Fachgespräch","Ersatz für die praktische Vorführung",
+          "Ein fehlerhaftes Unterweisungskonzept hat im Fachgespräch grundsätzlich keinerlei Auswirkungen.",
+          "der Ausschuss anhand des Konzepts gezielt Lernziele, Methodenwahl und Rahmenbedingungen hinterfragt","das Konzept erst nach dem Fachgespräch abgegeben wird",
+          "Konzept = keine eigene Note, aber Visitenkarte & direkte Grundlage fürs Fachgespräch!"],
+        [117,8,"AEVO Fachgespräch","§ 4 Abs. 3 AEVO","Zweck und Inhalt des AEVO-Fachgesprächs:",
+          "Im Fachgespräch begründet der Prüfling {A} und reflektiert {B}.",
+          "seine Auswahl von Thema, Lernzielen, Methode und Medien","nur private Hobbys","Alternativen, Rahmenbedingungen und die eigene Durchführung","fremde Ausbildungsberufe ohne Bezug",
+          "Das AEVO-Fachgespräch ist ausschließlich eine Wiederholung der schriftlichen Multiple-Choice-Fragen.",
+          "der Ausschuss prüft, ob der Prüfling berufspädagogisch fundiert entscheiden und reflektieren kann","im Fachgespräch keine Alternativmethoden abgefragt werden dürfen",
+          "Fachgespräch = Begründung (Warum dieses Ziel/Methode/Medium?) + Alternativen + Reflexion!"],
+        [118,8,"AEVO Bestehensgrenze","§ 4 Abs. 4 AEVO","Bestehensregelung der AEVO-Prüfung:",
+          "Die AEVO-Prüfung ist bestanden, wenn {A} jeweils mindestens {B} erreicht wurden.",
+          "im schriftlichen UND im praktischen Teil getrennt","nur im gemeinsamen Durchschnitt beider Teile","50 von 100 Punkten (Note 4)","67 von 100 Punkten (Note 3)",
+          "Eine sehr gute Note im schriftlichen Teil gleicht eine 5 im praktischen AEVO-Teil grundsätzlich aus.",
+          "§ 4 Abs. 4 AEVO ausdrücklich keinen Ausgleich zwischen schriftlichem und praktischem Teil zulässt","beide Teile zusammen 100 Punkte reichen, egal wie verteilt",
+          "§ 4 Abs. 4 AEVO: KEIN Ausgleich! Schriftlich ≥ 50 Pkt. UND Praktisch ≥ 50 Pkt."],
+        [119,8,"Durchführung vs. Präsentation","AEVO Strategie","Wann passt in der AEVO-Prüfung Durchführung vs. Präsentation?",
+          "Die Durchführung passt ideal für {A}; die Präsentation eignet sich besonders, wenn das Thema {B} ist.",
+          "eine abgeschlossene 15-Min.-Einheit (z. B. 4-Stufen/Lehrgespräch)","ein 3-wöchiges Betriebsprojekt","komplex, langfristig oder mehrphasig (z. B. Projekt/Leittext)","in 5 Minuten direkt am Tisch vormachbar",
+          "Bei einer Präsentation in der AEVO-Prüfung muss zwingend ein echter Auszubildender mitgebracht werden.",
+          "ein mehrwöchiges Projekt nicht in 15 Min. real durchgeführt, aber strukturiert präsentiert werden kann","die Durchführung immer leichter bewertet wird als die Präsentation",
+          "Kurze abgeschlossene Einheit = Durchführung; komplexes/langfristiges Thema = Präsentation."],
+        [120,8,"Didaktische Reduktion","Unterweisungsplanung","Prinzip der didaktischen Reduktion:",
+          "Didaktische Reduktion bedeutet, komplexe Inhalte {A}, ohne sie dabei {B}.",
+          "auf das Wesentliche und Verständliche zu vereinfachen","durch Fachchinesisch künstlich aufzublähen","fachlich falsch oder sinnentstellend zu verfälschen","an das Vorwissen anzupassen",
+          "Didaktische Reduktion erlaubt es grundsätzlich, wichtige Sicherheitsregeln einfach wegzulassen.",
+          "Überforderung vermieden wird, während die fachliche Richtigkeit und Sicherheit voll gewahrt bleiben","Vereinfachung automatisch fachliche Fehler bedeutet",
+          "Didaktische Reduktion = vereinfachen ja, aber niemals fachlich verfälschen!"]
+      ];
+
+      /* =====================================================================
+         4. 16 ECHTE REIHENFOLGE- & ZUORDNUNGSAUFGABEN (2 PRO BLOCK)
+         ===================================================================== */
+      const ORD = [
+        [201,1,"Lernziel-Hierarchie","Bringe die Lernzielebenen vom Abstraktesten zum Konkretesten in die exakte Reihenfolge:",[
+          "Leitziel → Richtlernziel (Berufsbild) → Groblernziel (Rahmenplan) → Feinlernziel (Unterweisung)",
+          "Leitziel → Groblernziel (Berufsbild) → Richtlernziel (Rahmenplan) → Feinlernziel (Unterweisung)",
+          "Richtlernziel → Leitziel → Groblernziel → Feinlernziel",
+          "Groblernziel → Richtlernziel → Feinlernziel → Leitziel"
+        ],"Trichterprinzip: Leitziel → Richtziel → Grobziel → Feinziel."],
+        [202,1,"Mager-Bestandteile","Welche Zuordnung der drei Mager-Bestandteile eines Feinlernziels ist vollständig korrekt?",[
+          "Endverhalten: „kalkuliert Verkaufspreis“ | Bedingung: „mit Kalkulationsschema“ | Maßstab: „in 10 Min. fehlerfrei“",
+          "Endverhalten: „versteht Kalkulation“ | Bedingung: „in 10 Min. fehlerfrei“ | Maßstab: „mit Kalkulationsschema“",
+          "Endverhalten: „kalkuliert Verkaufspreis“ | Bedingung: „in 10 Min. fehlerfrei“ | Maßstab: „mit Kalkulationsschema“",
+          "Endverhalten: „kennt das Schema“ | Bedingung: „mit Kalkulationsschema“ | Maßstab: „gut und zügig“"
+        ],"Mager: Beobachtbares Handlungsverb (Endverhalten) + Hilfsmittel (Bedingung) + Zeit/Qualität (Maßstab)."],
+        [203,2,"Bloom 1–6","Bringe die sechs kognitiven Taxonomiestufen nach Bloom (klassisch) in die exakte aufsteigende Folge:",[
+          "1. Wissen → 2. Verstehen → 3. Anwenden → 4. Analyse → 5. Synthese → 6. Bewertung",
+          "1. Wissen → 2. Anwenden → 3. Verstehen → 4. Analyse → 5. Synthese → 6. Bewertung",
+          "1. Wissen → 2. Verstehen → 3. Anwenden → 4. Bewertung → 5. Analyse → 6. Synthese",
+          "1. Verstehen → 2. Wissen → 3. Anwenden → 4. Analyse → 5. Bewertung → 6. Synthese"
+        ],"Bloom klassisch 1–6: Wissen → Verstehen → Anwenden → Analyse → Synthese → Bewertung."],
+        [204,2,"Vollst. Handlung & Dave","Bringe die sechs Phasen der vollständigen Handlung in die exakte Reihenfolge:",[
+          "Informieren → Planen → Entscheiden → Ausführen → Kontrollieren → Bewerten",
+          "Informieren → Entscheiden → Planen → Ausführen → Kontrollieren → Bewerten",
+          "Informieren → Planen → Entscheiden → Ausführen → Bewerten → Kontrollieren",
+          "Planen → Informieren → Entscheiden → Ausführen → Kontrollieren → Bewerten"
+        ],"Immer: Informieren → Planen → Entscheiden → Ausführen → Kontrollieren → Bewerten."],
+        [205,3,"Lerntheorien-Zuordnung","Welche Zuordnung der vier großen Lerntheorien zu ihren Hauptvertretern/Kernprinzipien ist vollständig korrekt?",[
+          "Behaviorismus: Pawlow/Skinner (Reiz-Reaktion) | Kognitivismus: Piaget (Einsicht) | Modelllernen: Bandura | Konstruktivismus: Selbstkonstruktion",
+          "Behaviorismus: Piaget (Einsicht) | Kognitivismus: Pawlow/Skinner | Modelllernen: Bandura | Konstruktivismus: Selbstkonstruktion",
+          "Behaviorismus: Pawlow/Skinner | Kognitivismus: Bandura (Modell) | Modelllernen: Piaget | Konstruktivismus: Reiz-Reaktion",
+          "Behaviorismus: Selbstkonstruktion | Kognitivismus: Piaget | Modelllernen: Pawlow | Konstruktivismus: Skinner"
+        ],"Behaviorismus (Pawlow/Skinner), Kognitivismus (Piaget), Modelllernen (Bandura), Konstruktivismus."],
+        [206,3,"Lernhemmungen-Zuordnung","Welche Zuordnung der fünf Lernhemmungen zu ihrer genauen Ursache ist vollständig korrekt?",[
+          "Proaktiv: Alt stört Neu | Retroaktiv: Neu stört Alt | Ranschburg: Ähnlichkeit | Ekphorisch: Abruf blockiert | Assoziativ: Alte Verknüpfung stört Umlernen",
+          "Proaktiv: Neu stört Alt | Retroaktiv: Alt stört Neu | Ranschburg: Ähnlichkeit | Ekphorisch: Abruf blockiert | Assoziativ: Umlernen",
+          "Proaktiv: Alt stört Neu | Retroaktiv: Neu stört Alt | Ranschburg: Abruf blockiert | Ekphorisch: Ähnlichkeit | Assoziativ: Umlernen",
+          "Proaktiv: Abruf blockiert | Retroaktiv: Alt stört Neu | Ranschburg: Neu stört Alt | Ekphorisch: Ähnlichkeit | Assoziativ: Umlernen"
+        ],"Pro = vorwärts (Alt→Neu); Retro = rückwärts (Neu→Alt); Ranschburg = Ähnlichkeit; Ekphorisch = Abruf; Assoziativ = Umlernen."],
+        [207,4,"Maslow-Pyramide","Bringe die fünf Stufen der Maslowschen Bedürfnispyramide von unten (Basis) nach oben (Spitze) in die exakte Folge:",[
+          "Physiologie → Sicherheit → Soziale Bedürfnisse → Wertschätzung → Selbstverwirklichung",
+          "Physiologie → Soziale Bedürfnisse → Sicherheit → Wertschätzung → Selbstverwirklichung",
+          "Sicherheit → Physiologie → Soziale Bedürfnisse → Wertschätzung → Selbstverwirklichung",
+          "Physiologie → Sicherheit → Wertschätzung → Soziale Bedürfnisse → Selbstverwirklichung"
+        ],"Maslow: 1. Physiologie → 2. Sicherheit → 3. Soziales → 4. Wertschätzung → 5. Selbstverwirklichung."],
+        [208,4,"Herzberg-Zuordnung","Welche Zuordnung zu Hygienefaktoren vs. Motivatoren nach Herzberg ist vollständig korrekt?",[
+          "Hygienefaktoren: Vergütung, Arbeitsplatz, Führungsstil | Motivatoren: Verantwortung, Anerkennung, Arbeitsinhalt",
+          "Hygienefaktoren: Verantwortung, Anerkennung, Arbeitsinhalt | Motivatoren: Vergütung, Arbeitsplatz, Führungsstil",
+          "Hygienefaktoren: Vergütung, Verantwortung, Arbeitsplatz | Motivatoren: Führungsstil, Anerkennung, Arbeitsinhalt",
+          "Hygienefaktoren: Arbeitsplatz, Führungsstil, Anerkennung | Motivatoren: Vergütung, Verantwortung, Arbeitsinhalt"
+        ],"Hygiene = Umfeld (Geld, Raum, Führung); Motivatoren = Inhalt (Verantwortung, Sinn, Anerkennung)."],
+        [209,5,"4-Stufen-Methode","Bringe die vier Stufen der klassischen 4-Stufen-Methode in die exakte Reihenfolge:",[
+          "1. Vorbereiten → 2. Vormachen & Erklären → 3. Nachmachen & Erklären lassen → 4. Üben & Festigen",
+          "1. Vorbereiten → 2. Nachmachen & Erklären lassen → 3. Vormachen & Erklären → 4. Üben & Festigen",
+          "1. Vormachen & Erklären → 2. Vorbereiten → 3. Nachmachen & Erklären lassen → 4. Üben & Festigen",
+          "1. Vorbereiten → 2. Vormachen & Erklären → 3. Üben & Festigen → 4. Nachmachen & Erklären lassen"
+        ],"Vorbereiten → Vormachen & Erklären → Nachmachen & Erklären lassen → Üben & Festigen."],
+        [210,5,"Fragearten-Zuordnung","Welche Zuordnung der vier Fragearten zu ihrer didaktischen Wirkung ist vollständig korrekt?",[
+          "Offen (W-Frage): Denken anregen | Geschlossen: Ja/Nein-Verbindlichkeit | Alternativ: Wahl A/B | Suggestiv: Manipulativ (vermeiden!)",
+          "Offen: Ja/Nein-Verbindlichkeit | Geschlossen: Denken anregen | Alternativ: Manipulativ | Suggestiv: Wahl A/B",
+          "Offen: Denken anregen | Geschlossen: Wahl A/B | Alternativ: Ja/Nein-Verbindlichkeit | Suggestiv: Beste Kontrollfrage",
+          "Offen: Manipulativ | Geschlossen: Ja/Nein | Alternativ: Wahl A/B | Suggestiv: Denken anregen"
+        ],"Offen = öffnen; Geschlossen = klären; Alternativ = wählen; Suggestiv = vermeiden!"],
+        [211,6,"Leittext & Projektphasen","Bringe die typischen Phasen eines betrieblichen Ausbildungsprojekts in die exakte Reihenfolge:",[
+          "1. Projektinitiative/Zielklärung → 2. Projektplanung → 3. Planfreigabe/Entscheidung → 4. Projektdurchführung → 5. Präsentation & Auswertung",
+          "1. Projektplanung → 2. Projektinitiative → 3. Projektdurchführung → 4. Planfreigabe → 5. Auswertung",
+          "1. Projektinitiative → 2. Projektdurchführung → 3. Projektplanung → 4. Präsentation → 5. Planfreigabe",
+          "1. Planfreigabe → 2. Projektinitiative → 3. Projektplanung → 4. Projektdurchführung → 5. Auswertung"
+        ],"Zielklärung → Planung → Freigabe → Durchführung → Präsentation & Reflexion."],
+        [212,6,"Rollenspiel-Ablauf","Bringe den Ablauf nach dem Ende eines Rollenspiels in die pädagogisch zwingende Reihenfolge:",[
+          "Entrollen → 1. Selbstfeedback der Spieler → 2. Rückmeldung der Beobachter → 3. Abschlussfeedback des Ausbilders",
+          "1. Selbstfeedback der Spieler → Entrollen → 2. Beobachter → 3. Ausbilder",
+          "Entrollen → 1. Beobachter → 2. Spieler → 3. Ausbilder",
+          "Entrollen → 1. Ausbilder → 2. Beobachter → 3. Spieler"
+        ],"Erst entrollen, dann Spieler selbst, dann Beobachter, zuletzt der Ausbilder."],
+        [213,7,"Medienarten-Zuordnung","Welche Zuordnung von Medien zu ihren Sinneskanälen und Einsatzformen ist vollständig korrekt?",[
+          "Visuell: Flipchart/Grafik | Auditiv: Podcast | Audiovisuell: Erklärvideo | Interaktiv/Digital: WBT/LMS/VR",
+          "Visuell: Podcast | Auditiv: Flipchart | Audiovisuell: Arbeitsblatt | Interaktiv/Digital: Kreidetafel",
+          "Visuell: Erklärvideo | Auditiv: Podcast | Audiovisuell: Flipchart | Interaktiv/Digital: WBT/LMS",
+          "Visuell: Flipchart | Auditiv: Erklärvideo | Audiovisuell: Podcast | Interaktiv/Digital: Handout"
+        ],"Visuell = Sehen · Auditiv = Hören · Audiovisuell = Sehen + Hören · Digital = Interaktiv."],
+        [214,7,"Krathwohl & Dave","Bringe die fünf Stufen der psychomotorischen Taxonomie nach Dave vom Anfänger zum Profi in die exakte Folge:",[
+          "Imitation → Manipulation → Präzision → Handlungsgliederung → Naturalisierung",
+          "Imitation → Präzision → Manipulation → Handlungsgliederung → Naturalisierung",
+          "Manipulation → Imitation → Präzision → Handlungsgliederung → Naturalisierung",
+          "Imitation → Manipulation → Handlungsgliederung → Präzision → Naturalisierung"
+        ],"Dave: Imitation → Manipulation → Präzision → Handlungsgliederung → Naturalisierung."],
+        [215,8,"Gütekriterien-Zuordnung","Welche Zuordnung der drei Hauptgütekriterien von Prüfungen und Tests ist vollständig korrekt?",[
+          "Objektivität: Unabhängig vom Prüfer | Reliabilität: Messgenauigkeit/Zuverlässigkeit | Validität: Misst wirklich das Gesuchte",
+          "Objektivität: Misst wirklich das Gesuchte | Reliabilität: Unabhängig vom Prüfer | Validität: Messgenauigkeit",
+          "Objektivität: Messgenauigkeit | Reliabilität: Misst wirklich das Gesuchte | Validität: Unabhängig vom Prüfer",
+          "Objektivität: Schnelligkeit | Reliabilität: Kostenfreiheit | Validität: Kürze"
+        ],"Objektivität (prüferunabhängig) → Reliabilität (zuverlässig) → Validität (gültig)."],
+        [216,8,"AEVO-Prüfung Ablauf","Bringe den Ablauf und Zeitrahmen der praktischen AEVO-Prüfung (§ 4 Abs. 3 & 4 AEVO) in die exakte Reihenfolge:",[
+          "Konzeptübergabe → Durchführung ODER Präsentation (max. 15 Min.) → Fachgespräch (max. 15 Min., gesamt max. 30 Min.) → Bestehen: mind. 50 Pkt. getrennt",
+          "Fachgespräch (15 Min.) → Konzeptübergabe → Durchführung ODER Präsentation (15 Min.) → Ausgleich mit schriftl. Teil",
+          "Konzeptübergabe → Durchführung UND Präsentation (je 15 Min.) → Fachgespräch (15 Min.) → Mind. 67 Pkt.",
+          "Durchführung ODER Präsentation (max. 30 Min.) → Fachgespräch (5 Min.) → Konzeptabgabe am nächsten Tag"
+        ],"§ 4 Abs. 3 & 4 AEVO: Max. 15 Min. Praxis/Präsentation + max. 15 Min. Fachgespräch = max. 30 Min.; getrennt mind. 50 Pkt.!"]
+      ];
+
+      /* =====================================================================
+         5. 10 DYNAMISCHE TEXT-MINENFELDER (HF 3A)
+            Jeweils 7 Textstücke + 6 Segmente: [ok, err, ref, exp]
+         ===================================================================== */
+      const MINES = [
+        { id:"m1", bl:1, title:"Unterweisungsentwurf nach Robert Mager", doc:"UNTERWEISUNGSENTWURF · BLOCK 1",
+          parts:["Konzept zur Einzelunterweisung: Das übergeordnete Richtlernziel entnehmen wir "," und konkretisieren es über das Groblernziel zum Feinlernziel. Nach Robert Mager besteht unser Feinlernziel aus einem "," (z. B. „montiert fehlerfrei“), den Bedingungen/Hilfsmitteln sowie ",". Die Angabe „mithilfe des Tabellenbuchs“ gehört dabei zu ",". Das Lernziel geben wir dem Azubi "," bekannt, um Orientierung und Motivation zu fördern. Die abschließende Lernzielkontrolle dient primär ","."],
+          slots:[
+            ["dem Ausbildungsberufsbild (§ 5 BBiG)","dem Berufsausbildungsvertrag unter § 17","§ 5 BBiG","Richtlernziele stehen im Ausbildungsberufsbild."],
+            ["beobachtbaren Endverhalten (Handlungsverb)","inneren Verb wie „versteht“ oder „kennt“","Robert Mager","Nur äußerlich beobachtbares Verhalten ist objektiv messbar."],
+            ["dem messbaren Beurteilungsmaßstab","der Unterschrift des Betriebsrats","Robert Mager","3. Mager-Kriterium: Zeit, Qualität, Toleranz oder Fehlerzahl."],
+            ["den Bedingungen / Hilfsmitteln","dem Beurteilungsmaßstab","Robert Mager","Hilfsmittel = Bedingung; Zeit/Qualität = Maßstab."],
+            ["bereits zu Beginn der Unterweisung","erst ganz am Ende als Überraschung","Lernzieltransparenz","Transparenz zu Beginn steigert Motivation und Verarbeitung."],
+            ["der Rückmeldung und Steuerung weiterer Lernschritte","der Vorbereitung einer sofortigen Abmahnung","Lernzielkontrolle","Kontrolle dient der Förderung und Zielüberprüfung."]
+          ]
+        },
+        { id:"m2", bl:5, title:"Protokoll einer 4-Stufen-Unterweisung", doc:"UNTERWEISUNGSPROTOKOLL · BLOCK 5",
+          parts:["Durchführung der 4-Stufen-Methode (Grundfertigkeit): Diese Methode eignet sich besonders für ",". In Stufe 1 (Vorbereiten) schaffen wir eine entspannte Atmosphäre, klären das Vorwissen und nennen Lernziel sowie Sicherheitsregeln. In Stufe 2 (Vormachen & Erklären) demonstriert der Ausbilder "," und erläutert Was, Wie und Warum. In Stufe 3 führt der Azubi die Tätigkeit aus und ",". Unterläuft dem Azubi dabei ein Fehler, greift der Ausbilder "," ein. In Stufe 4 (Üben & Festigen) übt der Azubi zunehmend selbstständig, während der Ausbilder ","."],
+          slots:[
+            ["psychomotorische, klar strukturierte Handfertigkeiten","komplexe strategische Unternehmensplanung","4-Stufen-Methode","Optimal für manuelle Grundfertigkeiten & Sicherheit."],
+            ["ruhig aus Blickrichtung des Azubis (nicht spiegelverkehrt)","möglichst schnell spiegelverkehrt gegenüber","Stufe 2","Gleiche Blickrichtung verhindert seitenverkehrtes Lernen."],
+            ["erklärt dabei laut, Was, Wie und Warum er es tut","schweigt dabei vollständig","Stufe 3","Lautes Erklären zeigt, ob das Prinzip verstanden wurde."],
+            ["sofort, freundlich und korrigierend","erst nach zehn fehlerhaften Wiederholungen","Stufe 3","Sofortige Korrektur verhindert das Einschleifen von Fehlern."],
+            ["in Abständen kontrolliert, lobt und Abschlussfeedback gibt","den Arbeitsplatz dauerhaft ohne jede Kontrolle verlässt","Stufe 4","Kontrolle schrittweise abbauen, loben & Ziel sichern."],
+            ["die 4-Stufen-Methode für kreative Projekte durch handlungsorientierte Methoden ergänzt","die 4-Stufen-Methode ausnahmslos für jedes Lernziel einsetzt","Methodenwahl","Für Kreativität/Problemlösen besser Leittext oder Projekt!"]
+          ].slice(0,6)
+        },
+        { id:"m3", bl:6, title:"Leittext-Aufgabenblatt (Vollständige Handlung)", doc:"LEITTEXT-BLATT · BLOCK 6",
+          parts:["Arbeitsauftrag nach der Leittextmethode: Der Auszubildende durchläuft selbstständig alle sechs Phasen der vollständigen Handlung: Informieren, Planen, "," , Ausführen, Kontrollieren und Bewerten. Anhand schriftlicher "," erarbeitet er zunächst eigenständig seinen Arbeitsplan. Bevor er praktisch startet, erfolgt in Phase 3 zwingend ",". Nach der Ausführung prüft in Phase 5 (Kontrollieren) zuerst "," anhand des Kontrollbogens. In Phase 6 (Bewerten) reflektieren beide gemeinsam den Prozess. Der Ausbilder agiert dabei als "," und benötigt für die Erstellung der Unterlagen ","."],
+          slots:[
+            ["Entscheiden","Bewerten","Vollst. Handlung","Reihenfolge: Informieren → Planen → Entscheiden → Ausführen → Kontrollieren → Bewerten."],
+            ["Leitfragen, Leitsätze und Fachunterlagen","lückenloser Schritt-für-Schritt-Befehle ohne Denken","Leittextmethode","Leitfragen regen zum selbstständigen Informieren und Planen an."],
+            ["das Fachgespräch zur Planfreigabe mit dem Ausbilder","die sofortige Ausführung am Kunden ohne Rücksprache","Phase 3","Phase 3 ist das Sicherheitsnetz vor der Ausführung!"],
+            ["der Auszubildende selbst (Selbstkontrolle)","ausschließlich der Ausbilder heimlich","Phase 5","Selbstkontrolle vor Fremdkontrolle schult Qualitätsbewusstsein."],
+            ["Lernprozessbegleiter, Berater und Coach","passiver Zuschauer ohne jede Verantwortung","Ausbilderrolle","Lernbegleiter unterstützt gezielt bei Fragen und in Phase 3/6."],
+            ["einen hohen Vorbereitungsaufwand","keinerlei Vorbereitungszeit","Leittextmethode","Gute Leittexte und Kontrollbögen erfordern intensive Vorbereitung."]
+          ]
+        },
+        { id:"m4", bl:7, title:"E-Learning- & Urheberrechts-Leitfaden (§ 60a UrhG)", doc:"MEDIEN-RICHTLINIE · BLOCK 7",
+          parts:["Richtlinie für digitale Ausbildung: Unser neues Web Based Training (WBT) läuft "," und lässt sich zentral aktualisieren. Durch die gezielte Verzahnung von Online-Selbstlernphasen mit praktischen Präsenzphasen nutzen wir ",". Kurze 3–5-Minuten-Lerneinheiten für zwischendurch nennen wir ",". Beim Kopieren fremder Fachbuchkapitel gilt die 15-%-Bildungsschranke des § 60a UrhG ",". Für rechtssichere eigene Schulungsfolien nutzen wir daher eigene Grafiken, Lizenzen oder ",". Möchten wir Fotos oder Lernvideos mit erkennbaren Azubis erstellen, benötigen wir ","."],
+          slots:[
+            ["webbasiert im Browser (Internet/Intranet)","ausschließlich offline auf lokalen CD-ROMs","WBT vs. CBT","WBT = webbasiert, zentral aktualisierbar; CBT = lokal/offline."],
+            ["Blended Learning","reinen Frontalunterricht","Blended Learning","Gezielte Verzahnung von Präsenz + Online-Phasen."],
+            ["Microlearning","Planspiel","Microlearning","Kurze 3–5-Min.-Nuggets für Wiederholung & Just-in-time."],
+            ["nur für nicht-kommerzielle Bildungseinrichtungen (nicht pauschal für Betriebe)","uneingeschränkt für alle gewerblichen Unternehmen","§ 60a UrhG","Gewerbliche Betriebe dürfen sich nicht pauschal auf § 60a UrhG berufen!"],
+            ["freie OER-/Creative-Commons-Lizenzen (Lizenzbedingungen beachten)","beliebige lizenzfreie Google-Bilder ohne Quellenangabe","Urheberrecht","Google-Bilder sind nicht automatisch lizenzfrei!"],
+            ["eine freiwillige, widerrufliche Einwilligung (bei Minderjährigen + Eltern)","keine Zustimmung, da der Ausbildungsvertrag genügt","DSGVO / KUG","Recht am eigenen Bild & DSGVO erfordern freiwillige Einwilligung."]
+          ]
+        },
+        { id:"m5", bl:4, title:"Motivations- & Lernkultur-Konzept", doc:"FÜHRUNGS-KONZEPT · BLOCK 4",
+          parts:["Leitbild unserer Ausbildungskultur: Nach der Bedürfnispyramide von Maslow müssen zunächst "," erfüllt sein, bevor Kreativität und Selbstverwirklichung wachsen. Nach der Zwei-Faktoren-Theorie von Herzberg zählen Vergütung und Arbeitsbedingungen zu den "," (verhindern Unzufriedenheit), während Verantwortung und Anerkennung echte "," sind. Unser Menschenbild folgt McGregors "," (leistungsbereit, verantwortungsfähig). Um den Zustand von „Flow“ zu erreichen, achten wir auf das Gleichgewicht zwischen ",". Tritt bei einem Azubi ein vorübergehendes Lernplateau auf, reagieren wir mit ","."],
+          slots:[
+            ["Sicherheits- und soziale Bedürfnisse","die höchste Tarifgruppe","Maslow","Ohne Sicherheit und Zugehörigkeit werden höhere Lernbedürfnisse blockiert."],
+            ["Hygienefaktoren","Motivatoren","Herzberg","Hygienefaktoren = Umfeld (verhindern Unzufriedenheit)."],
+            ["Motivatoren","Hygienefaktoren","Herzberg","Motivatoren = Arbeitsinhalt (Verantwortung, Sinn, Anerkennung)."],
+            ["Theorie Y","Theorie X","McGregor","Theorie Y = positives Menschenbild; Theorie X = negatives Menschenbild."],
+            ["Anforderungsniveau und Leistungsfähigkeit","Vergütungshöhe und Urlaubstagen","Flow-Theorie","Weder Überforderung (Angst) noch Unterforderung (Langeweile)."],
+            ["Geduld, Ermutigung und Methodenwechsel","sofortiger Abmahnung wegen mangelnder Eignung","Lernplateau","Ein Lernplateau ist eine normale Verarbeitungsphase!"]
+          ]
+        },
+        { id:"m6", bl:6, title:"Briefing zur Projektmethode & Kreativität", doc:"PROJEKT-BRIEFING · BLOCK 6",
+          parts:["Briefing Azubi-Projekt: Im Unterschied zur theoretischen Fallstudie mündet ein echtes Projekt in ",". Zu Beginn sammeln wir Ideen im Brainstorming; in der ersten Sammelphase gilt "," sowie das Prinzip „Quantität vor Qualität“. Alternativ nutzen wir die Methode 635, bei der "," je 3 Ideen still notieren und 5× weiterreichen. Zur Visualisierung der Themenstruktur erstellen wir eine Mindmap, die mit "," startet. Zur Einbindung aller Teilnehmer an der Pinnwand nutzen wir ",". Bei der Methodenwahl richten wir uns primär nach ","."],
+          slots:[
+            ["ein reales Produkt oder eine reale Dienstleistung im Betrieb","eine rein theoretische Papierlösung ohne Umsetzung","Projekt vs. Fallstudie","Projekt = reale Umsetzung; Fallstudie = risikofrei auf Papier."],
+            ["absolutes Kritikverbot (verbal und nonverbal)","sofortiges Aussortieren unrealistischer Ideen","Brainstorming","Bewertung erfolgt streng getrennt erst in Phase 2."],
+            ["6 Teilnehmer","3 Teilnehmer","Methode 635","6 Teilnehmer × 3 Ideen × 5× Weiterreichen = bis 108 Ideen."],
+            ["dem zentralen Thema in der Mitte (strahlförmige Äste)","einer alphabetischen Textliste von oben nach unten","Mindmapping","Strahlförmige Struktur unterstützt assoziatives Denken."],
+            ["stille Kartenabfrage auf Moderationskarten","lautes Durcheinanderrufen im Plenum","Moderation","Kartenabfrage verhindert Dominanz einzelner Vielredner."],
+            ["Lernziel, Zielgruppe (Vorwissen) und Rahmenbedingungen","der persönlichen Lieblingsmethode des Ausbilders","Methodenwahl","Es gibt keine Universalmethode – Passung zählt!"]
+          ]
+        },
+        { id:"m7", bl:6, title:"Anleitung & Auswertung eines Rollenspiels", doc:"ROLLENSPIEL-LEITFADEN · BLOCK 6",
+          parts:["Übung Kundenreklamation im Rollenspiel: Diese Methode trainiert vor allem ",". Vor dem Start erhalten die nicht spielenden Azubis ",". Nach dem Beenden der Szene erfolgt als allererster zwingender Schritt ",". Danach beginnt die Auswertung mit dem Feedback ",". Anschließend geben die Beobachter sachliche Rückmeldung, bevor abschließend "," sein Feedback ergänzt. Kritische Hinweise werden dabei nach der WWW-Regel stets "," formuliert."],
+          slots:[
+            ["Sozial-, Kommunikations- und Konfliktkompetenz","manuelle Maschinenbedienung","Rollenspiel","Ideal für Perspektivwechsel und Gesprächsverhalten."],
+            ["konkrete Beobachtungsaufträge","keinerlei Aufgabe, um frei zuzuschauen","Rollenspiel","Gezielte Beobachtungsaufträge sichern objektives Feedback."],
+            ["das bewusste Entrollen (Ablegen der Rolle)","die sofortige Notenvergabe durch den Ausbilder","Entrollen","Entrollen verhindert persönliche Verletzungen."],
+            ["der Spieler selbst (Selbstwahrnehmung)","des Ausbilders","Feedback-Folge","Reihenfolge: 1. Spieler → 2. Beobachter → 3. Ausbilder."],
+            ["der Ausbilder","ein unbeteiligter Kunde","Feedback-Folge","Der Ausbilder fasst abrundend und wertschätzend zusammen."],
+            ["verhaltensbezogen als Ich-Botschaft","personenbezogen als Du-Vorwurf","Feedback","Konstruktives Feedback trennt Verhalten und Person."]
+          ]
+        },
+        { id:"m8", bl:3, title:"Lerntransfer- & Gedächtnis-Memo", doc:"LERNPSYCHOLOGIE-MEMO · BLOCK 3",
+          parts:["Hinweise für effektives Lernen: Neue Informationen laufen im Drei-Speicher-Modell vom Ultrakurzzeitgedächtnis in "," (Flaschenhals, ca. 7±2 Einheiten) ins Langzeitgedächtnis. Durch das Bündeln zu sinnvollen Blöcken ("," ) entlasten wir das Arbeitsgedächtnis. Laut Ebbinghaus tritt der stärkste Vergessensverlust "," ein – Gegenmittel ist verteiltes Wiederholen. Stört altes Vorwissen das Neulernen, liegt "," vor. Werden sehr ähnliche Fachbegriffe direkt hintereinander gelehrt, droht ",". Für nachhaltigen Arbeitsplatztransfer muss das Gelernte "," angewendet werden."],
+          slots:[
+            ["das Kurzzeit-/Arbeitsgedächtnis","das prozedurale Gedächtnis","Drei-Speicher-Modell","Arbeitsgedächtnis hat stark begrenzte Kapazität."],
+            ["Chunking","Konditionierung","Chunking","Bündeln zu Sinneinheiten erhöht effektive Kapazität."],
+            ["bereits kurz nach dem Lernen (erste Stunden/Tage)","erst nach mehreren Monaten","Ebbinghaus","Steiler Abfall am Anfang → verteilt wiederholen!"],
+            ["proaktive Hemmung","retroaktive Hemmung","Lernhemmungen","Pro = vorwärts (Alt stört Neu); Retro = rückwärts (Neu stört Alt)."],
+            ["Ähnlichkeitshemmung (Ranschburgsche Hemmung)","positive Verstärkung","Ranschburg","Ähnliches zeitlich trennen oder klar kontrastieren!"],
+            ["zeitnah an realen Arbeitsaufgaben","erst nach sechs Monaten","Lerntransfer","Zeitnahe reale Anwendung + Reflexion sichern Transfer."]
+          ]
+        },
+        { id:"m9", bl:8, title:"Einladung & Ablauf Praktische AEVO-Prüfung", doc:"IHK-PRÜFUNGSINFO · BLOCK 8",
+          parts:["Merkblatt zur praktischen AEVO-Prüfung (§ 4 AEVO): Der Prüfling hat das freie Wahlrecht zwischen der praktischen Durchführung und "," einer selbst gewählten Ausbildungssituation. Die praktische Prüfung dauert insgesamt maximal ",". Davon entfallen höchstens "," auf die Durchführung bzw. Präsentation sowie bis zu 15 Minuten auf das Fachgespräch. Das vorab eingereichte schriftliche Konzept wird ",". Die gesamte AEVO-Prüfung ist bestanden, wenn "," jeweils mindestens 50 Punkte erreicht wurden. Ein sehr gutes schriftliches Ergebnis kann ein nicht bestandenes praktisches Ergebnis ","."],
+          slots:[
+            ["der Präsentation","einer zweiten schriftlichen Klausur","§ 4 Abs. 3 AEVO","Freies Wahlrecht: Durchführung ODER Präsentation."],
+            ["30 Minuten","45 Minuten","§ 4 Abs. 3 AEVO","Gesamtdauer max. 30 Minuten."],
+            ["15 Minuten","25 Minuten","§ 4 Abs. 3 AEVO","Max. 15 Min. Praxis/Präsentation + max. 15 Min. Fachgespräch."],
+            ["nicht eigenständig benotet (dient aber als Grundlage fürs Fachgespräch)","mit 50 % der praktischen Note bewertet","AEVO Praxis","Konzept = Visitenkarte & Gesprächsgrundlage, keine eigene Note."],
+            ["im schriftlichen UND im praktischen Teil getrennt","im gemeinsamen Gesamtdurchschnitt beider Teile","§ 4 Abs. 4 AEVO","Beide Teile müssen getrennt mind. 50 Punkte erreichen!"],
+            ["nicht ausgleichen","vollständig ausgleichen","§ 4 Abs. 4 AEVO","Kein Ausgleich zwischen schriftlichem und praktischem Teil!"]
+          ]
+        },
+        { id:"m10", bl:2, title:"Taxonomie- & Kompetenz-Checkliste", doc:"DIDAKTIK-CHECKLISTE · BLOCK 2",
+          parts:["Checkliste Handlungskompetenz: Berufliche Handlungskompetenz vereint Fach-, Methoden-, Sozial- und ",". In der klassischen kognitiven Taxonomie nach Bloom steht auf Stufe 1 das Wissen und auf Stufe 6 ",". In der affektiven Taxonomie nach Krathwohl bildet Stufe 1 das Aufnehmen und Stufe 5 ",". In der psychomotorischen Taxonomie nach Dave beginnt der Anfänger auf Stufe 1 mit "," und erreicht auf Stufe 5 die Naturalisierung (Automatisierung). Bei einer Lernzielkontrolle bedeutet das Gütekriterium Validität, dass der Test ",". Objektivität bedeutet, dass das Ergebnis "," ist."],
+          slots:[
+            ["Selbstkompetenz (Personalkompetenz)","Prüfungskompetenz","KMK / BBiG","4 Kompetenzbereiche: Fach, Methoden, Sozial, Selbst."],
+            ["die Bewertung","das Anwenden","Bloom 1–6","Wissen → Verstehen → Anwenden → Analyse → Synthese → Bewertung."],
+            ["das Bestimmtsein durch Werte (Verinnerlichung)","das bloße Reagieren","Krathwohl 1–5","Aufnehmen → Reagieren → Werten → Wertordnung → Bestimmtsein."],
+            ["der Imitation (Nachahmung)","der Präzision","Dave 1–5","Imitation → Manipulation → Präzision → Handlungsgliederung → Naturalisierung."],
+            ["tatsächlich das misst, was er messen soll","möglichst schnell ausgewertet werden kann","Gütekriterien","Validität = Gültigkeit (wichtigstes Gütekriterium)."],
+            ["unabhängig von der Person des jeweiligen Prüfers","abhängig von der Tagesform des Ausbilders","Gütekriterien","Objektivität = prüferunabhängiges Ergebnis."]
+          ]
+        }
+      ];
+
+      /* =====================================================================
+         6. HELPER & 8-FORMATE CHAOS-ENGINE
+         ===================================================================== */
+      const LETTERS = ["A", "B", "C", "D", "E", "F"];
+      const ROMAN = ["I", "II", "III", "IV"];
+      const $ = id => document.getElementById(id);
+
+      let selFmt = "chaos";
+      let selStress = "off";
+      let mineCnt = 3;
+      let selBlocks = new Set(BLOCKS.map(b => b.id));
+
+      const ses = { modeType: "normal", srcSpec: null, items: [], idx: 0, tH: null, remSec: 0, maxSec: 0 };
+
+      function shuf(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+
+      function esc(s) {
+        return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+      }
+
+      function countWords(txt) {
+        return txt.trim().split(/\s+/).filter(Boolean).length;
+      }
+
+      function calcTime(wc, kind) {
+        const sc = STRESS[selStress];
+        if (!sc || selStress === "off") return 0;
+        let sec = sc.base + wc * sc.perW;
+        if (kind === "ms") sec *= sc.msF;
+        else if (kind === "mine") sec *= sc.mineF;
+        return Math.max(15, Math.round(sec));
+      }
+
+      function rTpl(q, okA, okB, hl) {
+        const va = okA ? q[6] : q[7], vb = okB ? q[8] : q[9];
+        if (!hl) return q[5].replace("{A}", va).replace("{B}", vb);
+        return esc(q[5])
+          .replace("{A}", `<span class="${okA ? "hok" : "herr"}">${esc(va)}</span>`)
+          .replace("{B}", `<span class="${okB ? "hok" : "herr"}">${esc(vb)}</span>`);
+      }
+
+      function peers(q, n) {
+        return shuf(Q.filter(x => x[1] === q[1] && x[0] !== q[0])).slice(0, n);
+      }
+
+      // 1. 2x2-Zwillingsmatrix
+      function genZM(q) {
+        const cs = shuf([{a:1,b:1,ok:1},{a:0,b:1,ok:0},{a:1,b:0,ok:0},{a:0,b:0,ok:0}]);
+        const opts = cs.map(c => ({ p: rTpl(q, c.a, c.b, 0), h: rTpl(q, c.a, c.b, 1), ok: !!c.ok }));
+        const wc = countWords(q[4] + " " + opts.map(o => o.p).join(" "));
+        return {
+          trackId: q[0], bl: q[1], ref: q[3], fmt: "zm", qTxt: q[4], theses: null, opts,
+          diffs: [{ l: "Stellschraube A", b: q[7], o: q[6] }, { l: "Stellschraube B", b: q[9], o: q[8] }],
+          tip: q[13], wc, timeSec: calcTime(wc, "zm")
+        };
+      }
+
+      // 2. Negativ-Frage (NICHT)
+      function genNeg(q) {
+        const ps = peers(q, 3), flA = Math.random() < 0.5;
+        const bObj = BLOCKS.find(b => b.id === q[1]);
+        const qTxt = `Welche der folgenden Aussagen im Bereich „${bObj.name}“ trifft NICHT zu?`;
+        const opts = shuf([
+          { p: rTpl(q, !flA, flA, 0), h: rTpl(q, !flA, flA, 1), ok: true },
+          ...ps.map(p => ({ p: rTpl(p, 1, 1, 0), h: rTpl(p, 1, 1, 1), ok: false }))
+        ]);
+        const wc = countWords(qTxt + " " + opts.map(o => o.p).join(" "));
+        return {
+          trackId: q[0], bl: q[1], ref: q[3], fmt: "neg", qTxt, theses: null, opts,
+          diffs: [
+            { l: "Verfälschte Falle (gesuchte Antwort!)", b: flA ? q[7] : q[9], o: flA ? q[6] : q[8] },
+            { l: "Prüfungstrick", b: "Reflexartig eine wahre Aussage wählen", o: "Gezielt die EINZIGE falsche Aussage finden" }
+          ],
+          tip: q[13], wc, timeSec: calcTime(wc, "neg")
+        };
+      }
+
+      // 3. All-Quantoren-Falle (nutzt q[10] als scharfe vergiftete Absolutheitsaussage)
+      function genQuant(q) {
+        const ps = peers(q, 3);
+        const qTxt = "Achte genau auf Absolutheitswörter („ausnahmslos“, „ausschließlich“, „niemals“)! Welche Aussage ist fachlich korrekt?";
+        const okOpt = { p: rTpl(q, 1, 1, 0), h: `<span class="hok">Fachlich präzise:</span> ${rTpl(q, 1, 1, 1)}`, ok: true };
+        const badOpts = ps.map(p => ({
+          p: p[10],
+          h: `<span class="herr">${esc(p[10])}</span>`,
+          ok: false
+        }));
+        const opts = shuf([okOpt, ...badOpts]);
+        const wc = countWords(qTxt + " " + opts.map(o => o.p).join(" "));
+        return {
+          trackId: q[0], bl: q[1], ref: q[3], fmt: "quant", qTxt, theses: null, opts,
+          diffs: [
+            { l: "Vergiftete Absolutheitsaussage", b: q[10], o: rTpl(q, 1, 1, 0) },
+            { l: "Fakten-Anker", b: q[7], o: q[6] }
+          ],
+          tip: q[13], wc, timeSec: calcTime(wc, "quant")
+        };
+      }
+
+      // 4. Weil-Falle (2x2 Kausalmatrix)
+      function genWeil(q) {
+        const cOk = rTpl(q, 1, 1, 0).replace(/\.$/, ""), cOkH = rTpl(q, 1, 1, 1).replace(/\.$/, "");
+        const cBd = rTpl(q, 0, 1, 0).replace(/\.$/, ""), cBdH = rTpl(q, 0, 1, 1).replace(/\.$/, "");
+        const qTxt = `${q[4]} Welche Aussage ist samt Begründung vollständig korrekt?`;
+        const opts = shuf([
+          { p: `${cOk}, weil ${q[11]}.`, h: `${cOkH}, <span class="hok">weil ${esc(q[11])}</span>.`, ok: true },
+          { p: `${cOk}, weil ${q[12]}.`, h: `${cOkH}, <span class="herr">weil ${esc(q[12])}</span>.`, ok: false },
+          { p: `${cBd}, weil ${q[11]}.`, h: `${cBdH}, <span class="hok">weil ${esc(q[11])}</span>.`, ok: false },
+          { p: `${cBd}, weil ${q[12]}.`, h: `${cBdH}, <span class="herr">weil ${esc(q[12])}</span>.`, ok: false }
+        ]);
+        const wc = countWords(qTxt + " " + opts.map(o => o.p).join(" "));
+        return {
+          trackId: q[0], bl: q[1], ref: q[3], fmt: "weil", qTxt, theses: null, opts,
+          diffs: [{ l: "„Weil“-Begründung", b: `… weil ${q[12]}`, o: `… weil ${q[11]}` }, { l: "Kernsatz-Detail", b: q[7], o: q[6] }],
+          tip: q[13], wc, timeSec: calcTime(wc, "weil")
+        };
+      }
+
+      // 5. Antwort-Raster (I-IV -> A-D)
+      function genGrid(q) {
+        const grp = shuf([q, ...peers(q, 3)]);
+        const tCnt = 1 + Math.floor(Math.random() * 3);
+        const flgs = shuf([...Array(tCnt).fill(true), ...Array(4 - tCnt).fill(false)]);
+        const theses = grp.map((item, i) => {
+          const isT = flgs[i], flA = Math.random() < 0.5;
+          return { r: ROMAN[i], ok: isT, p: rTpl(item, isT ? 1 : !flA, isT ? 1 : flA, 0), h: rTpl(item, isT ? 1 : !flA, isT ? 1 : flA, 1) };
+        });
+        function mStr(arr) {
+          if (arr.length === 4) return "Alle Aussagen (I–IV) sind richtig.";
+          if (arr.length === 1) return `Nur Aussage ${arr[0]} ist richtig.`;
+          return `Nur die Aussagen ${arr.slice(0, -1).join(", ")} und ${arr[arr.length - 1]} sind richtig.`;
+        }
+        const okR = theses.filter(t => t.ok).map(t => t.r);
+        const okS = mStr(okR);
+        const masks = [["I"],["II"],["III"],["IV"],["I","II"],["I","III"],["I","IV"],["II","III"],["II","IV"],["III","IV"],["I","II","III"],["I","II","IV"],["I","III","IV"],["II","III","IV"],["I","II","III","IV"]];
+        const dists = shuf(masks.map(mStr).filter(s => s !== okS)).slice(0, 3);
+        const opts = shuf([{ p: okS, h: `<span class="hok">${esc(okS)}</span>`, ok: true }, ...dists.map(s => ({ p: s, h: esc(s), ok: false }))]);
+        const qTxt = `Prüfe die vier Aussagen (I–IV) aus Block ${q[1]}. Welche Kombination ist vollständig korrekt?`;
+        const wc = countWords(qTxt + " " + theses.map(t => t.p).join(" ") + " " + opts.map(o => o.p).join(" "));
+        return {
+          trackId: q[0], bl: q[1], ref: q[3], fmt: "grid", qTxt, theses, opts,
+          diffs: [
+            { l: "Verfälschte Thesen (rot oben)", b: theses.filter(t => !t.ok).map(t => t.r).join(", ") || "Keine", o: "Fehlerstelle oben durchgestrichen" },
+            { l: "Korrekte Thesen (grün oben)", b: "Nicht verwechseln", o: okR.join(", ") }
+          ],
+          tip: q[13], wc, timeSec: calcTime(wc, "grid")
+        };
+      }
+
+      // 6. Reihenfolge & Zuordnung
+      function genOrd(o, fbId) {
+        const opts = shuf(o[4].map((txt, idx) => ({
+          p: txt, h: idx === 0 ? `<span class="hok">${esc(txt)}</span>` : `<span class="herr">${esc(txt)}</span>`, ok: idx === 0
+        })));
+        const wc = countWords(o[3] + " " + opts.map(x => x.p).join(" "));
+        return {
+          trackId: fbId || o[0], bl: o[1], ref: o[2], fmt: "ord", qTxt: o[3], theses: null, opts,
+          diffs: [{ l: "Vertauschungs-Falle", b: "Subtil vertauschte Stufen oder Zuordnungen", o: "Exakte fachliche Folge" }, { l: "Richtige Lösung", b: "–", o: o[4][0] }],
+          tip: o[5], wc, timeSec: calcTime(wc, "ord")
+        };
+      }
+
+      // 7. Mehrfachauswahl (X aus 5 / X aus 6)
+      function genMS(q) {
+        const bObj = BLOCKS.find(b => b.id === q[1]);
+        const totalShow = Math.random() < 0.5 ? 5 : 6;
+        const okCnt = 2 + Math.floor(Math.random() * 3); // 2, 3 oder 4 wahr
+        const grp = shuf([q, ...peers(q, totalShow - 1)]);
+        const flags = shuf([...Array(okCnt).fill(true), ...Array(totalShow - okCnt).fill(false)]);
+        const opts = grp.map((item, i) => {
+          const isT = flags[i], flA = Math.random() < 0.5;
+          return {
+            p: rTpl(item, isT ? 1 : !flA, isT ? 1 : flA, 0),
+            h: rTpl(item, isT ? 1 : !flA, isT ? 1 : flA, 1),
+            ok: isT, ref: item[3], tip: item[13]
+          };
+        });
+        const qTxt = `Prüfe die folgenden ${totalShow} Aussagen zum Bereich „${bObj.name}“:`;
+        const wc = countWords(qTxt + " " + opts.map(o => o.p).join(" "));
+        return {
+          trackId: q[0], bl: q[1], ref: q[3], fmt: "ms", qTxt, theses: null, opts,
+          targetCount: okCnt, selected: new Set(),
+          tip: q[13], wc, timeSec: calcTime(wc, "ms")
+        };
+      }
+
+      // 8. Text-Minenfeld
+      function genMine(mDoc) {
+        const mCnt = 2 + Math.floor(Math.random() * 3); // 2, 3 oder 4 Minen
+        const flags = shuf([...Array(mCnt).fill(true), ...Array(6 - mCnt).fill(false)]);
+        const slots = mDoc.slots.map((s, idx) => ({
+          okText: s[0], errText: s[1], ref: s[2], exp: s[3],
+          isMine: flags[idx], shown: flags[idx] ? s[1] : s[0]
+        }));
+        const fullTxt = mDoc.parts.reduce((acc, p, i) => acc + p + (slots[i] ? slots[i].shown : ""), "");
+        const wc = countWords(mDoc.title + " " + fullTxt);
+        return {
+          trackId: mDoc.id, bl: mDoc.bl, ref: "Praxistext", fmt: "mine",
+          qTxt: `Text-Minenfeld: ${mDoc.title}`, docHead: mDoc.doc,
+          parts: mDoc.parts, slots, targetCount: mCnt, marked: new Set(),
+          wc, timeSec: calcTime(wc, "mine")
+        };
+      }
+
+      function buildTask(q, mode, usedOrd, usedMine, allowMine) {
+        let f = mode;
+        if (f === "chaos") {
+          if (allowMine && Math.random() < 0.09) {
+            const availM = MINES.filter(m => !usedMine.has(m.id));
+            if (availM.length) {
+              const pickM = availM[Math.floor(Math.random() * availM.length)];
+              usedMine.add(pickM.id);
+              return genMine(pickM);
+            }
+          }
+          const availO = ORD.filter(o => o[1] === q[1] && !usedOrd.has(o[0]));
+          if (availO.length && Math.random() < 0.12) {
+            const pickO = availO[Math.floor(Math.random() * availO.length)];
+            usedOrd.add(pickO[0]);
+            return genOrd(pickO, q[0]);
+          }
+          const pool = ["zm", "neg", "quant", "weil", "grid", "ms"];
+          f = pool[Math.floor(Math.random() * pool.length)];
+        }
+        if (f === "neg") return genNeg(q);
+        if (f === "quant") return genQuant(q);
+        if (f === "weil") return genWeil(q);
+        if (f === "grid") return genGrid(q);
+        if (f === "ms") return genMS(q);
+        return genZM(q);
+      }
+
+      /* =====================================================================
+         7. UI & STARTSEITE
+         ===================================================================== */
+      function ihkGrade(p) {
+        if (p >= 92) return { l: "Note 1 (sehr gut) · Bestanden", s: "Note 1", pass: true };
+        if (p >= 81) return { l: "Note 2 (gut) · Bestanden", s: "Note 2", pass: true };
+        if (p >= 67) return { l: "Note 3 (befriedigend) · Bestanden", s: "Note 3", pass: true };
+        if (p >= 50) return { l: "Note 4 (ausreichend) · Bestanden", s: "Note 4", pass: true };
+        if (p >= 30) return { l: "Note 5 (mangelhaft) · Nicht bestanden", s: "Note 5", pass: false };
+        return { l: "Note 6 (ungenügend) · Nicht bestanden", s: "Note 6", pass: false };
+      }
+
+      function fmtName(id) {
+        const f = FORMATS.find(x => x.id === id);
+        return f ? f.short : id;
+      }
+
+      function showView(v) {
+        ["vStart", "vQuiz", "vRes"].forEach(id => $(id).classList.toggle("active", id === v));
+        $("btnHome").style.display = v === "vStart" ? "none" : "inline-flex";
+        if (v === "vStart") { stopTmr(); renderStart(); }
+      }
+
+      function renderFmtPills() {
+        $("fmtPills").innerHTML = FORMATS.map(f =>
+          `<button type="button" class="pill ${selFmt === f.id ? "active" : ""}" data-f="${f.id}">${esc(f.label)}</button>`
+        ).join("");
+        $("fmtPills").querySelectorAll(".pill").forEach(b => b.addEventListener("click", () => {
+          selFmt = b.getAttribute("data-f");
+          renderFmtPills();
+        }));
+      }
+
+      function updSelInfo() {
+        const cnt = selBlocks.size;
+        const qCnt = Q.filter(q => selBlocks.has(q[1])).length;
+        $("selInfo").textContent = `${cnt} Blöcke ausgewählt (${qCnt} Fragen)`;
+        $("btnStartSel").disabled = cnt === 0;
+      }
+
+      function renderStart() {
+        renderFmtPills();
+        const learnedQ = Array.from(learnedSet).filter(id => typeof id === "number" && id <= 120).length;
+        $("stDone").textContent = `${learnedQ} / 120`;
+        $("stErr").textContent = wrongSet.size;
+        $("stBest").textContent = st.bestPct > 0 ? `${st.bestPct} % (${ihkGrade(st.bestPct).s})` : "–";
+        $("stTo").textContent = st.stats.timeouts || 0;
+
+        $("errLbl").textContent = wrongSet.size;
+        $("btnErr").disabled = wrongSet.size === 0;
+        $("btnAskReset").disabled = wrongSet.size === 0;
+        $("cboxReset").classList.remove("vis");
+
+        $("stressInfoChip").textContent = STRESS[selStress].label;
+        $("stressSeg").querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-st") === selStress));
+        $("btnMineSpec").textContent = `Minenfeld (${mineCnt} Texte) →`;
+
+        $("blockGrid").innerHTML = BLOCKS.map(b => {
+          const qs = Q.filter(q => q[1] === b.id);
+          const dn = qs.filter(q => learnedSet.has(q[0])).length;
+          const pc = Math.round((dn / qs.length) * 100);
+          return `
+            <label class="b-item">
+              <input type="checkbox" data-b="${b.id}" ${selBlocks.has(b.id) ? "checked" : ""} />
+              <div style="flex:1;">
+                <div class="b-meta"><span>Block ${b.id} (15 Fragen)</span><span>${dn}/15 ✓</span></div>
+                <div class="b-name">${esc(b.name)}</div>
+                <div class="mbar"><div class="mfill" style="width:${pc}%"></div></div>
+              </div>
+            </label>
+          `;
+        }).join("");
+        $("blockGrid").querySelectorAll("input").forEach(c => c.addEventListener("change", () => {
+          const id = Number(c.getAttribute("data-b"));
+          if (c.checked) selBlocks.add(id); else selBlocks.delete(id);
+          updSelInfo();
+        }));
+        updSelInfo();
+      }
+
+      /* =====================================================================
+         8. SESSION-START & STRESS-TIMER
+         ===================================================================== */
+      function startSession(spec) {
+        stopTmr();
+        ses.srcSpec = spec;
+        ses.modeType = spec.modeType || "normal";
+        const usedOrd = new Set(), usedMine = new Set();
+        let tasks = [];
+
+        if (spec.kind === "mineSpec") {
+          tasks = shuf(MINES).slice(0, spec.cnt).map(m => ({ d: genMine(m), done: false, ok: false, timedOut: false, pick: null, rem: null }));
+        } else if (spec.kind === "ordDrill") {
+          tasks = shuf(ORD).map(o => ({ d: genOrd(o, o[0]), done: false, ok: false, timedOut: false, pick: null, rem: null }));
+        } else if (spec.kind === "errors") {
+          shuf(Array.from(spec.ids)).forEach(id => {
+            if (typeof id === "string" && id.startsWith("m")) {
+              const md = MINES.find(m => m.id === id);
+              if (md) tasks.push({ d: genMine(md), done: false, ok: false, timedOut: false, pick: null, rem: null });
+            } else {
+              const q = Q.find(x => x[0] === id);
+              if (q) tasks.push({ d: buildTask(q, selFmt === "mine" ? "chaos" : selFmt, usedOrd, usedMine, false), done: false, ok: false, timedOut: false, pick: null, rem: null });
+            }
+          });
+        } else {
+          const fFmt = spec.forceFmt || selFmt;
+          if (fFmt === "mine") {
+            tasks = shuf(MINES).map(m => ({ d: genMine(m), done: false, ok: false, timedOut: false, pick: null, rem: null }));
+          } else if (fFmt === "ord") {
+            const bls = new Set(spec.qList.map(q => q[1]));
+            let pool = ORD.filter(o => bls.has(o[1]));
+            if (!pool.length) pool = ORD.slice();
+            tasks = shuf(pool).map(o => ({ d: genOrd(o, o[0]), done: false, ok: false, timedOut: false, pick: null, rem: null }));
+          } else {
+            tasks = spec.qList.map(q => ({
+              d: buildTask(q, fFmt, usedOrd, usedMine, spec.allowMine !== false),
+              done: false, ok: false, timedOut: false, pick: null, rem: null
+            }));
+          }
+        }
+
+        if (!tasks.length) return;
+        ses.items = tasks;
+        ses.idx = 0;
+        showView("vQuiz");
+        renderCurrent();
+      }
+
+      function stopTmr() { if (ses.tH) { clearInterval(ses.tH); ses.tH = null; } }
+
+      function updTmrUI() {
+        const rem = Math.max(0, ses.remSec);
+        const m = String(Math.floor(rem / 60)).padStart(2, "0");
+        const s = String(rem % 60).padStart(2, "0");
+        const pct = ses.maxSec > 0 ? (rem / ses.maxSec) * 100 : 0;
+        const clk = $("tmrClk"), fill = $("tmrFill");
+        clk.textContent = `${m}:${s}`;
+        fill.style.width = `${pct}%`;
+        if (pct > 50) { clk.className = "tmr-clk ok"; fill.style.backgroundColor = "#10b981"; }
+        else if (pct >= 20) { clk.className = "tmr-clk warn"; fill.style.backgroundColor = "#f59e0b"; }
+        else { clk.className = "tmr-clk crit"; fill.style.backgroundColor = "#f43f5e"; }
+      }
+
+      function startTmrFor(it) {
+        stopTmr();
+        if (selStress === "off" || it.done) { $("tmrBox").classList.remove("vis"); return; }
+        ses.maxSec = it.d.timeSec;
+        ses.remSec = it.d.timeSec;
+        $("tmrBox").classList.add("vis");
+        $("tmrInfo").textContent = `⏱️ ${it.d.timeSec} Sek. für ${it.d.wc} Wörter (${STRESS[selStress].label})`;
+        updTmrUI();
+        ses.tH = setInterval(() => {
+          ses.remSec--;
+          updTmrUI();
+          if (ses.remSec <= 0) { stopTmr(); handleTimeout(); }
+        }, 1000);
+      }
+
+      /* =====================================================================
+         9. RENDERING & AUSWERTUNG
+         ===================================================================== */
+      function updHintCnt(d) {
+        if (d.fmt === "ms") $("hintCnt").textContent = `Gewählt: ${d.selected.size} / ${d.targetCount}`;
+        else if (d.fmt === "mine") $("hintCnt").textContent = `Markiert: ${d.marked.size} / ${d.targetCount}`;
+      }
+
+      function renderCurrent() {
+        const it = ses.items[ses.idx], d = it.d, tot = ses.items.length;
+        const bObj = BLOCKS.find(b => b.id === d.bl);
+        const stl = $("chkStealth").checked;
+        const okC = ses.items.filter(x => x.done && x.ok).length;
+        const erC = ses.items.filter(x => x.done && !x.ok).length;
+
+        $("qProg").textContent = `Aufgabe ${ses.idx + 1} von ${tot}`;
+        $("okChip").textContent = `✓ ${okC}`;
+        $("errChip").textContent = `✕ ${erC}`;
+        $("pFill").style.width = `${((ses.idx + (it.done ? 1 : 0)) / tot) * 100}%`;
+        $("qBlk").textContent = `HF 3A · Block ${d.bl}: ${bObj ? bObj.short : ""}`;
+
+        if (!stl || it.done || d.fmt === "ms" || d.fmt === "mine") {
+          $("qTrap").style.display = "inline-block";
+          $("qTrap").textContent = `Format: ${fmtName(d.fmt)}`;
+          $("qStl").style.display = "none";
+        } else {
+          $("qTrap").style.display = "none";
+          $("qStl").style.display = "inline-block";
+        }
+
+        $("toBanner").classList.toggle("vis", it.timedOut);
+        $("qTxt").textContent = d.qTxt;
+
+        const hb = $("hintBar");
+        if (d.fmt === "ms") {
+          hb.className = "hint-bar vis";
+          $("hintTxt").textContent = `Genau ${d.targetCount} von ${d.opts.length} Antworten sind richtig`;
+          updHintCnt(d);
+        } else if (d.fmt === "mine") {
+          hb.className = "hint-bar vis mine";
+          $("hintTxt").textContent = `Finde die ${d.targetCount} versteckten Fehler in diesem Dokument (klicke fehlerhafte Stellen an)`;
+          updHintCnt(d);
+        } else {
+          hb.className = "hint-bar";
+        }
+
+        const tb = $("tBox");
+        if (d.theses && d.theses.length) {
+          tb.classList.add("vis");
+          tb.innerHTML = d.theses.map(t => {
+            let cl = "trow", tx = esc(t.p), nm = t.r;
+            if (it.done) { cl += t.ok ? " tok" : " terr"; tx = t.h; nm = `${t.r} ${t.ok ? "✓" : "✕"}`; }
+            return `<div class="${cl}"><span class="tnum">${nm}</span><div>${tx}</div></div>`;
+          }).join("");
+        } else { tb.classList.remove("vis"); tb.innerHTML = ""; }
+
+        if (d.fmt === "mine") renderMineBody(it);
+        else if (d.fmt === "ms") renderMsBody(it);
+        else renderSingleBody(it);
+
+        const fb = $("fbBox");
+        if (it.done) {
+          fb.classList.add("vis");
+          $("fbHead").className = `fb-h ${it.ok ? "ok" : "err"}`;
+          const hTxt = it.timedOut
+            ? "⏱️ Zeit abgelaufen – 0 Punkte! Vollständige Musterlösung:"
+            : (it.ok ? "✓ Richtig geknackt! (+1 Punkt)" : "✕ In die Falle getappt! (0 Punkte)");
+          $("fbHead").innerHTML = `<span>${hTxt}</span><span class="btrap">${esc(fmtName(d.fmt))}</span>`;
+
+          if (d.fmt === "mine") {
+            $("fbContent").innerHTML = buildMineFeedback(d);
+          } else if (d.fmt === "ms") {
+            $("fbContent").innerHTML = `<div class="tip"><span class="law-tag">${esc(d.ref)}</span><div>Alle ${d.opts.length} Aussagen wurden oben einzeln (Richtig/Falsch + Fachbezug + Erklärung) aufgelöst.</div></div>`;
+          } else {
+            $("fbContent").innerHTML = `
+              <div class="dgrid">
+                <div class="dcol trap"><div class="dtit">✕ Falle (Falsch)</div>${d.diffs.map(x => `<div class="ditem"><span class="dlbl">${esc(x.l)}:</span>${esc(x.b)}</div>`).join("")}</div>
+                <div class="dcol right"><div class="dtit">✓ Entscheidendes Detail (Richtig)</div>${d.diffs.map(x => `<div class="ditem"><span class="dlbl">${esc(x.l)}:</span>${esc(x.o)}</div>`).join("")}</div>
+              </div>
+              <div class="tip"><span class="law-tag">${esc(d.ref)}</span><div>${esc(d.tip)}</div></div>
+            `;
+          }
+        } else { fb.classList.remove("vis"); }
+
+        const needsCheck = (d.fmt === "ms" || d.fmt === "mine") && !it.done;
+        $("btnCheck").style.display = needsCheck ? "inline-flex" : "none";
+        $("btnCheck").textContent = d.fmt === "mine" ? "Dokument prüfen" : "Antwort prüfen";
+        $("btnNext").disabled = !it.done;
+        $("btnNext").textContent = ses.idx === tot - 1 ? "Ergebnis anzeigen →" : "Nächste Aufgabe →";
+
+        if (!it.done) startTmrFor(it);
+      }
+
+      function renderSingleBody(it) {
+        const d = it.d;
+        $("bodyHost").innerHTML = `<div class="olist">${d.opts.map((o, i) => {
+          let cl = "obtn", tx = esc(o.p);
+          if (it.done) {
+            if (o.ok) { cl += " ok"; tx = o.h; }
+            else if (i === it.pick) { cl += " err"; tx = o.h; }
+            else cl += " dim";
+          }
+          return `<button type="button" class="${cl}" data-i="${i}" ${it.done ? "disabled" : ""}><span class="okey">${LETTERS[i]}</span><span>${tx}</span></button>`;
+        }).join("")}</div>`;
+        if (!it.done) $("bodyHost").querySelectorAll(".obtn").forEach(b => b.addEventListener("click", () => pickSingle(Number(b.getAttribute("data-i")))));
+      }
+
+      function renderMsBody(it) {
+        const d = it.d;
+        $("bodyHost").innerHTML = `<div class="olist">${d.opts.map((o, i) => {
+          const sel = d.selected.has(i);
+          let cl = "obtn", sym = sel ? "✓" : String(i + 1), tx = esc(o.p), why = "";
+          if (!it.done) { if (sel) cl += " sel"; }
+          else {
+            tx = o.h;
+            if (o.ok && sel) { cl += " ok"; sym = "✓"; }
+            else if (o.ok && !sel) { cl += " miss"; sym = "!"; }
+            else if (!o.ok && sel) { cl += " err"; sym = "✕"; }
+            else { cl += " dim"; sym = ""; }
+            why = `<span class="ms-why"><span class="law-tag">${esc(o.ref)}</span><strong>${o.ok ? "Richtig:" : "Falsch:"}</strong> ${esc(o.tip)}</span>`;
+          }
+          return `<button type="button" class="${cl}" data-i="${i}" ${it.done ? "disabled" : ""}><span class="okey">${sym}</span><span style="flex:1;">${tx}${why}</span></button>`;
+        }).join("")}</div>`;
+        if (!it.done) {
+          $("bodyHost").querySelectorAll(".obtn").forEach(b => b.addEventListener("click", () => {
+            const idx = Number(b.getAttribute("data-i"));
+            if (d.selected.has(idx)) d.selected.delete(idx); else d.selected.add(idx);
+            renderMsBody(it);
+            updHintCnt(d);
+          }));
+        }
+      }
+
+      function renderMineBody(it) {
+        const d = it.d;
+        let h = `<div class="doc-sheet"><div class="doc-head">${esc(d.docHead)} · ${esc(d.qTxt)}</div><div>`;
+        d.parts.forEach((p, idx) => {
+          h += esc(p);
+          if (idx < d.slots.length) {
+            const sl = d.slots[idx], isM = d.marked.has(idx);
+            let cl = "slot";
+            if (!it.done) { if (isM) cl += " marked"; }
+            else {
+              cl += " locked";
+              if (sl.isMine && isM) cl += " ev-defused";
+              else if (sl.isMine && !isM) cl += " ev-missed";
+              else if (!sl.isMine && isM) cl += " ev-false";
+              else cl += " ev-ok";
+            }
+            h += `<span class="${cl}" data-s="${idx}">${esc(sl.shown)}</span>`;
+          }
+        });
+        h += `</div></div>`;
+        $("bodyHost").innerHTML = h;
+        if (!it.done) {
+          $("bodyHost").querySelectorAll(".slot").forEach(sp => sp.addEventListener("click", () => {
+            const idx = Number(sp.getAttribute("data-s"));
+            if (d.marked.has(idx)) d.marked.delete(idx); else d.marked.add(idx);
+            renderMineBody(it);
+            updHintCnt(d);
+          }));
+        }
+      }
+
+      function buildMineFeedback(d) {
+        const cards = [];
+        d.slots.forEach((sl, idx) => {
+          const isM = d.marked.has(idx);
+          if (sl.isMine && isM) {
+            cards.push(`<div class="m-card c-ok"><span class="law-tag">${esc(sl.ref)}</span><strong>✓ Mine entschärft!</strong><br/>Fehler: „${esc(sl.errText)}“ → Richtig: <strong>„${esc(sl.okText)}“</strong><br/><span style="color:var(--muted)">${esc(sl.exp)}</span></div>`);
+          } else if (sl.isMine && !isM) {
+            cards.push(`<div class="m-card c-miss"><span class="law-tag">${esc(sl.ref)}</span><strong>! Übersehene Mine</strong><br/>Fehler: „${esc(sl.errText)}“ → Richtig: <strong>„${esc(sl.okText)}“</strong><br/><span style="color:var(--muted)">${esc(sl.exp)}</span></div>`);
+          } else if (!sl.isMine && isM) {
+            cards.push(`<div class="m-card c-false"><span class="law-tag">${esc(sl.ref)}</span><strong>✕ Fehlalarm (das war korrekt!)</strong><br/>Textstelle: „${esc(sl.okText)}“<br/><span style="color:var(--muted)">${esc(sl.exp)}</span></div>`);
+          }
+        });
+        return `<div class="mine-res">${cards.join("")}</div>`;
+      }
+
+      function recordResult(it, ok, timedOut) {
+        stopTmr();
+        it.done = true; it.ok = !!ok; it.timedOut = !!timedOut;
+        it.rem = selStress !== "off" ? Math.max(0, ses.remSec) : null;
+        if (timedOut) st.stats.timeouts = (st.stats.timeouts || 0) + 1;
+
+        const tid = it.d.trackId;
+        if ((typeof tid === "number" && tid <= 120) || typeof tid === "string") {
+          if (ok) { learnedSet.add(tid); if (ses.modeType === "errors") wrongSet.delete(tid); }
+          else wrongSet.add(tid);
+        }
+        persist();
+        renderCurrent();
+      }
+
+      function pickSingle(i) {
+        const it = ses.items[ses.idx];
+        if (it.done) return;
+        it.pick = i;
+        recordResult(it, it.d.opts[i].ok, false);
+      }
+
+      function checkMultiOrMine() {
+        const it = ses.items[ses.idx];
+        if (it.done) return;
+        const d = it.d;
+        let perfect = false;
+        if (d.fmt === "ms") perfect = d.opts.every((o, i) => o.ok === d.selected.has(i));
+        else if (d.fmt === "mine") perfect = d.slots.every((sl, i) => sl.isMine === d.marked.has(i));
+        recordResult(it, perfect, false);
+      }
+
+      function handleTimeout() {
+        const it = ses.items[ses.idx];
+        if (!it || it.done) return;
+        recordResult(it, false, true);
+      }
+
+      function nextTask() {
+        const it = ses.items[ses.idx];
+        if (!it || !it.done) return;
+        if (ses.idx < ses.items.length - 1) { ses.idx++; renderCurrent(); }
+        else finishSession();
+      }
+
+      /* =====================================================================
+         10. ERGEBNIS & FALLEN-RADAR (8 FORMATE + ZEITSTATISTIK)
+         ===================================================================== */
+      function drawChart(id, rows) {
+        const el = $(id);
+        if (!rows.length) { el.innerHTML = `<div style="color:var(--muted); font-size:0.82rem;">Keine Aufgaben in dieser Kategorie.</div>`; return; }
+        el.innerHTML = rows.map(r => {
+          const col = r.p >= 80 ? "#10b981" : r.p >= 50 ? "#f59e0b" : "#f43f5e";
+          return `<div class="crow"><div>${esc(r.n)} <span style="color:var(--muted)">(${r.ok}/${r.t})</span></div><div class="ctrack"><div class="cfill" style="width:${r.p}%; background:${col};"></div></div><div style="text-align:right; font-weight:800;">${r.p} %</div></div>`;
+        }).join("");
+      }
+
+      function finishSession() {
+        stopTmr();
+        const done = ses.items.filter(x => x.done);
+        const tot = done.length || ses.items.length;
+        const ok = done.filter(x => x.ok).length;
+        const pct = tot ? Math.round((ok / tot) * 100) : 0;
+        const g = ihkGrade(pct);
+
+        st.stats.runs = (st.stats.runs || 0) + 1;
+        if (done.length >= 4 && pct > (st.bestPct || 0)) st.bestPct = pct;
+        persist();
+
+        $("rPct").textContent = `${pct} %`;
+        $("rSub").textContent = `${ok} von ${tot} beantworteten Aufgaben richtig`;
+        $("rGrade").textContent = g.l;
+        $("rGrade").className = `gpill ${g.pass ? "pass" : "fail"}`;
+
+        const wIds = Array.from(new Set(done.filter(x => !x.ok).map(x => x.d.trackId)));
+        const bErr = $("btnRetryErr");
+        if (wIds.length) {
+          bErr.style.display = "inline-flex";
+          bErr.textContent = `${wIds.length} Fehler jetzt im neuen Format wiederholen`;
+          bErr.onclick = () => startSession({ kind: "errors", ids: wIds, modeType: "errors" });
+        } else { bErr.style.display = "none"; }
+
+        $("btnRetryMix").onclick = () => {
+          if (ses.srcSpec) {
+            const cp = Object.assign({}, ses.srcSpec);
+            if (cp.qList) cp.qList = shuf(cp.qList);
+            startSession(cp);
+          } else showView("vStart");
+        };
+
+        const bRows = [];
+        BLOCKS.forEach(b => {
+          const list = done.filter(x => x.d.bl === b.id);
+          if (list.length) { const o = list.filter(x => x.ok).length; bRows.push({ n: b.short, ok: o, t: list.length, p: Math.round((o / list.length) * 100) }); }
+        });
+        drawChart("rBlkChart", bRows);
+
+        const fRows = [];
+        FORMATS.filter(f => f.id !== "chaos").forEach(f => {
+          const list = done.filter(x => x.d.fmt === f.id);
+          if (list.length) { const o = list.filter(x => x.ok).length; fRows.push({ n: f.short, ok: o, t: list.length, p: Math.round((o / list.length) * 100) }); }
+        });
+        drawChart("rFmtChart", fRows);
+
+        const tBox = $("rTimeBox");
+        if (selStress !== "off") {
+          const toCnt = done.filter(x => x.timedOut).length;
+          const rems = done.filter(x => x.rem !== null);
+          const avgR = rems.length ? Math.round(rems.reduce((a, b) => a + b.rem, 0) / rems.length) : 0;
+          tBox.innerHTML = `<strong>⏱️ Stress-Modus (${esc(STRESS[selStress].label)}):</strong> ${toCnt} Zeit-Überschreitungen (0 Pkt.) · Ø Restzeit: <strong>${avgR} Sek.</strong>`;
+        } else {
+          tBox.innerHTML = `<strong>⏱️ Stress-Modus:</strong> In diesem Durchgang war kein Zeitlimit aktiv.`;
+        }
+        showView("vRes");
+      }
+
+      /* =====================================================================
+         11. EVENTS & TASTATURSTEUERUNG (1–6, ENTER)
+         ===================================================================== */
+      $("btnTheme").addEventListener("click", () => {
+        const nxt = (document.documentElement.getAttribute("data-theme") || "dark") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", nxt);
+        st.theme = nxt;
+        persist();
+      });
+      $("btnLogo").addEventListener("click", () => showView("vStart"));
+      $("btnHome").addEventListener("click", () => showView("vStart"));
+      $("btnResHome").addEventListener("click", () => showView("vStart"));
+
+      $("stressSeg").querySelectorAll(".seg-btn").forEach(b => b.addEventListener("click", () => {
+        selStress = b.getAttribute("data-st");
+        renderStart();
+      }));
+
+      $("mineCntPills").querySelectorAll(".pill").forEach(p => p.addEventListener("click", () => {
+        mineCnt = Number(p.getAttribute("data-mn"));
+        $("mineCntPills").querySelectorAll(".pill").forEach(x => x.classList.toggle("acc-active", x === p));
+        $("btnMineSpec").textContent = `Minenfeld (${mineCnt} Texte) →`;
+      }));
+
+      $("btnAll").addEventListener("click", () => startSession({ kind: "normal", qList: Q.slice(), allowMine: true }));
+      $("btnSim").addEventListener("click", () => startSession({ kind: "normal", qList: shuf(Q).slice(0, 25), allowMine: $("chkSimMine").checked }));
+      $("btnMineSpec").addEventListener("click", () => startSession({ kind: "mineSpec", cnt: mineCnt }));
+      $("btnMsDrill").addEventListener("click", () => startSession({ kind: "normal", qList: shuf(Q).slice(0, 20), forceFmt: "ms" }));
+      $("btnOrdDrill").addEventListener("click", () => startSession({ kind: "ordDrill" }));
+      $("btnErr").addEventListener("click", () => startSession({ kind: "errors", ids: Array.from(wrongSet), modeType: "errors" }));
+
+      $("btnAskReset").addEventListener("click", () => $("cboxReset").classList.add("vis"));
+      $("btnNoReset").addEventListener("click", () => $("cboxReset").classList.remove("vis"));
+      $("btnDoReset").addEventListener("click", () => { wrongSet.clear(); persist(); renderStart(); });
+
+      $("btnSelAll").addEventListener("click", () => { BLOCKS.forEach(b => selBlocks.add(b.id)); renderStart(); });
+      $("btnSelNone").addEventListener("click", () => { selBlocks.clear(); renderStart(); });
+      $("btnStartSel").addEventListener("click", () => startSession({ kind: "normal", qList: Q.filter(q => selBlocks.has(q[1])), allowMine: true }));
+
+      $("btnCheck").addEventListener("click", checkMultiOrMine);
+      $("btnNext").addEventListener("click", nextTask);
+      $("btnAbort").addEventListener("click", finishSession);
+
+      document.addEventListener("keydown", e => {
+        if (!$("vQuiz").classList.contains("active")) return;
+        const it = ses.items[ses.idx];
+        if (!it) return;
+        const d = it.d;
+        const k = e.key.toLowerCase();
+
+        if (!it.done) {
+          const map = { "1":0, "2":1, "3":2, "4":3, "5":4, "6":5 };
+          if (k in map) {
+            const idx = map[k];
+            if (d.fmt === "ms" && idx < d.opts.length) {
+              e.preventDefault();
+              if (d.selected.has(idx)) d.selected.delete(idx); else d.selected.add(idx);
+              renderMsBody(it);
+              updHintCnt(d);
+            } else if (d.fmt === "mine" && idx < d.slots.length) {
+              e.preventDefault();
+              if (d.marked.has(idx)) d.marked.delete(idx); else d.marked.add(idx);
+              renderMineBody(it);
+              updHintCnt(d);
+            } else if (d.fmt !== "ms" && d.fmt !== "mine" && idx < d.opts.length) {
+              e.preventDefault();
+              pickSingle(idx);
+            }
+          } else if (e.key === "Enter" && (d.fmt === "ms" || d.fmt === "mine")) {
+            e.preventDefault();
+            checkMultiOrMine();
+          }
+        } else if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          nextTask();
+        }
+      });
+
+      renderStart();
+    })();
+  </script>
+</body>
+</html>
